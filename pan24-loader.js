@@ -1,5 +1,18 @@
-/* PAN24 Product Detail Route Loader (v1.1 - safe canary gate, 2026-12-26) */
+/* PAN24 Product Detail Route Loader (v1.2 - safe canary gate + FOUC guard + native detail hide + mobile chat lift, 2026-12-26c) */
 (function(){
+  var html = document.documentElement;
+  var guardReleased = false;
+
+  function pan24ReleaseGuard() {
+    if (guardReleased) return;
+    guardReleased = true;
+    try {
+      var g = document.getElementById('pan24-fouc-guard');
+      if (g && g.parentNode) g.parentNode.removeChild(g);
+      html.classList.remove('pan24-loading');
+    } catch (e) {}
+  }
+
   try {
     var cur = document.currentScript || document.querySelector('script[data-pan24-base]');
     if (!cur) return;
@@ -28,19 +41,137 @@
         break;
       }
     }
-    if (!target) return;
+    if (!target) return;   /* 아래 모든 부가 동작은 대상 143개 상품에서만 실행 (비대상 상품·일반 방문자 0% 변화) */
     window.__PAN24_LOADER_DONE__ = true;
-    // Mobile ChannelTalk overlap guard: only when new product widget boots
-    var st = document.createElement('style');
-    st.id = 'pan24-ch-offset';
-    st.textContent = '@media (max-width:768px){#ch-plugin-entry,.ch-desk-messenger,[id*="ch-plugin"],.ch-messenger-launcher{bottom:132px !important;}}';
-    (document.head || document.documentElement).appendChild(st);
+
+    var head = document.head || html;
+
+    /* [A] FOUC guard — 순정 상단/상세(옛 화면)가 첫 페인트에 보이지 않게 가림.
+           새 위젯 + #p24d-detail 마운트 즉시 해제(아래 [F]). */
+    html.classList.add('pan24-loading');
+    if (!document.getElementById('pan24-fouc-guard')) {
+      var fg = document.createElement('style');
+      fg.id = 'pan24-fouc-guard';
+      fg.textContent = 'html.pan24-loading #prod_detail .goods_wrapper,html.pan24-loading .goods_wrapper,html.pan24-loading #prod_detail_body,html.pan24-loading .prod_detail_body,html.pan24-loading ._prod_detail_detail_lazy_load,html.pan24-loading ._prod_detail_detail_lazy_load_mobile,html.pan24-loading .detail_detail_wrap,html.pan24-loading .detail_detail_wrap_mobile,html.pan24-loading .prod_detail_detail{visibility:hidden !important;opacity:0 !important;}';
+      head.appendChild(fg);
+    }
+
+    /* [B] 옛 순정 상세 본문(옛 가격표) 비노출 — 대상 상품에서만.
+           구매평/Q&A(#first_review·#first_qna = .detail_review_wrap*·.detail_qna_wrap*)와
+           새 상세(#p24d-detail → #first_detail 안의 dwrap)는 건드리지 않는다.
+           ※ 위젯이 '#prod_detail_body' 를 offsetParent 로 찾아 마운트 위치를 잡으므로
+              display:none 적용은 위젯 마운트가 끝난 뒤([F])에 한다. */
+    function pan24ApplyNativeHide() {
+      if (document.getElementById('pan24-hide-native-detail')) return;
+      var hd = document.createElement('style');
+      hd.id = 'pan24-hide-native-detail';
+      hd.textContent = '#prod_detail_body,.prod_detail_body,._prod_detail_detail_lazy_load,._prod_detail_detail_lazy_load_mobile,.prod_detail_detail,#prod_detail_detail_target,#prod_detail_detail_target_mobile{display:none !important;}';
+      (document.head || html).appendChild(hd);
+    }
+
+    /* [C] 모바일 채널톡 런처 띄우기 — 런처 버튼은 shadow DOM 안(position:fixed; bottom:18px)이라
+           문서 CSS로는 못 움직인다 → shadow root 안에 스타일을 직접 주입.
+           열린 상담창(전체화면 iframe)은 위로 밀리면 안 되므로 bottom:0 으로 중화한다. */
+    var st = document.getElementById('pan24-ch-offset');
+    if (!st) { st = document.createElement('style'); st.id = 'pan24-ch-offset'; head.appendChild(st); }
+    st.textContent = '@media (max-width:768px){#ch-plugin-entry{bottom:132px !important;}#ch-plugin #ch-plugin-script-iframe,#ch-plugin iframe[title*="Channel"],#ch-plugin iframe[title*="채널"]{bottom:0 !important;}}';
+
+    function pan24ChatShadowFix() {
+      try {
+        var entry = document.getElementById('ch-plugin-entry');
+        if (!entry) return false;
+        for (var i = 0; i < entry.children.length; i++) {
+          var c = entry.children[i];
+          var sr = c.shadowRoot;
+          if (!sr) continue;
+          if (!sr.querySelector('[class*="LauncherButtonWrapper"]')) continue;
+          if (sr.querySelector('#pan24-ch-shadow-fix')) return true;
+          var sf = document.createElement('style');
+          sf.id = 'pan24-ch-shadow-fix';
+          sf.textContent = '@media (max-width:768px){[class*="LauncherButtonWrapper"]{bottom:132px !important;}}';
+          sr.appendChild(sf);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    /* [D] 모바일 레이아웃 구제: 모바일에서는 새 상세(dwrap)가 위젯이 숨기는
+           #prod_detail .goods_wrapper 안에 끼워진다 → 탭·상세·구매평·Q&A 블록
+           (.categorize-mobile._categorize_mobile)을 그 바깥(숨긴 wrapper 바로 뒤)으로 옮긴다. */
+    function pan24MobileRescue() {
+      try {
+        var dv = document.querySelector('[id^="p24-global-detail-"]');
+        if (!dv || dv.offsetParent !== null) return;
+        var gw = document.querySelector('#prod_detail .goods_wrapper');
+        var mob = document.querySelector('.categorize-mobile._categorize_mobile');
+        if (gw && mob && gw.contains(mob) && gw.parentNode) gw.parentNode.insertBefore(mob, gw.nextSibling);
+      } catch (e) {}
+    }
+
+    function pan24Mounted() {
+      return !!(document.querySelector('.p24-global-route-wrap') && document.getElementById('p24d-detail') && html.classList.contains('p24-skin'));
+    }
+
+    /* [E] 라우트 번들 로드 (defer 유지 → 파싱을 막지 않음) */
     var sc = document.createElement('script');
     sc.src = base + target + '?v=' + encodeURIComponent(ver);
     sc.defer = true;
     sc.crossOrigin = 'anonymous';
-    (document.head || document.documentElement).appendChild(sc);
+    sc.onerror = function () {
+      /* 번들 로드 실패 → 가림막 해제 + 옛 상세 숨김 제거로 순정 화면 복구 */
+      pan24ReleaseGuard();
+      var hdn = document.getElementById('pan24-hide-native-detail');
+      if (hdn && hdn.parentNode) hdn.parentNode.removeChild(hdn);
+    };
+    head.appendChild(sc);
+
+    /* [F] 새 위젯 + #p24d-detail 마운트 즉시 가림막 해제 (50ms 폴링 + MutationObserver),
+           3,500ms 안전 타이머(failsafe)로 빈 화면에 갇히지 않게 한다. */
+    var startTs = (new Date()).getTime();
+    var finished = false, timedOut = false, lastRun = 0, lateId = null;
+    var pollId = setInterval(tick, 50);
+
+    function tick() {
+      if (finished) return;
+      var now = (new Date()).getTime();
+      if (now - lastRun < 30) return;
+      lastRun = now;
+      pan24ChatShadowFix();
+      pan24MobileRescue();
+      if (pan24Mounted()) {
+        finished = true;
+        pan24ApplyNativeHide();
+        pan24ReleaseGuard();
+        clearInterval(pollId);
+        if (!lateId) {
+          var w = 0;
+          lateId = setInterval(function () { pan24ChatShadowFix(); if (++w > 150) clearInterval(lateId); }, 2000);
+        }
+        return;
+      }
+      if (!timedOut && now - startTs >= 3500) {
+        timedOut = true;
+        clearInterval(pollId);
+        pan24ReleaseGuard();          /* failsafe: 가림막만 해제 */
+        var late = 0;
+        lateId = setInterval(function () {
+          pan24ChatShadowFix();
+          pan24MobileRescue();
+          if (pan24Mounted()) { pan24ApplyNativeHide(); clearInterval(lateId); return; }
+          if (++late > 120) clearInterval(lateId);
+        }, 500);
+      }
+    }
+
+    try {
+      var mo = new MutationObserver(function () { tick(); });
+      mo.observe(html, { childList: true, subtree: true });
+      setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 8000);
+    } catch (e) {}
+    tick();
   } catch (e) {
+    pan24ReleaseGuard();
     if (window.console && console.warn) console.warn('[PAN24 loader]', e);
   }
 })();
