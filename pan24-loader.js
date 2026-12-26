@@ -1,7 +1,10 @@
-/* PAN24 Product Detail Route Loader (v1.3 - safe canary gate + FOUC guard + native detail hide + mobile chat lift + option-click scroll keep, 2026-12-26d) */
+/* PAN24 Product Detail Route Loader (v1.4 - safe canary gate + ivory curtain fade + bundle preload + FOUC guard + native detail hide + mobile chat lift + option-click scroll keep, 2026-12-26e) */
 (function(){
   var html = document.documentElement;
   var guardReleased = false;
+  var CURTAIN_ID = 'pan24-soft-curtain';
+  var CURTAIN_CSS_ID = 'pan24-curtain-css';
+  var CURTAIN_CSS = "#pan24-soft-curtain{position:fixed;top:0;left:0;right:0;bottom:0;margin:0;padding:0;border:0;background:#FAF9F5;z-index:2147483000;opacity:1;transition:opacity 180ms ease;display:flex;align-items:center;justify-content:center;box-sizing:border-box;}#pan24-soft-curtain.pan24-sc-out{opacity:0 !important;pointer-events:none !important;}#pan24-soft-curtain .pan24-sc-box{display:flex;flex-direction:column;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:13px;font-weight:500;letter-spacing:.02em;line-height:1.2;color:#8B8474;}#pan24-soft-curtain .pan24-sc-spin{display:block;width:22px;height:22px;border-radius:50%;border:2px solid #E7E2D4;border-top-color:#A69B7D;box-sizing:border-box;animation:pan24scspin .7s linear infinite;}#pan24-soft-curtain .pan24-sc-bar{position:absolute;left:0;top:0;width:100%;height:3px;overflow:hidden;background:rgba(166,155,125,.18);}#pan24-soft-curtain .pan24-sc-bar i{position:absolute;top:0;left:0;width:32%;height:100%;background:#B3A98C;border-radius:0 3px 3px 0;animation:pan24scbar 1.1s ease-in-out infinite;}@keyframes pan24scspin{to{transform:rotate(360deg)}}@keyframes pan24scbar{0%{left:-34%}100%{left:100%}}@media (prefers-reduced-motion:reduce){#pan24-soft-curtain .pan24-sc-spin{animation:none;}#pan24-soft-curtain .pan24-sc-bar i{animation:none;left:34%;}}";
 
   function pan24ReleaseGuard() {
     if (guardReleased) return;
@@ -45,8 +48,59 @@
     window.__PAN24_LOADER_DONE__ = true;
 
     var head = document.head || html;
+    var T = null;
+    try { T = window.__PAN24_T = { loader: (new Date()).getTime() }; } catch (_e) {}
 
-    /* [G] 옵션 클릭 시 스크롤 위치 유지 (v1.3) — 대상 143개 상품에서만.
+    /* ===== [0] 아이보리 커튼 (v1.4) =========================================
+       v1.3까지는 본문을 visibility:hidden 으로 비워 두어 '흰 구멍'이 보였다가 위젯이 확 튀어나왔다.
+       v1.4는 첫 페인트부터 아이보리(#FAF9F5) 커튼으로 덮고, 위젯 마운트 후 180ms 페이드로 걷어 낸다.
+       · 최초 직접 진입(direct): 얇은 상단 진행 바만 있는 조용한 아이보리 커튼 (팝업 느낌 없음)
+       · 옵션 전환 재진입(reentry, pan24_scroll_keep 있음): 작은 스피너 + '옵션 변경 중…'
+       · 옵션 클릭으로 다른 상품 페이지로 떠나는 순간(beforeunload)에도 같은 커튼을 올려
+         '이전 화면 → 흰 화면 → 새 화면' 3단 튐을 아이보리 1회 전환으로 바꾼다.
+       ※ target 체크를 통과한 대상 143개 상품에서만 실행 — 일반 방문자·비대상 상품 0% 변화. */
+    function pan24CurtainStyleEnsure() {
+      if (document.getElementById(CURTAIN_CSS_ID)) return;
+      var s = document.createElement('style');
+      s.id = CURTAIN_CSS_ID;
+      s.textContent = CURTAIN_CSS;
+      (document.head || html).appendChild(s);
+    }
+    function pan24CurtainShow(mode) {
+      try {
+        if (document.getElementById(CURTAIN_ID)) return;
+        pan24CurtainStyleEnsure();
+        var el = document.createElement('div');
+        el.id = CURTAIN_ID;
+        el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = (mode === 'reentry')
+          ? '<div class="pan24-sc-box"><span class="pan24-sc-spin"></span><span class="pan24-sc-txt">옵션 변경 중…</span></div>'
+          : '<div class="pan24-sc-bar"><i></i></div>';
+        (document.body || document.documentElement).appendChild(el);
+        if (T && !T.curtain) T.curtain = (new Date()).getTime();
+      } catch (_e) {}
+    }
+    function pan24CurtainFade() {
+      try {
+        var el = document.getElementById(CURTAIN_ID);
+        if (!el || el.classList.contains('pan24-sc-out')) return;
+        if (T && !T.fadeStart) T.fadeStart = (new Date()).getTime();
+        el.classList.add('pan24-sc-out');
+        setTimeout(function () {
+          try { if (el.parentNode) el.parentNode.removeChild(el); } catch (_e) {}
+          if (T && !T.removed) T.removed = (new Date()).getTime();
+        }, 230);
+      } catch (_e) {}
+    }
+    function pan24CurtainKill() {
+      try {
+        var el = document.getElementById(CURTAIN_ID);
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+        if (T && !T.removed) T.removed = (new Date()).getTime();
+      } catch (_e) {}
+    }
+
+    /* [G] 옵션 클릭 스크롤 유지 (v1.3) + 떠나는 순간 커튼 (v1.4) — 대상 143개 상품에서만.
            옵션 버튼(규격·타입·모드 등) 클릭 직전 scrollY 저장 →
            새 상품 페이지에서 위젯 + #p24d-detail 마운트 확인 후 가림막 해제 직전에 복원(20초 이내, 1회). */
     var SCROLL_KEY = 'pan24_scroll_keep';
@@ -64,16 +118,54 @@
         }
       }
     } catch (_e) {}
+
+    /* 첫 페인트 전에 커튼을 올린다 (직접 진입이면 상단 진행 바, 옵션 전환이면 스피너) */
+    pan24CurtainShow(scrollKeep ? 'reentry' : 'direct');
+
+    var pendingNav = 0, navStarted = false, pendingTimer = null;
     function pan24ScrollKeepClick(ev) {
       try {
         var t = ev.target;
         if (!t || !t.closest) return;
         var el = t.closest('[data-type],[data-mode],[data-size],[data-prod],[data-go],[data-material],[data-thick],[data-face],[data-surface],[data-height],[data-cat],[data-color],.p24-opt,.p24-chip,.p24-choice');
         if (!el) return;
-        sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: Math.round(window.scrollY || 0), ts: Date.now() }));
+        if (el.disabled) return;
+        var ts = (new Date()).getTime();
+        try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: Math.round(window.scrollY || 0), ts: ts })); } catch (_e) {}
+        pendingNav = ts;
+        navStarted = false;
+        if (pendingTimer) clearTimeout(pendingTimer);
+        pendingTimer = setTimeout(function () {
+          /* 600ms 안에 페이지를 떠나지 않았으면(같은 상품 안의 옵션 변경) 남겨 둔 스크롤 값을 지운다.
+             → 뒤에 다른 링크로 이동할 때 엉뚱한 스크롤 복원·스피너가 뜨지 않게. */
+          if (navStarted || pendingNav !== ts) return;
+          pendingNav = 0;
+          try {
+            var raw = sessionStorage.getItem(SCROLL_KEY);
+            if (raw) { var skk = JSON.parse(raw); if (skk && skk.ts === ts) sessionStorage.removeItem(SCROLL_KEY); }
+          } catch (_e) {}
+        }, 600);
       } catch (_e) {}
     }
     window.addEventListener('click', pan24ScrollKeepClick, true);
+
+    /* beforeunload/pagehide 는 실제로 페이지를 떠날 때만 발생 →
+       같은 상품 안의 옵션 클릭(색상·수량 등)에서는 커튼이 뜨지 않는다. */
+    var leaveFailsafe = null;
+    function pan24OnLeave() {
+      try {
+        if (!pendingNav || navStarted) return;
+        if (((new Date()).getTime() - pendingNav) > 2500) return;
+        navStarted = true;
+        pan24CurtainShow('reentry');
+        if (leaveFailsafe) clearTimeout(leaveFailsafe);
+        leaveFailsafe = setTimeout(function () { pan24CurtainKill(); }, 6000);
+      } catch (_e) {}
+    }
+    window.addEventListener('beforeunload', pan24OnLeave);
+    window.addEventListener('pagehide', pan24OnLeave);
+    window.addEventListener('pageshow', function (ev) { try { if (ev && ev.persisted) pan24CurtainKill(); } catch (_e) {} });
+
     var scrollUserTouched = false;
     function pan24RestoreScroll() {
       if (!scrollKeep) return;
@@ -169,20 +261,32 @@
       return !!(document.querySelector('.p24-global-route-wrap') && document.getElementById('p24d-detail') && html.classList.contains('p24-skin'));
     }
 
-    /* [E] 라우트 번들 로드 (defer 유지 → 파싱을 막지 않음) */
+    /* [E] 라우트 번들 로드 — preload 힌트를 먼저 걸어 두고 defer 스크립트로 실행 (파싱을 막지 않음) */
+    var bundleUrl = base + target + '?v=' + encodeURIComponent(ver);
+    try {
+      var pl = document.createElement('link');
+      pl.rel = 'preload';
+      pl.as = 'script';
+      pl.href = bundleUrl;
+      pl.crossOrigin = 'anonymous';
+      try { pl.setAttribute('fetchpriority', 'high'); } catch (_e) {}
+      head.appendChild(pl);
+    } catch (_e) {}
     var sc = document.createElement('script');
-    sc.src = base + target + '?v=' + encodeURIComponent(ver);
+    sc.src = bundleUrl;
     sc.defer = true;
     sc.crossOrigin = 'anonymous';
     sc.onerror = function () {
-      /* 번들 로드 실패 → 가림막 해제 + 옛 상세 숨김 제거로 순정 화면 복구 */
+      /* 번들 로드 실패 → 커튼·가림막 해제 + 옛 상세 숨김 제거로 순정 화면 복구 */
+      if (T) T.error = (new Date()).getTime();
+      pan24CurtainKill();
       pan24ReleaseGuard();
       var hdn = document.getElementById('pan24-hide-native-detail');
       if (hdn && hdn.parentNode) hdn.parentNode.removeChild(hdn);
     };
     head.appendChild(sc);
 
-    /* [F] 새 위젯 + #p24d-detail 마운트 즉시 가림막 해제 (50ms 폴링 + MutationObserver),
+    /* [F] 새 위젯 + #p24d-detail 마운트 즉시 가림막 해제 + 커튼 페이드 (50ms 폴링 + MutationObserver),
            3,500ms 안전 타이머(failsafe)로 빈 화면에 갇히지 않게 한다. */
     var startTs = (new Date()).getTime();
     var finished = false, timedOut = false, lastRun = 0, lateId = null;
@@ -200,6 +304,12 @@
         pan24ApplyNativeHide();
         pan24RestoreScroll();   /* 가림막 해제 직전에 저장된 스크롤 위치 복원 (v1.3) */
         pan24ReleaseGuard();
+        if (T && !T.mount) T.mount = now;
+        try {
+          if (window.requestAnimationFrame) {
+            requestAnimationFrame(function () { requestAnimationFrame(function () { pan24CurtainFade(); }); });
+          } else { pan24CurtainFade(); }
+        } catch (_e) { pan24CurtainFade(); }
         clearInterval(pollId);
         if (!lateId) {
           var w = 0;
@@ -210,6 +320,8 @@
       if (!timedOut && now - startTs >= 3500) {
         timedOut = true;
         clearInterval(pollId);
+        if (T && !T.failsafe) T.failsafe = now;
+        pan24CurtainKill();          /* failsafe: 커튼 즉시 제거 */
         pan24ReleaseGuard();          /* failsafe: 가림막만 해제 */
         var late = 0;
         lateId = setInterval(function () {
