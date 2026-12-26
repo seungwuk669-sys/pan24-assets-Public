@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v1.5 - v1.4 + category direct-order link rewrite (/71→?idx=204 …) + v18 footer inject + 1000P tooltip hide, 2026-12-26h) */
+/* PAN24 Product Detail Route Loader (v1.6 - v1.5 + home spaces-bright swap (jsDelivr spaces/) + 알루미늄액자 소메뉴 숨김 클래스 폴백 + 1000P tooltip restore, 2026-12-26i) */
 (function(){
   var html = document.documentElement;
   var guardReleased = false;
@@ -15,7 +15,8 @@
        /admin 에서는 절대 동작하지 않는다.
      · idx 있는 대상 143개 상품 페이지가 아니어도(홈·목록·게시판) 실행돼야 하므로 idx 라우트 블록보다 먼저 호출한다.
      · DOMContentLoaded 전체 스캔 + MutationObserver(추가 노드/ href 변경) + 캡처 click 리스너(안전망).
-     · 같은 1회 배포에 v18 푸터(#pan24-foot-v18)도 1회 주입한다(기존 아임웹 푸터는 Header Code CSS로 숨김). */
+     · 같은 1회 배포에 v18 푸터(#pan24-foot-v18)도 1회 주입한다(기존 아임웹 푸터는 Header Code CSS로 숨김).
+     · v1.6 (2026-12-26i): 1000P 적립 말풍선 숨김 제거(아임웹 원래 파란 말풍선 복구) · 홈 '어떤 공간에 걸까' 4컷 밝기 보정본 교체 · PC 알루미늄액자(/71) 소메뉴 숨김 클래스(pan24-nosub) 부여. */
   var PAN24_DIRECT_IDX = {'/71': 204, '/60': 20, '/41': 90, '/43': 33, '/44': 44, '/45': 25, '/47': 92};
   var PAN24_FOOTER_HTML = [
     '<footer id="pan24-foot-v18" class="p24f" aria-label="판24 푸터">',
@@ -85,14 +86,43 @@
     return isAbs ? (u.origin + outPath + tail) : (outPath + tail);
   }
 
-  function pan24HideP1000P(stats) {
+  /* [S] v1.6 (2026-12-26i): 홈 '어떤 공간에 걸까' 4컷 밝기 보정본(jsDelivr spaces/) 교체.
+     · 아임웹 홈 위젯 HTML 은 그대로 두고, 로더가 준비되자마자 img[data-slot="space-*"] 의 src 만 바꾼다.
+     · 4장 모두 loading="lazy" + 접힌 아래 섹션이라 화면에 보이기 전에 교체 완료 → 깜박임 없음.
+     · 주소는 Header Code 가 넘겨주는 data-pan24-base(@SHA/) 를 그대로 쓴다. */
+  var PAN24_SPACES = {'space-living':1, 'space-gallery':1, 'space-lobby':1, 'space-office':1};
+  function pan24SwapSpaces(base, stats) {
     try {
-      var list = document.querySelectorAll('.tooltip');
+      if (!base) return;
+      var list = document.querySelectorAll('img[data-slot^="space-"]');
       for (var i = 0; i < list.length; i++) {
-        var t = list[i];
-        if ((t.textContent || '').indexOf('1000P') !== -1 && t.style.display !== 'none') {
-          t.style.display = 'none';
-          if (stats) stats.tooltips++;
+        var img = list[i];
+        var slot = img.getAttribute('data-slot');
+        if (!slot || !PAN24_SPACES[slot]) continue;
+        var next = base + 'spaces/' + slot + '.jpg';
+        if (img.getAttribute('src') !== next) {
+          img.setAttribute('src', next);
+          if (stats) stats.spaces++;
+        }
+      }
+    } catch (_e) {}
+  }
+
+  /* [M] v1.6 (2026-12-26i): PC 헤더 '알루미늄액자'(/71) 드롭다운 소메뉴만 숨김 — Header Code CSS :has() 의 JS 폴백.
+     · 커뮤니티(/51) 하위 메뉴와 회원(Alarm/마이페이지/로그아웃) 드롭다운은 건드리지 않는다. */
+  function pan24MarkNoSub(stats) {
+    try {
+      var list = document.querySelectorAll('#s201905235ce607c67b4b4 .viewport-nav.desktop > li.dropdown');
+      for (var i = 0; i < list.length; i++) {
+        var li = list[i];
+        var a = null;
+        for (var k = 0; k < li.children.length; k++) {
+          if (li.children[k].tagName === 'A') { a = li.children[k]; break; }
+        }
+        var href = a ? (a.getAttribute('href') || '') : '';
+        if (href.indexOf('/71') !== -1 && !li.classList.contains('pan24-nosub')) {
+          li.classList.add('pan24-nosub');
+          if (stats) stats.nosub++;
         }
       }
     } catch (_e) {}
@@ -113,7 +143,7 @@
     } catch (_e) {}
   }
 
-  function pan24DirectInit(mode, q) {
+  function pan24DirectInit(mode, q, base) {
     try {
       if (window.__PAN24_DIRECT_INIT__) return;
       if (!(mode === 'live' || (q && q.get('pan24_new') === '1'))) return;
@@ -122,7 +152,8 @@
       var path = location.pathname || '';
       if (path === '/admin' || path.indexOf('/admin/') === 0) return;
       window.__PAN24_DIRECT_INIT__ = true;
-      var stats = window.__PAN24_DIRECT__ = { rewrites: 0, footer: 0, tooltips: 0 };
+      var pan24Base = base || '';
+      var stats = window.__PAN24_DIRECT__ = { rewrites: 0, footer: 0, spaces: 0, nosub: 0 };
       try { html.classList.add('pan24-v19'); } catch (_e) {}
 
       function applyAnchor(a) {
@@ -153,7 +184,8 @@
         if (domReady) return;
         domReady = true;
         scan(document);
-        pan24HideP1000P(stats);
+        pan24MarkNoSub(stats);
+        pan24SwapSpaces(pan24Base, stats);
         pan24InjectFooter(stats);
         try {
           var mo = new MutationObserver(function (muts) {
@@ -173,7 +205,7 @@
                   var al = n.querySelectorAll('a[href]');
                   for (var k = 0; k < al.length; k++) applyAnchor(al[k]);
                 }
-                if (n.classList && n.classList.contains('tooltip')) pan24HideP1000P(stats);
+                if (n.tagName === 'IMG' && n.getAttribute && (n.getAttribute('data-slot') || '').indexOf('space-') === 0) pan24SwapSpaces(pan24Base, stats);
               }
             }
           });
@@ -230,7 +262,9 @@
 
     /* [L] v1.5 (2026-12-26h): 카테고리 메뉴·버튼 → 대표 주문서 직통 링크 리라이트 + v18 푸터 주입.
        idx 없는 홈·목록에서도 실행돼야 하므로 idx 라우트 블록보다 먼저 호출한다. /admin 제외. */
-    pan24DirectInit(mode, q);
+    var pan24BaseAttr = cur.getAttribute('data-pan24-base') || '';
+    if (pan24BaseAttr && pan24BaseAttr.slice(-1) !== '/') pan24BaseAttr += '/';
+    pan24DirectInit(mode, q, pan24BaseAttr);
 
     var idx = parseInt(q.get('idx') || '', 10);
     if (!idx || isNaN(idx)) return;
