@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v1.7 - v1.6 + 모바일 최상단 #2f2f2f 상단 바 1회 주입 + 베스트 셀러 5↔6 DOM 교환, 2026-12-26j) */
+/* PAN24 Product Detail Route Loader (v1.8 - 방법 A 2단계: 통합 상품 584(출력 포함)·585(액자만) 라우트 + /71→584·/75→585 직통 + 옛 알루미늄 116개 idx(202~365) → 584/585 리다이렉트, 2026-12-26k) */
 (function(){
   var html = document.documentElement;
   var guardReleased = false;
@@ -19,7 +19,7 @@
      · v1.6 (2026-12-26i): 1000P 적립 말풍선 숨김 제거(아임웹 원래 파란 말풍선 복구) · 홈 '어떤 공간에 걸까' 4컷 밝기 보정본 교체 · PC 알루미늄액자(/71) 소메뉴 숨김 클래스(pan24-nosub) 부여.
      · v1.7 (2026-12-26j): 모바일(<=991px) 최상단 #2f2f2f 얇은 상단 바(판24는 단 하나의 제품도 소중히 제작합니다) 1회 주입 — PC 헤더의 검은 유틸리티 바가 모바일 헤더에 없어서.
        베스트 셀러 5번(우드 중형 내추럴) ↔ 6번(알루미늄 일반형 화이트) DOM 노드 통째로 교환(PC·모바일 공통, 이름·가격·별점·이미지·링크 세트 이동). */
-  var PAN24_DIRECT_IDX = {'/71': 204, '/60': 20, '/41': 90, '/43': 33, '/44': 44, '/45': 25, '/47': 92};
+  var PAN24_DIRECT_IDX = {'/71': 584, '/75': 585, '/60': 20, '/41': 90, '/43': 33, '/44': 44, '/45': 25, '/47': 92};
   var PAN24_FOOTER_HTML = [
     '<footer id="pan24-foot-v18" class="p24f" aria-label="판24 푸터">',
     '<div class="p24f__in">',
@@ -28,7 +28,7 @@
     '<p class="p24f__wm">PAN24</p>',
     '<p class="p24f__line">내 사진에 꼭 맞는 크기로 인화해, 완성된 액자로 보내드립니다.</p>',
     '<nav class="p24f__nav" aria-label="푸터 메뉴">',
-    '<a href="/71/?idx=204">알루미늄액자</a>',
+    '<a href="/71/?idx=584">알루미늄액자</a>',
     '<a href="/60/?idx=20">우드액자</a>',
     '<a href="/85">아트프린트</a>',
     '<a href="/41/?idx=90">무테캔버스액자</a>',
@@ -316,6 +316,142 @@
       if (!allow) return;
     }
 
+    /* ===== [A2] 방법 A 2단계: 옛 알루미늄 116개 idx(202~365) → 통합 상품(584/585) 리다이렉트 =====
+       · 기본 OFF. 전환 순간 아래 PAN24_REDIRECT_OLD116 = true 로 바꿔 배포하거나 <script data-pan24-redirect="on">.
+       · 위 preview gate(mode="preview")를 통과했을 때만 여기 도달하므로, 미리보기에서는 ?pan24_new=1 일 때만 동작한다.
+       · 옛 URL 로 들어온 검색 유입을 통합 상품의 같은 조합(?p24=type.size.colorKey)으로 1회 보낸다.
+       · pan24.com / www.pan24.com · /admin 제외. */
+    var PAN24_REDIRECT_OLD116 = false;
+    if (PAN24_REDIRECT_OLD116 || cur.getAttribute('data-pan24-redirect') === 'on') {
+      (function () {
+        var TO_P = '584', TO_F = '585';
+        var MAP = {
+      202: 'p.slim.A4.blackMatte',
+      203: 'p.slim.A3.blackMatte',
+      204: 'p.slim.A2.blackMatte',
+      205: 'p.slim.A1.blackMatte',
+      206: 'p.slim.A0.blackMatte',
+      207: 'p.slim.50x70.blackMatte',
+      208: 'p.slim.60x90.blackMatte',
+      209: 'p.slim.90x120.blackMatte',
+      210: 'p.slim.30x30.blackMatte',
+      211: 'p.slim.40x40.blackMatte',
+      212: 'p.slim.50x50.blackMatte',
+      213: 'p.slim.60x60.blackMatte',
+      214: 'p.slim.70x70.blackMatte',
+      215: 'p.slim.80x80.blackMatte',
+      216: 'p.slim.B4.blackMatte',
+      217: 'p.slim.B3.blackMatte',
+      218: 'p.slim.B2.blackMatte',
+      219: 'p.slim.B1.blackMatte',
+      220: 'p.medium.A4.silverMatte',
+      221: 'p.medium.A3.silverMatte',
+      222: 'p.medium.A2.silverMatte',
+      223: 'p.medium.A1.silverMatte',
+      224: 'p.medium.A0.silverMatte',
+      225: 'p.medium.50x70.silverMatte',
+      226: 'p.medium.60x90.silverMatte',
+      227: 'p.medium.90x120.silverMatte',
+      228: 'p.medium.30x30.silverMatte',
+      229: 'p.medium.40x40.silverMatte',
+      230: 'p.medium.50x50.silverMatte',
+      231: 'p.medium.60x60.silverMatte',
+      232: 'p.medium.70x70.silverMatte',
+      233: 'p.medium.80x80.silverMatte',
+      234: 'p.medium.B4.silverMatte',
+      235: 'p.medium.B3.silverMatte',
+      236: 'p.medium.B2.silverMatte',
+      237: 'p.medium.B1.silverMatte',
+      238: 'p.medium.B0.silverMatte',
+      239: 'p.medium.100x150.silverMatte',
+      240: 'p.large.A4.silverMatte',
+      241: 'p.large.A3.silverMatte',
+      242: 'p.large.A2.silverMatte',
+      243: 'p.large.A1.silverMatte',
+      244: 'p.large.A0.silverMatte',
+      245: 'p.large.50x70.silverMatte',
+      246: 'p.large.60x90.silverMatte',
+      247: 'p.large.90x120.silverMatte',
+      248: 'p.large.30x30.silverMatte',
+      249: 'p.large.40x40.silverMatte',
+      250: 'p.large.50x50.silverMatte',
+      251: 'p.large.60x60.silverMatte',
+      252: 'p.large.70x70.silverMatte',
+      253: 'p.large.80x80.silverMatte',
+      254: 'p.large.B4.silverMatte',
+      255: 'p.large.B3.silverMatte',
+      256: 'p.large.B2.silverMatte',
+      257: 'p.large.B1.silverMatte',
+      258: 'p.large.B0.silverMatte',
+      259: 'p.large.100x150.silverMatte',
+      303: 'f.slim.A4.blackMatte',
+      304: 'f.slim.A3.blackMatte',
+      305: 'f.slim.A2.blackMatte',
+      306: 'f.slim.A1.blackMatte',
+      307: 'f.slim.A0.blackMatte',
+      308: 'f.slim.50x70.blackMatte',
+      309: 'f.slim.60x90.blackMatte',
+      310: 'f.slim.90x120.blackMatte',
+      311: 'f.slim.30x30.blackMatte',
+      312: 'f.slim.40x40.blackMatte',
+      313: 'f.slim.50x50.blackMatte',
+      314: 'f.slim.60x60.blackMatte',
+      315: 'f.slim.70x70.blackMatte',
+      316: 'f.slim.80x80.blackMatte',
+      317: 'f.slim.B4.blackMatte',
+      318: 'f.slim.B3.blackMatte',
+      319: 'f.slim.B2.blackMatte',
+      320: 'f.slim.B1.blackMatte',
+      325: 'f.medium.A4.silverMatte',
+      326: 'f.medium.A3.silverMatte',
+      327: 'f.medium.A2.silverMatte',
+      328: 'f.medium.A1.silverMatte',
+      329: 'f.medium.A0.silverMatte',
+      330: 'f.medium.50x70.silverMatte',
+      331: 'f.medium.60x90.silverMatte',
+      332: 'f.medium.90x120.silverMatte',
+      333: 'f.medium.30x30.silverMatte',
+      334: 'f.medium.40x40.silverMatte',
+      335: 'f.medium.50x50.silverMatte',
+      336: 'f.medium.60x60.silverMatte',
+      337: 'f.medium.70x70.silverMatte',
+      338: 'f.medium.80x80.silverMatte',
+      339: 'f.medium.B4.silverMatte',
+      340: 'f.medium.B3.silverMatte',
+      341: 'f.medium.B2.silverMatte',
+      342: 'f.medium.B1.silverMatte',
+      343: 'f.medium.B0.silverMatte',
+      344: 'f.medium.100x150.silverMatte',
+      345: 'f.large.A4.silverMatte',
+      346: 'f.large.A3.silverMatte',
+      347: 'f.large.A2.silverMatte',
+      348: 'f.large.A1.silverMatte',
+      349: 'f.large.A0.silverMatte',
+      350: 'f.large.50x70.silverMatte',
+      351: 'f.large.60x90.silverMatte',
+      353: 'f.large.90x120.silverMatte',
+      354: 'f.large.30x30.silverMatte',
+      355: 'f.large.40x40.silverMatte',
+      356: 'f.large.50x50.silverMatte',
+      357: 'f.large.60x60.silverMatte',
+      358: 'f.large.70x70.silverMatte',
+      359: 'f.large.80x80.silverMatte',
+      360: 'f.large.B4.silverMatte',
+      361: 'f.large.B3.silverMatte',
+      362: 'f.large.B2.silverMatte',
+      363: 'f.large.B1.silverMatte',
+      364: 'f.large.B0.silverMatte',
+      365: 'f.large.100x150.silverMatte'
+        };
+        if (location.hostname !== 'pan24.com' && location.hostname !== 'www.pan24.com') return;
+        if (location.pathname.indexOf('/admin') === 0) return;
+        var rm = /[?&]idx=(\d+)/.exec(location.search); if (!rm) return;
+        var v = MAP[rm[1]]; if (!v) return;
+        var pv = v.split('.');
+        location.replace('/' + (pv[0] === 'p' ? '71' : '75') + '/?idx=' + (pv[0] === 'p' ? TO_P : TO_F) + '&p24=' + pv.slice(1).join('.'));
+      })();
+    }
+
     /* [L] v1.5 (2026-12-26h): 카테고리 메뉴·버튼 → 대표 주문서 직통 링크 리라이트 + v18 푸터 주입.
        idx 없는 홈·목록에서도 실행돼야 하므로 idx 라우트 블록보다 먼저 호출한다. /admin 제외. */
     var pan24BaseAttr = cur.getAttribute('data-pan24-base') || '';
@@ -329,7 +465,7 @@
     if (!base) return;
     if (base.slice(-1) !== '/') base += '/';
     var ver = cur.getAttribute('data-pan24-ver') || '20261226';
-    var ROUTES = {"pan24-acrylic.js":[44,45],"pan24-aluminum.js":[202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,353,354,355,356,357,358,359,360,361,362,363,364,365],"pan24-canvas.js":[90],"pan24-openframe.js":[33,34,35],"pan24-pbb.js":[25,26,27,28,29,30,31,74,84,85,98,370,371],"pan24-poster.js":[91,92,93],"pan24-wood.js":[20,21,24,120,121]};
+    var ROUTES = {"pan24-acrylic.js":[44,45],"pan24-aluminum.js":[202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,353,354,355,356,357,358,359,360,361,362,363,364,365,584,585],"pan24-canvas.js":[90],"pan24-openframe.js":[33,34,35],"pan24-pbb.js":[25,26,27,28,29,30,31,74,84,85,98,370,371],"pan24-poster.js":[91,92,93],"pan24-wood.js":[20,21,24,120,121]};
     var target = null;
     for (var file in ROUTES) {
       if (ROUTES.hasOwnProperty(file) && ROUTES[file].indexOf(idx) !== -1) {
