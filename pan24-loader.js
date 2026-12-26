@@ -19,7 +19,7 @@
      · v1.6 (2026-12-26i): 1000P 적립 말풍선 숨김 제거(아임웹 원래 파란 말풍선 복구) · 홈 '어떤 공간에 걸까' 4컷 밝기 보정본 교체 · PC 알루미늄액자(/71) 소메뉴 숨김 클래스(pan24-nosub) 부여.
      · v1.7 (2026-12-26j): 모바일(<=991px) 최상단 #2f2f2f 얇은 상단 바(판24는 단 하나의 제품도 소중히 제작합니다) 1회 주입 — PC 헤더의 검은 유틸리티 바가 모바일 헤더에 없어서.
        베스트 셀러 5번(우드 중형 내추럴) ↔ 6번(알루미늄 일반형 화이트) DOM 노드 통째로 교환(PC·모바일 공통, 이름·가격·별점·이미지·링크 세트 이동). */
-  var PAN24_DIRECT_IDX = {'/71': 584, '/75': 585, '/60': 20, '/41': 90, '/43': 33, '/44': 44, '/45': 25, '/47': 92};
+  var PAN24_DIRECT_IDX = {'/71': 584, '/75': 585, '/60': 20, '/41': 90, '/43': 33, '/44': 44, '/45': 30, '/47': 92};
   var PAN24_FOOTER_HTML = [
     '<footer id="pan24-foot-v18" class="p24f" aria-label="판24 푸터">',
     '<div class="p24f__in">',
@@ -34,7 +34,7 @@
     '<a href="/41/?idx=90">무테캔버스액자</a>',
     '<a href="/43/?idx=33">오픈개폐형액자</a>',
     '<a href="/44/?idx=44">아크릴액자</a>',
-    '<a href="/45/?idx=25">출력/보드/X배너/브로마이드</a>',
+    '<a href="/45/?idx=30">출력/보드/X배너/브로마이드</a>',
     '<a href="/47/?idx=92">학회포스터</a>',
     '<a href="/51">커뮤니티</a>',
     '<a href="/50">개인결제</a>',
@@ -152,6 +152,33 @@
     } catch (_e) {}
   }
 
+  /* [H] v1.9 (2026-12-26q): PC 헤더 오른쪽(Search 옆) 회원(→/login 또는 로그인 시 /mypage)·장바구니(→/shop_cart) 아이콘 2개.
+     · 모바일 헤더에는 이미 장바구니/검색 아이콘이 있어서 PC(>=992px)에서만 보이게 Header Code CSS 가 #pan24-hdr-icons 를 숨긴다.
+     · 선 SVG 아이콘은 main-v2(index.html) 헤더의 회원·쇼핑백 아이콘과 같은 모양(24x24, stroke 1.6, round). */
+  var PAN24_HDR_ICON_ACC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.2-3.4 3.9-5.2 7.2-5.2s6 1.8 7.2 5.2"/></svg>';
+  var PAN24_HDR_ICON_CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.2h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>';
+  function pan24PcHeaderIcons(stats) {
+    try {
+      if (document.getElementById('pan24-hdr-icons')) return;
+      var row = document.getElementById('s201905235ce5ecb8dc681');
+      if (!row) return;
+      var col = row.querySelector('.inline-col-group-right .inline-col');
+      if (!col) return;
+      var logged = false;
+      try { logged = !!(document.querySelector('#doz_header_wrap a[href*="logout.cm"], #doz_header_wrap a[href*="/logout"], #doz_header_wrap .profile-area a[href*="mypage"]')); } catch (_e) {}
+      var wrap = document.createElement('div');
+      wrap.id = 'pan24-hdr-icons';
+      wrap.setAttribute('role', 'group');
+      wrap.setAttribute('aria-label', '회원 · 장바구니');
+      var accHref = logged ? '/mypage' : '/login';
+      var accLabel = logged ? '마이페이지' : '로그인';
+      wrap.innerHTML = '<a class="pan24-hdr-ic" id="pan24-hdr-account" href="' + accHref + '" aria-label="' + accLabel + '">' + PAN24_HDR_ICON_ACC + '</a>'
+        + '<a class="pan24-hdr-ic" id="pan24-hdr-cart" href="/shop_cart" aria-label="장바구니">' + PAN24_HDR_ICON_CART + '</a>';
+      col.appendChild(wrap);
+      if (stats) stats.hdrIcons = 1;
+    } catch (_e) {}
+  }
+
   /* [B] v1.7 (2026-12-26j): 베스트 셀러 5번 ↔ 6번 위치 교환.
      · 5번 '우드액자 중형 내추럴' 바로 뒤에 6번 '알루미늄 일반형 화이트'가 있으면 화이트 노드를 통째로 내추럴 앞으로 옮긴다.
      · .prod 한 덩어리(href·이미지·가격·별점·상품명)가 세트로 움직여 PC 그리드·모바일 스와이프 둘 다 ⑤ 화이트 ⑥ 내추럴. 이미 바뀌었으면 아무것도 안 함. */
@@ -206,7 +233,7 @@
       if (path === '/admin' || path.indexOf('/admin/') === 0) return;
       window.__PAN24_DIRECT_INIT__ = true;
       var pan24Base = base || '';
-      var stats = window.__PAN24_DIRECT__ = { rewrites: 0, footer: 0, spaces: 0, nosub: 0, topbar: 0, bestSwap: 0 };
+      var stats = window.__PAN24_DIRECT__ = { rewrites: 0, footer: 0, spaces: 0, nosub: 0, topbar: 0, bestSwap: 0, hdrIcons: 0 };
       try { html.classList.add('pan24-v19'); } catch (_e) {}
 
       function applyAnchor(a) {
@@ -241,6 +268,7 @@
         pan24SwapSpaces(pan24Base, stats);
         pan24MobileTopbar(stats);
         pan24SwapBest(stats);
+        pan24PcHeaderIcons(stats);
         pan24InjectFooter(stats);
         try {
           var mo = new MutationObserver(function (muts) {
@@ -262,6 +290,7 @@
                 }
                 if (n.tagName === 'IMG' && n.getAttribute && (n.getAttribute('data-slot') || '').indexOf('space-') === 0) pan24SwapSpaces(pan24Base, stats);
                 if (n.id === 'inline_header_mobile' || n.id === 'prodTrack' || (n.classList && n.classList.contains('prod'))) { pan24MobileTopbar(stats); pan24SwapBest(stats); }
+                if (!document.getElementById('pan24-hdr-icons') && (n.id === 's201905235ce5ecb8dc681' || (n.querySelector && n.querySelector('.inline-col-group-right')))) pan24PcHeaderIcons(stats);
               }
             }
           });
@@ -287,6 +316,7 @@
           if (a) applyAnchor(a);
         } catch (_e) {}
       };
+      window.addEventListener('load', function () { pan24PcHeaderIcons(stats); });
       window.addEventListener('click', onClickCapture, true);
       window.addEventListener('auxclick', onClickCapture, true);
     } catch (_e) {}
@@ -448,8 +478,11 @@
         var rm = /[?&]idx=(\d+)/.exec(location.search); if (!rm) return;
         var v = MAP[rm[1]]; if (!v) return;
         var pv = v.split('.');
+        try { window.__PAN24_REDIRECTING__ = true; } catch (_e) {}
         location.replace('/' + (pv[0] === 'p' ? '71' : '75') + '/?idx=' + (pv[0] === 'p' ? TO_P : TO_F) + '&p24=' + pv.slice(1).join('.'));
       })();
+      /* 떠나는 문서에 번들(위젯)을 더 주입하면 언로드 레이스로 insertBefore null 오류가 나므로 즉시 종료 */
+      if (window.__PAN24_REDIRECTING__) return;
     }
 
     /* [L] v1.5 (2026-12-26h): 카테고리 메뉴·버튼 → 대표 주문서 직통 링크 리라이트 + v18 푸터 주입.
