@@ -1,10 +1,208 @@
-/* PAN24 Product Detail Route Loader (v1.4 - safe canary gate + ivory curtain fade + bundle preload + FOUC guard + native detail hide + mobile chat lift + option-click scroll keep, 2026-12-26e) */
+/* PAN24 Product Detail Route Loader (v1.5 - v1.4 + category direct-order link rewrite (/71→?idx=204 …) + v18 footer inject + 1000P tooltip hide, 2026-12-26h) */
 (function(){
   var html = document.documentElement;
   var guardReleased = false;
   var CURTAIN_ID = 'pan24-soft-curtain';
   var CURTAIN_CSS_ID = 'pan24-curtain-css';
   var CURTAIN_CSS = "#pan24-soft-curtain{position:fixed;top:0;left:0;right:0;bottom:0;margin:0;padding:0;border:0;background:#FAF9F5;z-index:2147483000;opacity:1;transition:opacity 180ms ease;display:flex;align-items:center;justify-content:center;box-sizing:border-box;}#pan24-soft-curtain.pan24-sc-out{opacity:0 !important;pointer-events:none !important;}#pan24-soft-curtain .pan24-sc-box{display:flex;flex-direction:column;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:13px;font-weight:500;letter-spacing:.02em;line-height:1.2;color:#8B8474;}#pan24-soft-curtain .pan24-sc-spin{display:block;width:22px;height:22px;border-radius:50%;border:2px solid #E7E2D4;border-top-color:#A69B7D;box-sizing:border-box;animation:pan24scspin .7s linear infinite;}#pan24-soft-curtain .pan24-sc-bar{position:absolute;left:0;top:0;width:100%;height:3px;overflow:hidden;background:rgba(166,155,125,.18);}#pan24-soft-curtain .pan24-sc-bar i{position:absolute;top:0;left:0;width:32%;height:100%;background:#B3A98C;border-radius:0 3px 3px 0;animation:pan24scbar 1.1s ease-in-out infinite;}@keyframes pan24scspin{to{transform:rotate(360deg)}}@keyframes pan24scbar{0%{left:-34%}100%{left:100%}}@media (prefers-reduced-motion:reduce){#pan24-soft-curtain .pan24-sc-spin{animation:none;}#pan24-soft-curtain .pan24-sc-bar i{animation:none;left:34%;}}";
+
+  /* ===== [L] v1.5 (2026-12-26h): 7개 라인업 메뉴·버튼 → 대표 주문서 직통 연결 + v18 푸터 주입 =====
+     · /71 /60 /41 /43 /44 /45 /47 — 정확히 이 7개 pathname(끝에 '/' 하나만 더 허용)만
+       같은 경로 '/71/?idx=204' 형태로 href만 교체한다. (하위 경로 /71/xxx 는 건드리지 않음)
+     · search 에 idx= 가 이미 있으면 절대 건드리지 않음(기존 특정 상품 링크 보존).
+       그 밖의 쿼리·해시는 그대로 두고 idx= 만 덧붙인다.
+     · 동일 오리진(pan24.com / www.pan24.com) + data-pan24-mode="live" 또는 ?pan24_new=1 에서만,
+       /admin 에서는 절대 동작하지 않는다.
+     · idx 있는 대상 143개 상품 페이지가 아니어도(홈·목록·게시판) 실행돼야 하므로 idx 라우트 블록보다 먼저 호출한다.
+     · DOMContentLoaded 전체 스캔 + MutationObserver(추가 노드/ href 변경) + 캡처 click 리스너(안전망).
+     · 같은 1회 배포에 v18 푸터(#pan24-foot-v18)도 1회 주입한다(기존 아임웹 푸터는 Header Code CSS로 숨김). */
+  var PAN24_DIRECT_IDX = {'/71': 204, '/60': 20, '/41': 90, '/43': 33, '/44': 44, '/45': 25, '/47': 92};
+  var PAN24_FOOTER_HTML = [
+    '<footer id="pan24-foot-v18" class="p24f" aria-label="판24 푸터">',
+    '<div class="p24f__in">',
+    '<div class="p24f__top">',
+    '<div class="p24f__brand">',
+    '<p class="p24f__wm">PAN24</p>',
+    '<p class="p24f__line">내 사진에 꼭 맞는 크기로 인화해, 완성된 액자로 보내드립니다.</p>',
+    '<nav class="p24f__nav" aria-label="푸터 메뉴">',
+    '<a href="/71/?idx=204">알루미늄액자</a>',
+    '<a href="/60/?idx=20">우드액자</a>',
+    '<a href="/85">아트프린트</a>',
+    '<a href="/41/?idx=90">무테캔버스액자</a>',
+    '<a href="/43/?idx=33">오픈개폐형액자</a>',
+    '<a href="/44/?idx=44">아크릴액자</a>',
+    '<a href="/45/?idx=25">출력/보드/X배너/브로마이드</a>',
+    '<a href="/47/?idx=92">학회포스터</a>',
+    '<a href="/51">커뮤니티</a>',
+    '<a href="/50">개인결제</a>',
+    '</nav>',
+    '<p class="p24f__util">',
+    '<a href="/54">오시는 길</a>',
+    '<a href="/59">회사소개</a>',
+    '<a href="/?mode=policy">이용약관</a>',
+    '<a href="/?mode=privacy">개인정보처리방침</a>',
+    '</p>',
+    '</div>',
+    '<dl class="p24f__contact">',
+    '<div><dt>전화</dt><dd><a href="tel:031-975-0628">031-975-0628</a></dd></div>',
+    '<div><dt>이메일</dt><dd><a href="mailto:intu669@naver.com">intu669@naver.com</a></dd></div>',
+    '<div><dt>상담시간</dt><dd>평일 09:00~18:00 · 토요일 09:00~13:00(전화상담)<br>일요일·공휴일 휴무 · 점심 12:00~13:00</dd></div>',
+    '</dl>',
+    '</div>',
+    '<div class="p24f__biz">',
+    '<p><strong>판24</strong> · 대표 정승욱 · 사업자등록번호 <span class="p24f__nw">512-12-21364</span></p>',
+    '<p>전화 <span class="p24f__nw">031-975-0628</span> · 팩스 <span class="p24f__nw">031-975-0629</span></p>',
+    '<p>주소 경기도 파주시 가온로 205 · 공장 경기도 파주시 탄현면 장릉로 30-7 1동, 2동</p>',
+    '<p>통신판매업신고번호 2025-경기파주-4383호 · 개인정보관리책임자 정승욱</p>',
+    '<p class="p24f__copy">© 2026 PAN24 · <span class="p24f__host">Hosting by (주)아임웹</span></p>',
+    '</div>',
+    '</div>',
+    '</footer>'
+  ].join('');
+
+  function pan24DirectHref(cur) {
+    if (cur == null) return null;
+    var raw = String(cur).replace(/^\s+|\s+$/g, '');
+    if (!raw || raw.charAt(0) === '#') return null;
+    if (/^(javascript|mailto|tel|sms|data|blob):/i.test(raw)) return null;
+    var u;
+    try { u = new URL(raw, location.href); } catch (_e) { return null; }
+    var host = (u.hostname || '').toLowerCase();
+    if (host !== 'pan24.com' && host !== 'www.pan24.com') return null;
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+    var p = u.pathname || '';
+    var key = (p.length > 1 && p.charAt(p.length - 1) === '/') ? p.slice(0, -1) : p;
+    if (!Object.prototype.hasOwnProperty.call(PAN24_DIRECT_IDX, key)) return null;
+    if (p !== key && p !== key + '/') return null;   /* /71/xxx 같은 하위 경로는 제외 */
+    var s = u.search || '';
+    if (/[?&]idx=/i.test(s)) return null;            /* 이미 idx= 있으면 절대 건드리지 않음 */
+    if (/[?&]page=/i.test(s)) return null;           /* 목록 페이지 페이징(?page=) 링크는 목록 유지(주문서로 덮지 않음) */
+    var q = (s && s !== '?') ? s : '';
+    var sep = q ? (q.charAt(q.length - 1) === '&' ? '' : '&') : '?';
+    var tail = q + sep + 'idx=' + PAN24_DIRECT_IDX[key] + (u.hash || '');
+    var outPath = key + '/';
+    var isAbs = /^(https?:)?\/\//i.test(raw);
+    return isAbs ? (u.origin + outPath + tail) : (outPath + tail);
+  }
+
+  function pan24HideP1000P(stats) {
+    try {
+      var list = document.querySelectorAll('.tooltip');
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i];
+        if ((t.textContent || '').indexOf('1000P') !== -1 && t.style.display !== 'none') {
+          t.style.display = 'none';
+          if (stats) stats.tooltips++;
+        }
+      }
+    } catch (_e) {}
+  }
+
+  function pan24InjectFooter(stats) {
+    try {
+      if (document.getElementById('pan24-foot-v18')) return;
+      if (!document.body) return;
+      var wrap = document.createElement('div');
+      wrap.innerHTML = PAN24_FOOTER_HTML;
+      var f = wrap.firstChild;
+      if (!f) return;
+      var old = document.getElementById('doz_footer_wrap') || document.getElementById('doz_footer');
+      if (old && old.parentNode) old.parentNode.insertBefore(f, old);
+      else document.body.appendChild(f);
+      if (stats) stats.footer = 1;
+    } catch (_e) {}
+  }
+
+  function pan24DirectInit(mode, q) {
+    try {
+      if (window.__PAN24_DIRECT_INIT__) return;
+      if (!(mode === 'live' || (q && q.get('pan24_new') === '1'))) return;
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      window.__PAN24_DIRECT_INIT__ = true;
+      var stats = window.__PAN24_DIRECT__ = { rewrites: 0, footer: 0, tooltips: 0 };
+      try { html.classList.add('pan24-v19'); } catch (_e) {}
+
+      function applyAnchor(a) {
+        try {
+          if (!a || a.tagName !== 'A') return;
+          var cur = a.getAttribute('href');
+          if (cur == null) return;
+          var next = pan24DirectHref(cur);
+          if (next && next !== cur) {
+            a.setAttribute('href', next);
+            stats.rewrites++;
+          }
+        } catch (_e) {}
+      }
+      function scan(root) {
+        try {
+          if (!root) return;
+          if (root.nodeType === 1 && root.tagName === 'A') applyAnchor(root);
+          if (root.querySelectorAll) {
+            var list = root.querySelectorAll('a[href]');
+            for (var i = 0; i < list.length; i++) applyAnchor(list[i]);
+          }
+        } catch (_e) {}
+      }
+
+      var domReady = false;
+      function onReady() {
+        if (domReady) return;
+        domReady = true;
+        scan(document);
+        pan24HideP1000P(stats);
+        pan24InjectFooter(stats);
+        try {
+          var mo = new MutationObserver(function (muts) {
+            for (var i = 0; i < muts.length; i++) {
+              var m = muts[i];
+              if (!m) continue;
+              if (m.type === 'attributes') {
+                if (m.target && m.target.tagName === 'A') applyAnchor(m.target);
+                continue;
+              }
+              var nodes = m.addedNodes || [];
+              for (var j = 0; j < nodes.length; j++) {
+                var n = nodes[j];
+                if (!n || n.nodeType !== 1) continue;
+                if (n.tagName === 'A') applyAnchor(n);
+                if (n.querySelectorAll) {
+                  var al = n.querySelectorAll('a[href]');
+                  for (var k = 0; k < al.length; k++) applyAnchor(al[k]);
+                }
+                if (n.classList && n.classList.contains('tooltip')) pan24HideP1000P(stats);
+              }
+            }
+          });
+          mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+          window.__PAN24_DIRECT_MO__ = mo;
+        } catch (_e) {}
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onReady, { once: true });
+      } else {
+        onReady();
+      }
+
+      /* 캡처 click 리스너(안전망): 클릭 직전에 href를 한 번 더 확인·교정. 기본 이동(새 탭 포함)은 그대로 둔다. */
+      var onClickCapture = function (ev) {
+        try {
+          var t = ev && ev.target;
+          if (!t) return;
+          var a = null;
+          if (t.tagName === 'A') a = t;
+          else if (t.closest) a = t.closest('a[href]');
+          if (a) applyAnchor(a);
+        } catch (_e) {}
+      };
+      window.addEventListener('click', onClickCapture, true);
+      window.addEventListener('auxclick', onClickCapture, true);
+    } catch (_e) {}
+  }
 
   function pan24ReleaseGuard() {
     if (guardReleased) return;
@@ -29,6 +227,11 @@
       try { if (!allow && sessionStorage.getItem('pan24_new') === '1') allow = true; } catch(_e) {}
       if (!allow) return;
     }
+
+    /* [L] v1.5 (2026-12-26h): 카테고리 메뉴·버튼 → 대표 주문서 직통 링크 리라이트 + v18 푸터 주입.
+       idx 없는 홈·목록에서도 실행돼야 하므로 idx 라우트 블록보다 먼저 호출한다. /admin 제외. */
+    pan24DirectInit(mode, q);
+
     var idx = parseInt(q.get('idx') || '', 10);
     if (!idx || isNaN(idx)) return;
     if (window.__PAN24_LOADER_DONE__) return;
