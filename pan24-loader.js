@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v1.8 - 방법 A 2단계: 통합 상품 584(출력 포함)·585(액자만) 라우트 + /71→584·/75→585 직통 + 옛 알루미늄 116개 idx(202~365) → 584/585 리다이렉트, 2026-12-26k) */
+/* PAN24 Product Detail Route Loader (v1.9 - 2026-12-27b: v19.6 모바일 v15 헤더(로그인 바·알약 카테고리·회원 아이콘) + 마퀴 모바일 1줄 + 로고↔카테고리 틈 0 + 모바일 전 페이지 고정 헤더) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -36,10 +36,14 @@
     "#mobile_slide_menu_wrap .slide-close{display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;top:10px!important;right:10px!important;line-height:1!important;border:0!important;background:transparent!important;z-index:1200!important;box-sizing:border-box!important;}",
     "#mobile_slide_menu_wrap .slide-close i{display:block!important;width:18px;height:18px;line-height:18px;font-size:18px;margin:0;padding:0;}",
     "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m2026122525c46ea4e6c72\"]{margin-bottom:0 !important;}",
-    "@media (max-width:480px){#p24m-root .marquee__list li:nth-child(2)::after,#p24m-root .marquee__list li:nth-child(3)::after{display:none !important;}}",
+    /* [V196] M3: 히어로 밑 띠(마퀴) 모바일 1줄 고정 — 360/384px 에서 줄바꿈 0 (3개 문구 그대로, 글씨 11px · 구분점 간격 축소) */
+    "@media (max-width:480px){#p24m-root .marquee{padding:9px 0 !important;}#p24m-root .marquee__track{justify-content:center !important;}#p24m-root .marquee__list{flex-wrap:nowrap !important;row-gap:0 !important;white-space:nowrap !important;font-size:10.5px !important;letter-spacing:-.02em !important;padding:0 6px !important;text-align:center;}#p24m-root .marquee__list li{flex:0 1 auto !important;min-width:0 !important;white-space:nowrap !important;}#p24m-root .marquee__list li:nth-child(4),#p24m-root .marquee__list li:nth-child(5){display:none !important;}#p24m-root .marquee__list li::after{margin:0 3px !important;width:3px !important;height:3px !important;}#p24m-root .marquee__list li:nth-child(2)::after{display:block !important;}#p24m-root .marquee__list li:nth-child(3)::after{display:none !important;}}",
     "#pan24-hdr-icons{display:none;}",
     "@media (min-width:992px){#doz_header_wrap #s201905235ce5ecb8dc681 .inline-col-group-right .inline-col #pan24-hdr-icons{display:inline-flex!important;align-items:center!important;gap:0!important;margin-left:12px!important;padding-left:10px!important;border-left:1px solid #ECE7DC!important;height:22px!important;flex:0 0 auto!important;}#pan24-hdr-icons .pan24-hdr-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;color:#2C2925!important;text-decoration:none!important;border-radius:50%;flex:0 0 auto;}#pan24-hdr-icons .pan24-hdr-ic:hover{color:#18181B!important;background:#F6F4EF!important;}#pan24-hdr-icons svg{display:block;width:21px;height:21px;}}",
-    "#p24m-root #best,#p24m-root #collections,#p24m-root #community,#p24m-root #about{background:#FCFBF8 !important;}",
+    /* [V196] 8번: 베스트 셀러 밑 #boards-top(질문/견적답변·네이버페이 리뷰) 추가 → 섹션 배경 #FFFFFF ↔ #FCFBF8 교차 재정렬 */
+    "#p24m-root #boards-top{background:#FFFFFF !important;padding-top:calc(clamp(10px,1.1vw,15px) + 1px + clamp(10px,1.1vw,14px)) !important;}",
+    "#p24m-root #best,#p24m-root #artprint,#p24m-root #portfolio,#p24m-root #reviews,#p24m-root #guides{background:#FCFBF8 !important;}",
+    "#p24m-root #spaces,#p24m-root #boards-top,#p24m-root #collections,#p24m-root #community,#p24m-root #about{background:#FFFFFF !important;}",
     "#p24m-root #customer{padding-bottom:78px !important;}",
     "@media (max-width:899px){#p24m-root #customer{padding-bottom:52px !important;}}",
     "#pan24-foot-v18{background:#FAF9F6 !important;border-top:1px solid #ECE9E2 !important;}",
@@ -56,6 +60,27 @@
     "@media (max-width:991px){html.p24-skin{--pan24-sticky-top:var(--pan24-hdr-h,87px)!important;}}",
     "#p24m-root section[id],#p24m-root footer[id]{scroll-margin-top:calc(var(--pan24-hdr-h,121px) + 12px)!important;}",
     "html.pan24-hdr-on{scroll-padding-top:calc(var(--pan24-hdr-h,121px) + 12px);}"
+
+    ,
+    /* ===== [V196] 2026-12-27 (b): 모바일 v15 헤더(로그인 바·알약 카테고리·회원 아이콘) + 모바일 고정 헤더(검정 바 스크롤 아웃 → 로고+카테고리 고정) ===== */
+    /* 모바일 최상단 검정 바: v1.7 fixed → v19.6 in-flow (스크롤 시 위로 사라짐). 자리표시는 더 이상 필요 없음 */
+    "@media (max-width:991px){#pan24-mob-topbar{position:relative !important;top:auto !important;left:auto !important;right:auto !important;bottom:auto !important;justify-content:space-between !important;height:32px !important;padding:0 12px !important;overflow:hidden !important;white-space:nowrap !important;}#pan24-mob-topbar-space{display:none !important;height:0 !important;}}",
+    "#pan24-mob-topbar .p24mt__l{display:flex !important;align-items:center !important;min-width:0 !important;white-space:nowrap !important;}",
+    "#pan24-mob-topbar .p24mt__l a{display:inline-flex !important;align-items:center !important;height:32px !important;padding:0 1px !important;margin:0 !important;color:#E9E6E0 !important;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif !important;font-size:12px !important;font-weight:400 !important;line-height:1 !important;letter-spacing:0 !important;text-decoration:none !important;white-space:nowrap !important;background:transparent !important;border:0 !important;}",
+    "#pan24-mob-topbar .p24mt__l a .text{color:#E9E6E0 !important;font-size:12px !important;line-height:1 !important;letter-spacing:0 !important;}",
+    "#pan24-mob-topbar .p24mt__l a:hover .text,#pan24-mob-topbar .p24mt__l a:focus-visible .text{color:#FFFFFF !important;}",
+    "#pan24-mob-topbar .p24mt__sep{display:inline-block !important;width:1px !important;height:10px !important;margin:0 7px !important;background:#6F6C69 !important;flex:0 0 auto !important;}",
+    "#pan24-mob-topbar .p24mt__l .badge_wrap{display:inline-flex !important;align-items:center !important;margin-left:4px !important;position:static !important;}",
+    "#pan24-mob-topbar .p24mt__l .badge{position:static !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;min-width:14px !important;height:14px !important;padding:0 3px !important;margin:0 !important;border-radius:999px !important;background:#8A8680 !important;color:#FFFFFF !important;font-size:10px !important;font-weight:700 !important;line-height:1 !important;transform:none !important;}",
+    "#pan24-mob-topbar .p24mt__tip{display:inline-flex !important;align-items:center !important;flex:0 0 auto !important;height:20px !important;margin:0 0 0 8px !important;padding:0 8px !important;border-radius:999px !important;background:#00b8ff !important;color:#FFFFFF !important;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif !important;font-size:11px !important;font-weight:700 !important;letter-spacing:0 !important;line-height:1 !important;text-decoration:none !important;white-space:nowrap !important;box-shadow:0 1px 0 rgba(0,0,0,.28) !important;}",
+    /* 모바일 로고 줄 우측 회원 아이콘 (v15: 회원 + 쇼핑백 + 검색) */
+    "@media (max-width:991px){#inline_header_mobile #s201905235ce5ecb8e4a50 .pan24-mob-iccol{width:24px !important;vertical-align:top !important;}#inline_header_mobile #s201905235ce5ecb8e4a50 .pan24-mob-icwrap{display:inline-flex !important;align-items:center !important;justify-content:center !important;height:54px !important;line-height:1 !important;}#inline_header_mobile #s201905235ce5ecb8e4a50 .pan24-mob-ic{display:inline-flex !important;align-items:center !important;justify-content:center !important;width:24px !important;height:54px !important;color:#18181B !important;text-decoration:none !important;}#inline_header_mobile #s201905235ce5ecb8e4a50 .pan24-mob-ic svg{display:block !important;width:21px !important;height:21px !important;}}",
+    /* M2: 모바일 카테고리 바 — v15 스타일 둥근 흰 알약 + 연한 웜 오프화이트(#F6F4EF) 배경 */
+    "@media (max-width:991px){#mobile_carousel_menu{background:#F6F4EF !important;border-bottom:1px solid #E3DDD2 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;}#mobile_carousel_menu>.inline-inside{padding:0 !important;max-width:none !important;width:100% !important;}#mobile_carousel_menu .mobile_carousel_nav{background:transparent !important;border:0 !important;box-shadow:none !important;height:auto !important;padding:8px 0 9px !important;margin:0 !important;}#mobile_carousel_menu .mobile_carousel_nav .mobile_nav_depth{background:transparent !important;border:0 !important;box-shadow:none !important;display:flex !important;align-items:center !important;gap:8px !important;padding:0 14px !important;white-space:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;-webkit-overflow-scrolling:touch !important;scrollbar-width:none !important;}#mobile_carousel_menu .mobile_carousel_nav .mobile_nav_depth::-webkit-scrollbar{display:none !important;}}",
+    "@media (max-width:991px){#mobile_carousel_menu .nav-item{display:inline-flex !important;align-items:center !important;justify-content:center !important;flex:0 0 auto !important;height:34px !important;margin:0 !important;padding:0 14px !important;border-radius:999px !important;border:1px solid #DDD7CC !important;background:#FFFFFF !important;box-shadow:0 1px 2px rgba(24,24,27,.06) !important;box-sizing:border-box !important;vertical-align:middle !important;}#mobile_carousel_menu .nav-item:before{display:none !important;content:none !important;}#mobile_carousel_menu .nav-item>a{display:inline-flex !important;align-items:center !important;height:32px !important;line-height:32px !important;padding:0 !important;margin:0 !important;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif !important;font-size:13px !important;font-weight:600 !important;letter-spacing:-.01em !important;color:#2E2C27 !important;white-space:nowrap !important;background:transparent !important;border:0 !important;}#mobile_carousel_menu .nav-item>a .plain_name{color:#2E2C27 !important;font-size:13px !important;font-weight:600 !important;letter-spacing:-.01em !important;}#mobile_carousel_menu .nav-item.active{border-color:#18181B !important;background:#18181B !important;box-shadow:0 4px 10px -6px rgba(24,24,27,.5) !important;}#mobile_carousel_menu .nav-item.active>a,#mobile_carousel_menu .nav-item.active>a .plain_name{color:#FFFFFF !important;background:transparent !important;}#mobile_carousel_menu .nav-item.active>a{height:32px !important;line-height:32px !important;padding:0 !important;border:0 !important;}}",
+    /* 모바일 고정 상태: 로고 행 top 0(검정 바는 스크롤 아웃) · 카테고리 바는 로고 행 바로 아래(1px 겹침 → 서브픽셀 틈 0) */
+    "html.pan24-hdr-stuck #inline_header_mobile #s201905235ce5ecb8e4a50{top:0 !important;}",
+    "html.pan24-hdr-stuck #mobile_carousel_menu{position:fixed !important;top:var(--pan24-hdr-mobmenu-top,55px) !important;left:0 !important;right:0 !important;width:100% !important;max-width:none !important;margin:0 !important;z-index:995 !important;background:#F6F4EF !important;border-bottom:1px solid #E3DDD2 !important;box-shadow:0 1px 0 rgba(24,24,27,.04) !important;}",
   ].join('\n');
   function pan24V194Style() {
     try {
@@ -113,13 +138,21 @@
             if (el.classList) { el.classList.remove('scroll-to-fixed-fixed'); el.classList.add('_fixed_header_section'); }
             if (el.parentElement && el.parentElement.classList) el.parentElement.classList.remove('tansparent_bg');
           }
+          /* v19.6: 모바일 카테고리 바(#mobile_carousel_menu)도 테마 scrollToFixed 해제 — 로더가 로고 행 바로 아래에 고정 */
+          var mc = document.getElementById('mobile_carousel_menu');
+          if (mc) {
+            if ($) { try { $(mc).removeData('ScrollToFixed'); $(mc).off('.ScrollToFixed'); } catch (_e1b) {} }
+            var mnx = mc.nextElementSibling;
+            if (mnx && (mnx.id === 'spacer' || (mnx.className && String(mnx.className).indexOf('spacer') !== -1)) && mnx.parentNode) mnx.parentNode.removeChild(mnx);
+            mc.style.position = ''; mc.style.top = ''; mc.style.left = ''; mc.style.width = ''; mc.style.zIndex = ''; mc.style.marginLeft = '';
+          }
         } catch (_e2) {}
       }
       function themeAttached() {
         try {
           var $ = window.jQuery;
           if (!$) return false;
-          return !!($('#' + PAN24_HDR_IDS[0]).data('ScrollToFixed') || $('#' + PAN24_HDR_IDS[1]).data('ScrollToFixed') || $('#' + PAN24_HDR_IDS[2]).data('ScrollToFixed'));
+          return !!($('#' + PAN24_HDR_IDS[0]).data('ScrollToFixed') || $('#' + PAN24_HDR_IDS[1]).data('ScrollToFixed') || $('#' + PAN24_HDR_IDS[2]).data('ScrollToFixed') || $('#mobile_carousel_menu').data('ScrollToFixed'));
         } catch (_e3) { return false; }
       }
       function shown(el) {
@@ -127,7 +160,7 @@
         var r = el.getBoundingClientRect();
         return r.width > 0 && r.height > 0;
       }
-      function hh(el) { return el ? Math.round(el.getBoundingClientRect().height) : 0; }
+      function hh(el) { if (!el) return 0; var r = el.getBoundingClientRect(); return Math.round(r.height * 100) / 100; }
 
       var ticking = false;
       function update() {
@@ -136,17 +169,24 @@
           if (!document.body) return;
           if (themeAttached()) neutral();
           var sy = window.pageYOffset || window.scrollY || docEl.scrollTop || 0;
-          var hdrH = 0, comp = 0, menuTop = 0, top = 0, stuck = false;
+          var hdrH = 0, comp = 0, menuTop = 0, top = 0, stuck = false, mobMenuTop = 0;
           if (shown(pcLogo) && shown(pcMenu)) {
             var logoH = hh(pcLogo), menuH = hh(pcMenu), utilH = shown(pcUtil) ? hh(pcUtil) : 0;
-            menuTop = logoH; top = 0; hdrH = logoH + menuH; comp = hdrH;
+            /* v19.6(1번): 로고 행 실측 높이(소수 포함) 그대로 + 1px 겹침 → DPR 1x/2x 어디서도 로고↔카테고리 틈 0 */
+            menuTop = Math.max(0, logoH - 1); top = 0; hdrH = Math.round((menuTop + menuH) * 100) / 100; comp = hdrH;
             stuck = sy >= Math.max(1, utilH);
           } else if (shown(mobRow)) {
             var rowH = hh(mobRow);
             var mtEl = document.getElementById('pan24-mob-topbar');
             var topH = (mtEl && shown(mtEl)) ? hh(mtEl) : 0;
-            top = topH; menuTop = 0; hdrH = topH + rowH; comp = rowH;
-            stuck = sy > 0;
+            var mcEl = document.getElementById('mobile_carousel_menu');
+            var mcH = (mcEl && shown(mcEl)) ? hh(mcEl) : 0;
+            /* v19.6: 모바일도 PC 처럼 검정 바는 스크롤 아웃(sy>=topH) → 로고 행 top 0 + 카테고리 바(mcEl) 로고 행 바로 아래 고정 */
+            mobMenuTop = Math.max(0, rowH - 1);
+            top = 0; menuTop = 0;
+            hdrH = Math.round(((mcH > 0 ? (mobMenuTop + mcH) : rowH)) * 100) / 100;
+            comp = Math.round(((mcH > 0 ? (rowH + mcH) : rowH)) * 100) / 100;
+            stuck = topH > 0 ? (sy >= Math.max(1, topH)) : (sy > 0);
           } else {
             return;
           }
@@ -154,6 +194,7 @@
           docEl.style.setProperty('--pan24-hdr-comp', comp + 'px');
           docEl.style.setProperty('--pan24-hdr-menu-top', menuTop + 'px');
           docEl.style.setProperty('--pan24-hdr-top', top + 'px');
+          docEl.style.setProperty('--pan24-hdr-mobmenu-top', mobMenuTop + 'px');
           docEl.classList.add('pan24-hdr-on');
           if (stuck) docEl.classList.add('pan24-hdr-stuck'); else docEl.classList.remove('pan24-hdr-stuck');
         } catch (_e4) {}
@@ -312,21 +353,85 @@
      · 아임웹 PC 헤더(#inline_header_normal)의 검은 유틸리티 바(#s201905235ce5ecb8dc643)는 모바일(<=991px)에서 통째로 display:none 이라 안 보인다.
      · 그래서 #inline_header_mobile 맨 앞에 바(#pan24-mob-topbar, position:fixed top:0) + 자리표시(#pan24-mob-topbar-space, 32px)를 한 번만 넣는다(중복 0).
      · 높이·색·글자는 Header Code CSS(@media max-width 991px)가 담당. PC(>=992px)에서는 둘 다 display:none. */
+  /* v19.6(M1): 모바일 최상단 검정 바 = v15 스타일 — 좌측 로그인 | 회원가입 | 장바구니(아임웹 PC 유틸 바 #s...dc643 의 로그인 위젯을 그대로 복제 → 로그인 상태에선 테마가 렌더한 로그아웃/마이페이지 등이 자연스럽게 따라옴)
+     · 우측 파란 말풍선 '바로 쓰는 1000P 적립!' (회원가입과 같은 동작). 스크롤 시 검정 바는 in-flow 라 위로 사라진다. */
+  function pan24Logged() {
+    try {
+      var g = document.querySelector('#inline_header_mobile .member-info.guest, #mobile_slide_menu_wrap .member-info.guest, .member-info.guest');
+      if (g) return false;
+      if (document.querySelector('.member-info')) return true;
+      if (document.querySelector('#s201905235ce5ecb8dc643 a[href*="logout"], #s201905235ce5ecb8dc643 a[href*="mypage"]')) return true;
+      return false;
+    } catch (_e) { return false; }
+  }
   function pan24MobileTopbar(stats) {
     try {
       if (document.getElementById('pan24-mob-topbar')) return;
       var ih = document.getElementById('inline_header_mobile');
       if (!ih) return;
-      var sp = document.createElement('div');
-      sp.id = 'pan24-mob-topbar-space';
-      sp.setAttribute('aria-hidden', 'true');
       var bar = document.createElement('div');
       bar.id = 'pan24-mob-topbar';
       bar.setAttribute('role', 'presentation');
-      bar.textContent = '판24는 단 하나의 제품도 소중히 제작합니다';
-      ih.insertBefore(sp, ih.firstChild);
+      var left = document.createElement('div');
+      left.className = 'p24mt__l';
+      var src = document.querySelector('#s201905235ce5ecb8dc643 [data-widget-type="inline_login_btn"] .btn-wrap') || document.querySelector('#doz_header_wrap [data-widget-type="inline_login_btn"] .btn-wrap');
+      var joinOnclick = '';
+      if (src) {
+        var items = src.querySelectorAll('.login_btn_item');
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var a0 = it.querySelector('a');
+          if (!a0) {
+            if (it.querySelector('.line')) { var sep = document.createElement('span'); sep.className = 'p24mt__sep'; left.appendChild(sep); }
+            continue;
+          }
+          var txt = (a0.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+          if (!txt) continue;
+          var cp = a0.cloneNode(true);
+          cp.removeAttribute('data-toggle'); cp.removeAttribute('data-placement'); cp.removeAttribute('data-original-title'); cp.removeAttribute('title'); cp.className = 'p24mt__a';
+          if ((cp.getAttribute('onclick') || '').indexOf('openJoinPatternChoice') !== -1) joinOnclick = cp.getAttribute('onclick');
+          if (cp.querySelector('.text')) cp.querySelector('.text').className = 'text';
+          left.appendChild(cp);
+        }
+      } else {
+        var lg = pan24Logged();
+        left.innerHTML = '<a class="p24mt__a" href="' + (lg ? '/logout' : '/login') + '"><span class="text">' + (lg ? '로그아웃' : '로그인') + '</span></a>'
+          + '<span class="p24mt__sep"></span><a class="p24mt__a" href="/shop_cart"><span class="text">장바구니</span></a>';
+      }
+      bar.appendChild(left);
+      var tip = document.createElement('a');
+      tip.className = 'p24mt__tip';
+      tip.textContent = '바로 쓰는 1000P 적립!';
+      if (joinOnclick) tip.setAttribute('onclick', joinOnclick);
+      tip.setAttribute('href', joinOnclick ? 'javascript:;' : '/login');
+      bar.appendChild(tip);
       ih.insertBefore(bar, ih.firstChild);
       if (stats) stats.topbar = 1;
+    } catch (_e) {}
+  }
+  /* v19.6(M1): 모바일 로고 줄 우측에 회원 아이콘(→ /login, 로그인 시 /shop_mypage) — 기존 쇼핑백(+검색) 왼쪽에 추가 */
+  function pan24MobHeaderIcons(stats) {
+    try {
+      if (document.getElementById('pan24-mob-account')) return;
+      var row = document.getElementById('s201905235ce5ecb8e4a50');
+      if (!row) return;
+      var right = row.querySelector('.inline-col-group-right');
+      if (!right) return;
+      var logged = pan24Logged();
+      var col = document.createElement('div');
+      col.setAttribute('data-type', 'grid');
+      col.className = 'inline-col pan24-mob-iccol';
+      var wrap = document.createElement('div');
+      wrap.className = 'pan24-mob-icwrap';
+      var a = document.createElement('a');
+      a.className = 'pan24-mob-ic';
+      a.id = 'pan24-mob-account';
+      a.href = logged ? '/shop_mypage' : '/login';
+      a.setAttribute('aria-label', logged ? '마이페이지' : '로그인');
+      a.innerHTML = PAN24_HDR_ICON_ACC;
+      wrap.appendChild(a); col.appendChild(wrap);
+      right.insertBefore(col, right.firstChild);
+      if (stats) stats.mobAcc = 1;
     } catch (_e) {}
   }
 
@@ -342,13 +447,12 @@
       if (!row) return;
       var col = row.querySelector('.inline-col-group-right .inline-col');
       if (!col) return;
-      var logged = false;
-      try { logged = !!(document.querySelector('#doz_header_wrap a[href*="logout.cm"], #doz_header_wrap a[href*="/logout"], #doz_header_wrap .profile-area a[href*="mypage"]')); } catch (_e) {}
+      var logged = pan24Logged();
       var wrap = document.createElement('div');
       wrap.id = 'pan24-hdr-icons';
       wrap.setAttribute('role', 'group');
       wrap.setAttribute('aria-label', '회원 · 장바구니');
-      var accHref = logged ? '/mypage' : '/login';
+      var accHref = logged ? '/shop_mypage' : '/login';
       var accLabel = logged ? '마이페이지' : '로그인';
       wrap.innerHTML = '<a class="pan24-hdr-ic" id="pan24-hdr-account" href="' + accHref + '" aria-label="' + accLabel + '">' + PAN24_HDR_ICON_ACC + '</a>'
         + '<a class="pan24-hdr-ic" id="pan24-hdr-cart" href="/shop_cart" aria-label="장바구니">' + PAN24_HDR_ICON_CART + '</a>';
@@ -445,6 +549,7 @@
         pan24MarkNoSub(stats);
         pan24SwapSpaces(pan24Base, stats);
         pan24MobileTopbar(stats);
+        pan24MobHeaderIcons(stats);
         pan24SwapBest(stats);
         pan24PcHeaderIcons(stats);
         pan24InjectFooter(stats);
@@ -467,7 +572,7 @@
                   for (var k = 0; k < al.length; k++) applyAnchor(al[k]);
                 }
                 if (n.tagName === 'IMG' && n.getAttribute && (n.getAttribute('data-slot') || '').indexOf('space-') === 0) pan24SwapSpaces(pan24Base, stats);
-                if (n.id === 'inline_header_mobile' || n.id === 'prodTrack' || (n.classList && n.classList.contains('prod'))) { pan24MobileTopbar(stats); pan24SwapBest(stats); }
+                if (n.id === 'inline_header_mobile' || n.id === 'prodTrack' || (n.classList && n.classList.contains('prod'))) { pan24MobileTopbar(stats); pan24MobHeaderIcons(stats); pan24SwapBest(stats); }
                 if (!document.getElementById('pan24-hdr-icons') && (n.id === 's201905235ce5ecb8dc681' || (n.querySelector && n.querySelector('.inline-col-group-right')))) pan24PcHeaderIcons(stats);
               }
             }
@@ -494,7 +599,7 @@
           if (a) applyAnchor(a);
         } catch (_e) {}
       };
-      window.addEventListener('load', function () { pan24PcHeaderIcons(stats); });
+      window.addEventListener('load', function () { pan24PcHeaderIcons(stats); pan24MobHeaderIcons(stats); });
       window.addEventListener('click', onClickCapture, true);
       window.addEventListener('auxclick', onClickCapture, true);
     } catch (_e) {}
