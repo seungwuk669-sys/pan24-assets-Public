@@ -813,7 +813,7 @@
     }
 
     /* ===== [A3] 방법 A 우드: 옛 5개 idx(24·20·21·120·121) → 통합 상품(출력 포함 / 액자만) 리다이렉트 ===== */
-    var PAN24_REDIRECT_WOOD = false;   /* 공개 순간 true 로 (또는 <script data-pan24-wood-redirect="on">) */
+    var PAN24_REDIRECT_WOOD = true;   /* 공개 순간 true 로 (또는 <script data-pan24-wood-redirect="on">) */
     if (PAN24_REDIRECT_WOOD || cur.getAttribute('data-pan24-wood-redirect') === 'on') {
       (function () {
         var TO_P = '586', TO_F = '587';
