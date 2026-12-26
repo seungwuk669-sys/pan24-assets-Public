@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v1.2 - safe canary gate + FOUC guard + native detail hide + mobile chat lift, 2026-12-26c) */
+/* PAN24 Product Detail Route Loader (v1.3 - safe canary gate + FOUC guard + native detail hide + mobile chat lift + option-click scroll keep, 2026-12-26d) */
 (function(){
   var html = document.documentElement;
   var guardReleased = false;
@@ -46,6 +46,62 @@
 
     var head = document.head || html;
 
+    /* [G] 옵션 클릭 시 스크롤 위치 유지 (v1.3) — 대상 143개 상품에서만.
+           옵션 버튼(규격·타입·모드 등) 클릭 직전 scrollY 저장 →
+           새 상품 페이지에서 위젯 + #p24d-detail 마운트 확인 후 가림막 해제 직전에 복원(20초 이내, 1회). */
+    var SCROLL_KEY = 'pan24_scroll_keep';
+    var scrollKeep = null;
+    try {
+      var rawKeep = sessionStorage.getItem(SCROLL_KEY);
+      if (rawKeep) {
+        var sk = JSON.parse(rawKeep);
+        var age = Date.now() - ((sk && sk.ts) || 0);
+        if (sk && typeof sk.y === 'number' && sk.y >= 0 && age >= 0 && age < 20000) {
+          scrollKeep = sk;
+          try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (_e) {}
+        } else {
+          sessionStorage.removeItem(SCROLL_KEY);
+        }
+      }
+    } catch (_e) {}
+    function pan24ScrollKeepClick(ev) {
+      try {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var el = t.closest('[data-type],[data-mode],[data-size],[data-prod],[data-go],[data-material],[data-thick],[data-face],[data-surface],[data-height],[data-cat],[data-color],.p24-opt,.p24-chip,.p24-choice');
+        if (!el) return;
+        sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: Math.round(window.scrollY || 0), ts: Date.now() }));
+      } catch (_e) {}
+    }
+    window.addEventListener('click', pan24ScrollKeepClick, true);
+    var scrollUserTouched = false;
+    function pan24RestoreScroll() {
+      if (!scrollKeep) return;
+      var y = scrollKeep.y;
+      scrollKeep = null;
+      try { sessionStorage.removeItem(SCROLL_KEY); } catch (_e) {}
+      try {
+        try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (_e) { window.scrollTo(0, y); }
+      } catch (_e) {}
+      /* 이미지 lazy 로딩 등으로 페이지 높이가 잠시 부족하면 스크롤이 잘릴 수 있어
+         사용자가 직접 스크롤하기 전까지 짧게 재시도한다. */
+      var delays = [150, 400, 800, 1400, 2200];
+      var touch = function () { scrollUserTouched = true; };
+      try {
+        window.addEventListener('wheel', touch, { passive: true });
+        window.addEventListener('touchstart', touch, { passive: true });
+        window.addEventListener('keydown', touch, true);
+      } catch (_e) {}
+      var run = function (i) {
+        if (scrollUserTouched || i >= delays.length) return;
+        if (Math.abs((window.scrollY || 0) - y) > 2) {
+          try { window.scrollTo(0, y); } catch (_e) {}
+        }
+        setTimeout(function () { run(i + 1); }, delays[i]);
+      };
+      setTimeout(function () { run(0); }, 100);
+    }
+
     /* [A] FOUC guard — 순정 상단/상세(옛 화면)가 첫 페인트에 보이지 않게 가림.
            새 위젯 + #p24d-detail 마운트 즉시 해제(아래 [F]). */
     html.classList.add('pan24-loading');
@@ -74,7 +130,7 @@
            열린 상담창(전체화면 iframe)은 위로 밀리면 안 되므로 bottom:0 으로 중화한다. */
     var st = document.getElementById('pan24-ch-offset');
     if (!st) { st = document.createElement('style'); st.id = 'pan24-ch-offset'; head.appendChild(st); }
-    st.textContent = '@media (max-width:768px){#ch-plugin-entry{bottom:132px !important;}#ch-plugin #ch-plugin-script-iframe,#ch-plugin iframe[title*="Channel"],#ch-plugin iframe[title*="채널"]{bottom:0 !important;}}';
+    st.textContent = '@media (max-width:768px){#ch-plugin-entry{bottom:132px !important;}#ch-plugin #ch-plugin-script-iframe,#ch-plugin iframe[title*=\"Channel\"],#ch-plugin iframe[title*=\"채널\"]{bottom:0 !important;}}';
 
     function pan24ChatShadowFix() {
       try {
@@ -84,11 +140,11 @@
           var c = entry.children[i];
           var sr = c.shadowRoot;
           if (!sr) continue;
-          if (!sr.querySelector('[class*="LauncherButtonWrapper"]')) continue;
+          if (!sr.querySelector('[class*=\"LauncherButtonWrapper\"]')) continue;
           if (sr.querySelector('#pan24-ch-shadow-fix')) return true;
           var sf = document.createElement('style');
           sf.id = 'pan24-ch-shadow-fix';
-          sf.textContent = '@media (max-width:768px){[class*="LauncherButtonWrapper"]{bottom:132px !important;}}';
+          sf.textContent = '@media (max-width:768px){[class*=\"LauncherButtonWrapper\"]{bottom:132px !important;}}';
           sr.appendChild(sf);
           return true;
         }
@@ -101,7 +157,7 @@
            (.categorize-mobile._categorize_mobile)을 그 바깥(숨긴 wrapper 바로 뒤)으로 옮긴다. */
     function pan24MobileRescue() {
       try {
-        var dv = document.querySelector('[id^="p24-global-detail-"]');
+        var dv = document.querySelector('[id^=\"p24-global-detail-\"]');
         if (!dv || dv.offsetParent !== null) return;
         var gw = document.querySelector('#prod_detail .goods_wrapper');
         var mob = document.querySelector('.categorize-mobile._categorize_mobile');
@@ -142,6 +198,7 @@
       if (pan24Mounted()) {
         finished = true;
         pan24ApplyNativeHide();
+        pan24RestoreScroll();   /* 가림막 해제 직전에 저장된 스크롤 위치 복원 (v1.3) */
         pan24ReleaseGuard();
         clearInterval(pollId);
         if (!lateId) {
@@ -158,7 +215,7 @@
         lateId = setInterval(function () {
           pan24ChatShadowFix();
           pan24MobileRescue();
-          if (pan24Mounted()) { pan24ApplyNativeHide(); clearInterval(lateId); return; }
+          if (pan24Mounted()) { pan24ApplyNativeHide(); pan24RestoreScroll(); clearInterval(lateId); return; }
           if (++late > 120) clearInterval(lateId);
         }, 500);
       }
