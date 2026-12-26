@@ -1,6 +1,65 @@
 /* PAN24 Product Detail Route Loader (v1.8 - 방법 A 2단계: 통합 상품 584(출력 포함)·585(액자만) 라우트 + /71→584·/75→585 직통 + 옛 알루미늄 116개 idx(202~365) → 584/585 리다이렉트, 2026-12-26k) */
 (function(){
   var html = document.documentElement;
+  /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
+     · 삼선(≡) 부제 PAJU 제거 · PC/모바일 삼선 메뉴 순서(아트프린트 3번째) · 닫기 × 44×44 정중앙 · PC 헤더 우측 회원·장바구니 아이콘
+     · 배경톤 한 톤 더 연하게(#FFFFFF ↔ #FCFBF8) · #customer 하단 여백 · 푸터 톤 완화 */
+  var PAN24_V194_CSS = [
+    "#pc_slide_menu_wrap .pc_slide_menu_title a::after{content:'맞춤 액자 공방' !important;}",
+    "#pc_slide_menu_wrap .pc-navbar-toggle{color:#3F3A32;position:absolute!important;top:10px!important;right:10px!important;margin:0!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:18px!important;line-height:1!important;z-index:60!important;border:0!important;background:transparent!important;border-radius:50%;}",
+    "#pc_slide_menu_wrap .pc-navbar-toggle i{display:block!important;width:18px;height:18px;line-height:18px;font-size:18px;margin:0;padding:0;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc{display:flex!important;flex-direction:column!important;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01{order:50;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m202105071de80ec764586\"]{order:1;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905275ceb2b958d1dc\"]{order:2;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m2026122525c46ea4e6c72\"]{order:3;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905245ce75417e36af\"]{order:4;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905245ce7544c20121\"]{order:5;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905245ce7545b026c4\"]{order:6;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905245ce754a701123\"]{order:7;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905245ce754b993db0\"]{order:8;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905245ce755157b3ca\"]{order:9;}",
+    "#pc_slide_menu_wrap .viewport-nav.pc > li.depth-01[data-code=\"m201905245ce7557fd2a37\"]{order:10;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile{display:flex!important;flex-direction:column!important;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > .profile-area{order:0;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01{order:50;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m202105071de80ec764586\"]{order:1;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905275ceb2b958d1dc\"]{order:2;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m2026122525c46ea4e6c72\"]{order:3;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905245ce75417e36af\"]{order:4;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905245ce7544c20121\"]{order:5;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905245ce7545b026c4\"]{order:6;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905245ce754a701123\"]{order:7;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905245ce754b993db0\"]{order:8;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905245ce755157b3ca\"]{order:9;}",
+    "#mobile_slide_menu_wrap .viewport-nav.mobile > li.depth-01[data-code=\"m201905245ce7557fd2a37\"]{order:10;}",
+    "#mobile_slide_menu_wrap .slide-close{display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;top:10px!important;right:10px!important;line-height:1!important;border:0!important;background:transparent!important;z-index:1200!important;box-sizing:border-box!important;}",
+    "#mobile_slide_menu_wrap .slide-close i{display:block!important;width:18px;height:18px;line-height:18px;font-size:18px;margin:0;padding:0;}",
+    "#pan24-hdr-icons{display:none;}",
+    "@media (min-width:992px){#doz_header_wrap #s201905235ce5ecb8dc681 .inline-col-group-right .inline-col #pan24-hdr-icons{display:inline-flex!important;align-items:center!important;gap:0!important;margin-left:12px!important;padding-left:10px!important;border-left:1px solid #ECE7DC!important;height:22px!important;flex:0 0 auto!important;}#pan24-hdr-icons .pan24-hdr-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;color:#2C2925!important;text-decoration:none!important;border-radius:50%;flex:0 0 auto;}#pan24-hdr-icons .pan24-hdr-ic:hover{color:#18181B!important;background:#F6F4EF!important;}#pan24-hdr-icons svg{display:block;width:21px;height:21px;}}",
+    "#p24m-root #best,#p24m-root #collections,#p24m-root #community,#p24m-root #about{background:#FCFBF8 !important;}",
+    "#p24m-root #customer{padding-bottom:78px !important;}",
+    "@media (max-width:899px){#p24m-root #customer{padding-bottom:52px !important;}}",
+    "#pan24-foot-v18{background:#FAF9F6 !important;border-top:1px solid #ECE9E2 !important;}",
+    "#pan24-foot-v18 .p24f__biz{border-top:1px solid #ECE9E2 !important;}"
+  ].join('\n');
+  function pan24V194Style() {
+    try {
+      if (document.getElementById('pan24-v194-css')) return;
+      var h = (location.hostname || '').toLowerCase();
+      if (h !== 'pan24.com' && h !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      var st = document.createElement('style');
+      st.id = 'pan24-v194-css';
+      st.textContent = PAN24_V194_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    } catch (_e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pan24V194Style);
+  else pan24V194Style();
+  window.addEventListener('load', pan24V194Style);
+
   var guardReleased = false;
   var CURTAIN_ID = 'pan24-soft-curtain';
   var CURTAIN_CSS_ID = 'pan24-curtain-css';
