@@ -43,7 +43,19 @@
     "#p24m-root #customer{padding-bottom:78px !important;}",
     "@media (max-width:899px){#p24m-root #customer{padding-bottom:52px !important;}}",
     "#pan24-foot-v18{background:#FAF9F6 !important;border-top:1px solid #ECE9E2 !important;}",
-    "#pan24-foot-v18 .p24f__biz{border-top:1px solid #ECE9E2 !important;}"
+    "#pan24-foot-v18 .p24f__biz{border-top:1px solid #ECE9E2 !important;}",
+    /* ===== [V195] 2026-12-27: 스크롤 시 상단 로고 + 카테고리 메뉴 고정 헤더 + 위젯 sticky 오프셋 ===== */
+    "html.pan24-hdr-stuck #doz_header_wrap{margin-bottom:var(--pan24-hdr-comp,0px)!important;}",
+    "html.pan24-hdr-stuck #doz_header_wrap #s201905235ce5ecb8dc681{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;margin:0!important;z-index:996!important;background:#FFFFFF!important;border-bottom:1px solid #EAE6DF!important;}",
+    "html.pan24-hdr-stuck #doz_header_wrap #s201905235ce607c67b4b4{position:fixed!important;top:var(--pan24-hdr-menu-top,76px)!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;margin:0!important;z-index:995!important;background:#FFFFFF!important;border-bottom:1px solid #EAE6DF!important;}",
+    "html.pan24-hdr-stuck #inline_header_mobile #s201905235ce5ecb8e4a50{position:fixed!important;top:var(--pan24-hdr-top,32px)!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;margin:0!important;z-index:996!important;background:#FFFFFF!important;border-bottom:1px solid #EAE6DF!important;}",
+    "html.pan24-hdr-stuck #doz_header_wrap #s201905235ce5ecb8dc681>.section_bg_color,html.pan24-hdr-stuck #doz_header_wrap #s201905235ce607c67b4b4>.section_bg_color,html.pan24-hdr-stuck #inline_header_mobile #s201905235ce5ecb8e4a50>.section_bg_color{background-color:#FFFFFF!important;}",
+    "html.pan24-hdr-stuck ._prod_detail_tab_fixed[style*=\"position: fixed\"]{top:var(--pan24-hdr-h,121px)!important;}",
+    "html.p24-skin{--pan24-sticky-top:var(--pan24-hdr-h,121px)!important;}",
+    "@media (min-width:1200px){html.p24-skin{--pan24-sticky-top:calc(var(--pan24-hdr-h,121px) / 1.12)!important;}}",
+    "@media (max-width:991px){html.p24-skin{--pan24-sticky-top:var(--pan24-hdr-h,87px)!important;}}",
+    "#p24m-root section[id],#p24m-root footer[id]{scroll-margin-top:calc(var(--pan24-hdr-h,121px) + 12px)!important;}",
+    "html.pan24-hdr-on{scroll-padding-top:calc(var(--pan24-hdr-h,121px) + 12px);}"
   ].join('\n');
   function pan24V194Style() {
     try {
@@ -61,6 +73,111 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pan24V194Style);
   else pan24V194Style();
   window.addEventListener('load', pan24V194Style);
+
+  /* ===== [V195] 2026-12-27: 스크롤 시 상단 로고 + 카테고리 메뉴 바 고정 =====================
+     · PC: 최상단 #2f2f2f 유틸 바는 자연스럽게 위로 사라지고, PAN24 로고 행 + 10개 카테고리 메뉴 행이 화면 상단에 붙어 따라온다(top 0 / 76px).
+     · 모바일: 검은 상단 바(32px, 기존 v1.7 고정) 아래에 PAN24 로고 행(54px)이 붙어 따라온다(top 32px).
+     · 아임웹 테마 scrollToFixed 는 홈·일반 페이지에서만 헤더에 붙고 제품 상세(/71·/60·/41 …)에서는 헤더에 안 붙는다.
+       → 로더가 헤더 3요소(로고행 s681 · 메뉴행 7b4b4 · 모바일행 e4a50)의 테마 scrollToFixed 를 해제하고 모든 페이지에 같은 고정을 적용한다.
+     · 고정 시 #doz_header_wrap 에 margin-bottom = 고정된 행 높이(--pan24-hdr-comp) 를 넣어 흐름 높이를 보전 → 레이아웃 점프 0.
+     · --pan24-hdr-h(화면 맨 위 ~ 고정 헤더 맨 아래, PC 121px · 모바일 87px)를 html 에 올려
+       위젯(.p24-topbar·.p24-aside) sticky top, 상세 탭바(_prod_detail_tab_fixed), 홈 앵커 scroll-margin 이 이 값을 쓴다.
+     · 헤더는 #doz_header_wrap(테마 z 1000) 안에 있어 슬라이드 메뉴(9999·배경 1100) 아래, 본문·위젯(z 60~70) 위. */
+  var PAN24_HDR_IDS = ['s201905235ce5ecb8dc681', 's201905235ce607c67b4b4', 's201905235ce5ecb8e4a50'];
+  function pan24HeaderSticky() {
+    try {
+      if (window.__PAN24_HDR_STICKY__) return;
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      if (!document.getElementById('doz_header_wrap')) return;
+      window.__PAN24_HDR_STICKY__ = true;
+      var docEl = document.documentElement;
+      var pcLogo = document.getElementById('s201905235ce5ecb8dc681');
+      var pcMenu = document.getElementById('s201905235ce607c67b4b4');
+      var pcUtil = document.getElementById('s201905235ce5ecb8dc643');
+      var mobRow = document.getElementById('s201905235ce5ecb8e4a50');
+      var mobTop = document.getElementById('pan24-mob-topbar');
+
+      function neutral() {
+        try {
+          var $ = window.jQuery;
+          for (var i = 0; i < PAN24_HDR_IDS.length; i++) {
+            var el = document.getElementById(PAN24_HDR_IDS[i]);
+            if (!el) continue;
+            if ($) { try { $(el).removeData('ScrollToFixed'); $(el).off('.ScrollToFixed'); } catch (_e1) {} }
+            var nx = el.nextElementSibling;
+            if (nx && nx.className && String(nx.className).indexOf('spacer') !== -1 && nx.parentNode) nx.parentNode.removeChild(nx);
+            el.style.position = ''; el.style.top = ''; el.style.left = ''; el.style.width = ''; el.style.zIndex = ''; el.style.marginLeft = '';
+            if (el.classList) { el.classList.remove('scroll-to-fixed-fixed'); el.classList.add('_fixed_header_section'); }
+            if (el.parentElement && el.parentElement.classList) el.parentElement.classList.remove('tansparent_bg');
+          }
+        } catch (_e2) {}
+      }
+      function themeAttached() {
+        try {
+          var $ = window.jQuery;
+          if (!$) return false;
+          return !!($('#' + PAN24_HDR_IDS[0]).data('ScrollToFixed') || $('#' + PAN24_HDR_IDS[1]).data('ScrollToFixed') || $('#' + PAN24_HDR_IDS[2]).data('ScrollToFixed'));
+        } catch (_e3) { return false; }
+      }
+      function shown(el) {
+        if (!el) return false;
+        var r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      }
+      function hh(el) { return el ? Math.round(el.getBoundingClientRect().height) : 0; }
+
+      var ticking = false;
+      function update() {
+        ticking = false;
+        try {
+          if (!document.body) return;
+          if (themeAttached()) neutral();
+          var sy = window.pageYOffset || window.scrollY || docEl.scrollTop || 0;
+          var hdrH = 0, comp = 0, menuTop = 0, top = 0, stuck = false;
+          if (shown(pcLogo) && shown(pcMenu)) {
+            var logoH = hh(pcLogo), menuH = hh(pcMenu), utilH = shown(pcUtil) ? hh(pcUtil) : 0;
+            menuTop = logoH; top = 0; hdrH = logoH + menuH; comp = hdrH;
+            stuck = sy >= Math.max(1, utilH);
+          } else if (shown(mobRow)) {
+            var rowH = hh(mobRow);
+            var mtEl = document.getElementById('pan24-mob-topbar');
+            var topH = (mtEl && shown(mtEl)) ? hh(mtEl) : 0;
+            top = topH; menuTop = 0; hdrH = topH + rowH; comp = rowH;
+            stuck = sy > 0;
+          } else {
+            return;
+          }
+          docEl.style.setProperty('--pan24-hdr-h', hdrH + 'px');
+          docEl.style.setProperty('--pan24-hdr-comp', comp + 'px');
+          docEl.style.setProperty('--pan24-hdr-menu-top', menuTop + 'px');
+          docEl.style.setProperty('--pan24-hdr-top', top + 'px');
+          docEl.classList.add('pan24-hdr-on');
+          if (stuck) docEl.classList.add('pan24-hdr-stuck'); else docEl.classList.remove('pan24-hdr-stuck');
+        } catch (_e4) {}
+      }
+      function onScroll() {
+        if (window.requestAnimationFrame) { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        else update();
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('orientationchange', onScroll);
+      function late() { neutral(); update(); }
+      if (document.readyState === 'complete') late();
+      else window.addEventListener('load', late);
+      window.addEventListener('pageshow', function () { setTimeout(late, 0); });
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update);
+      else update();
+      setTimeout(late, 600);
+      setTimeout(late, 1800);
+    } catch (_e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pan24HeaderSticky);
+  else pan24HeaderSticky();
+  window.addEventListener('load', pan24HeaderSticky);
 
   var guardReleased = false;
   var CURTAIN_ID = 'pan24-soft-curtain';
