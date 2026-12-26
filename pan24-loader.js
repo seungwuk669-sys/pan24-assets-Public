@@ -321,7 +321,7 @@
        · 위 preview gate(mode="preview")를 통과했을 때만 여기 도달하므로, 미리보기에서는 ?pan24_new=1 일 때만 동작한다.
        · 옛 URL 로 들어온 검색 유입을 통합 상품의 같은 조합(?p24=type.size.colorKey)으로 1회 보낸다.
        · pan24.com / www.pan24.com · /admin 제외. */
-    var PAN24_REDIRECT_OLD116 = false;
+    var PAN24_REDIRECT_OLD116 = true;
     if (PAN24_REDIRECT_OLD116 || cur.getAttribute('data-pan24-redirect') === 'on') {
       (function () {
         var TO_P = '584', TO_F = '585';
