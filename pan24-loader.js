@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v1.6 - v1.5 + home spaces-bright swap (jsDelivr spaces/) + 알루미늄액자 소메뉴 숨김 클래스 폴백 + 1000P tooltip restore, 2026-12-26i) */
+/* PAN24 Product Detail Route Loader (v1.7 - v1.6 + 모바일 최상단 #2f2f2f 상단 바 1회 주입 + 베스트 셀러 5↔6 DOM 교환, 2026-12-26j) */
 (function(){
   var html = document.documentElement;
   var guardReleased = false;
@@ -16,7 +16,9 @@
      · idx 있는 대상 143개 상품 페이지가 아니어도(홈·목록·게시판) 실행돼야 하므로 idx 라우트 블록보다 먼저 호출한다.
      · DOMContentLoaded 전체 스캔 + MutationObserver(추가 노드/ href 변경) + 캡처 click 리스너(안전망).
      · 같은 1회 배포에 v18 푸터(#pan24-foot-v18)도 1회 주입한다(기존 아임웹 푸터는 Header Code CSS로 숨김).
-     · v1.6 (2026-12-26i): 1000P 적립 말풍선 숨김 제거(아임웹 원래 파란 말풍선 복구) · 홈 '어떤 공간에 걸까' 4컷 밝기 보정본 교체 · PC 알루미늄액자(/71) 소메뉴 숨김 클래스(pan24-nosub) 부여. */
+     · v1.6 (2026-12-26i): 1000P 적립 말풍선 숨김 제거(아임웹 원래 파란 말풍선 복구) · 홈 '어떤 공간에 걸까' 4컷 밝기 보정본 교체 · PC 알루미늄액자(/71) 소메뉴 숨김 클래스(pan24-nosub) 부여.
+     · v1.7 (2026-12-26j): 모바일(<=991px) 최상단 #2f2f2f 얇은 상단 바(판24는 단 하나의 제품도 소중히 제작합니다) 1회 주입 — PC 헤더의 검은 유틸리티 바가 모바일 헤더에 없어서.
+       베스트 셀러 5번(우드 중형 내추럴) ↔ 6번(알루미늄 일반형 화이트) DOM 노드 통째로 교환(PC·모바일 공통, 이름·가격·별점·이미지·링크 세트 이동). */
   var PAN24_DIRECT_IDX = {'/71': 204, '/60': 20, '/41': 90, '/43': 33, '/44': 44, '/45': 25, '/47': 92};
   var PAN24_FOOTER_HTML = [
     '<footer id="pan24-foot-v18" class="p24f" aria-label="판24 푸터">',
@@ -128,6 +130,57 @@
     } catch (_e) {}
   }
 
+  /* [T] v1.7 (2026-12-26j): 모바일 최상단 #2f2f2f 얇은 상단 바 1회 주입.
+     · 아임웹 PC 헤더(#inline_header_normal)의 검은 유틸리티 바(#s201905235ce5ecb8dc643)는 모바일(<=991px)에서 통째로 display:none 이라 안 보인다.
+     · 그래서 #inline_header_mobile 맨 앞에 바(#pan24-mob-topbar, position:fixed top:0) + 자리표시(#pan24-mob-topbar-space, 32px)를 한 번만 넣는다(중복 0).
+     · 높이·색·글자는 Header Code CSS(@media max-width 991px)가 담당. PC(>=992px)에서는 둘 다 display:none. */
+  function pan24MobileTopbar(stats) {
+    try {
+      if (document.getElementById('pan24-mob-topbar')) return;
+      var ih = document.getElementById('inline_header_mobile');
+      if (!ih) return;
+      var sp = document.createElement('div');
+      sp.id = 'pan24-mob-topbar-space';
+      sp.setAttribute('aria-hidden', 'true');
+      var bar = document.createElement('div');
+      bar.id = 'pan24-mob-topbar';
+      bar.setAttribute('role', 'presentation');
+      bar.textContent = '판24는 단 하나의 제품도 소중히 제작합니다';
+      ih.insertBefore(sp, ih.firstChild);
+      ih.insertBefore(bar, ih.firstChild);
+      if (stats) stats.topbar = 1;
+    } catch (_e) {}
+  }
+
+  /* [B] v1.7 (2026-12-26j): 베스트 셀러 5번 ↔ 6번 위치 교환.
+     · 5번 '우드액자 중형 내추럴' 바로 뒤에 6번 '알루미늄 일반형 화이트'가 있으면 화이트 노드를 통째로 내추럴 앞으로 옮긴다.
+     · .prod 한 덩어리(href·이미지·가격·별점·상품명)가 세트로 움직여 PC 그리드·모바일 스와이프 둘 다 ⑤ 화이트 ⑥ 내추럴. 이미 바뀌었으면 아무것도 안 함. */
+  function pan24SwapBest(stats) {
+    try {
+      var track = document.querySelector('#p24m-root #best #prodTrack');
+      if (!track) return;
+      var list = [], i;
+      for (i = 0; i < track.children.length; i++) {
+        var c = track.children[i];
+        if (c.classList && c.classList.contains('prod')) list.push(c);
+      }
+      if (list.length < 6) return;
+      var natural = null, white = null, idxN = -1, idxW = -1;
+      for (i = 0; i < list.length; i++) {
+        var nm = list[i].querySelector('.prod__name');
+        var t = nm ? (nm.textContent || '') : '';
+        t = t.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+        if (t.indexOf('중형 내추럴') !== -1) { natural = list[i]; idxN = i; }
+        if (t.indexOf('일반형 화이트') !== -1) { white = list[i]; idxW = i; }
+      }
+      if (!natural || !white) return;
+      if (idxW === idxN + 1) {
+        track.insertBefore(white, natural);
+        if (stats) stats.bestSwap = 1;
+      }
+    } catch (_e) {}
+  }
+
   function pan24InjectFooter(stats) {
     try {
       if (document.getElementById('pan24-foot-v18')) return;
@@ -153,7 +206,7 @@
       if (path === '/admin' || path.indexOf('/admin/') === 0) return;
       window.__PAN24_DIRECT_INIT__ = true;
       var pan24Base = base || '';
-      var stats = window.__PAN24_DIRECT__ = { rewrites: 0, footer: 0, spaces: 0, nosub: 0 };
+      var stats = window.__PAN24_DIRECT__ = { rewrites: 0, footer: 0, spaces: 0, nosub: 0, topbar: 0, bestSwap: 0 };
       try { html.classList.add('pan24-v19'); } catch (_e) {}
 
       function applyAnchor(a) {
@@ -186,6 +239,8 @@
         scan(document);
         pan24MarkNoSub(stats);
         pan24SwapSpaces(pan24Base, stats);
+        pan24MobileTopbar(stats);
+        pan24SwapBest(stats);
         pan24InjectFooter(stats);
         try {
           var mo = new MutationObserver(function (muts) {
@@ -206,6 +261,7 @@
                   for (var k = 0; k < al.length; k++) applyAnchor(al[k]);
                 }
                 if (n.tagName === 'IMG' && n.getAttribute && (n.getAttribute('data-slot') || '').indexOf('space-') === 0) pan24SwapSpaces(pan24Base, stats);
+                if (n.id === 'inline_header_mobile' || n.id === 'prodTrack' || (n.classList && n.classList.contains('prod'))) { pan24MobileTopbar(stats); pan24SwapBest(stats); }
               }
             }
           });
