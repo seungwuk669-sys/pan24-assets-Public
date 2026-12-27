@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.12 - 2026-12-27e: 모바일(<=719px) 홈 섹션 간 세로 여백 축소(45→24px·PC >=720px 무변경) · 마퀴 문구 교체(모바일 3번째 '고급 아크릴' · PC 3번째 '폴리카보네이트(고급 아크릴) 전면창')) */
+/* PAN24 Product Detail Route Loader (v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -908,6 +908,24 @@
       if (window.__PAN24_REDIRECTING__) return;
     }
 
+    /* ===== [A4] 디아섹(아크릴) 통합 (2026-12-27 방법 A-1): 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte =====
+       · 유광(44)·무광(45)이 idx 44 한 상품의 '표면·사이즈' 옵션 10조합으로 합쳐져, 옛 무광 주소는 통합 상품의
+         무광 프리셋으로 1회 보낸다. 판매중 유지 + 진열 해제 + noindex 인 45 를 거치지 않고 바로 통합 상품으로 간다.
+       · pan24.com / www.pan24.com · /admin 제외 */
+    var PAN24_REDIRECT_ACRYLIC45 = true;
+    if (PAN24_REDIRECT_ACRYLIC45 || cur.getAttribute('data-pan24-acrylic-redirect') === 'on') {
+      (function () {
+        if (location.hostname !== 'pan24.com' && location.hostname !== 'www.pan24.com') return;
+        if (location.pathname.indexOf('/admin') === 0) return;
+        var am = /[?&]idx=(\d+)/.exec(location.search); if (!am) return;
+        if (am[1] !== '45') return;
+        try { window.__PAN24_REDIRECTING__ = true; } catch (_e) {}
+        location.replace('/44/?idx=44&p24_surface=matte');
+      })();
+      /* 떠나는 문서에 번들(위젯)을 더 주입하면 언로드 레이스가 나므로 즉시 종료 */
+      if (window.__PAN24_REDIRECTING__) return;
+    }
+
     /* [L] v1.5 (2026-12-26h): 카테고리 메뉴·버튼 → 대표 주문서 직통 링크 리라이트 + v18 푸터 주입.
        idx 없는 홈·목록에서도 실행돼야 하므로 idx 라우트 블록보다 먼저 호출한다. /admin 제외. */
     var pan24BaseAttr = cur.getAttribute('data-pan24-base') || '';
@@ -921,7 +939,7 @@
     if (!base) return;
     if (base.slice(-1) !== '/') base += '/';
     var ver = cur.getAttribute('data-pan24-ver') || '20261226';
-    var ROUTES = {"pan24-acrylic.js":[44,45],"pan24-aluminum.js":[202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,353,354,355,356,357,358,359,360,361,362,363,364,365,584,585],"pan24-canvas.js":[90],"pan24-openframe.js":[33,34,35],"pan24-pbb.js":[25,26,27,28,29,30,31,74,84,85,98,370,371],"pan24-poster.js":[91,92,93],"pan24-wood.js":[20,21,24,120,121,586,587]};
+    var ROUTES = {"pan24-acrylic.js":[44],"pan24-aluminum.js":[202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,353,354,355,356,357,358,359,360,361,362,363,364,365,584,585],"pan24-canvas.js":[90],"pan24-openframe.js":[33,34,35],"pan24-pbb.js":[25,26,27,28,29,30,31,74,84,85,98,370,371],"pan24-poster.js":[91,92,93],"pan24-wood.js":[20,21,24,120,121,586,587]};
     var target = null;
     for (var file in ROUTES) {
       if (ROUTES.hasOwnProperty(file) && ROUTES[file].indexOf(idx) !== -1) {
