@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.11 - 2026-12-27d: 최상단 검은 띠 PC·모바일 스크롤 고정 3단 복원(검은 띠+로고+카테고리) · 모바일 히어로 아래 띠(마퀴) 12.5px 중고딕·자간 .03em·3항목 짧은 문구 치환) */
+/* PAN24 Product Detail Route Loader (v19.12 - 2026-12-27e: 모바일(<=719px) 홈 섹션 간 세로 여백 축소(45→24px·PC >=720px 무변경) · 마퀴 문구 교체(모바일 3번째 '고급 아크릴' · PC 3번째 '폴리카보네이트(고급 아크릴) 전면창')) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -47,6 +47,10 @@
     "#p24m-root #spaces,#p24m-root #boards-top,#p24m-root #collections,#p24m-root #reviews,#p24m-root #guides{background:#FFFFFF !important;}",
     "#p24m-root #customer{padding-bottom:78px !important;}",
     "@media (max-width:899px){#p24m-root #customer{padding-bottom:52px !important;}}",
+    /* [V1912] 2026-12-27: 모바일(<=719px) 전용 — 홈 섹션 간 세로 여백 축소. PC(>=720px)는 1px도 변경 없음.
+       기존 모바일: 각 섹션 padding-bottom 24px + 다음 섹션 padding-top 21px = 45px (#artprint 상단 16px · #customer 상단 21px · #customer 하단 52px)
+       변경: 섹션 pt/pb 12px → 섹션 사이 24px · #artprint pt 10px / pb 12px · #customer pt 12px / pb 32px */
+    "@media (max-width:719px){#p24m-root section#collections,#p24m-root section#best,#p24m-root section#artprint,#p24m-root section#boards-top,#p24m-root section#spaces,#p24m-root section#portfolio,#p24m-root section#reviews,#p24m-root section#about,#p24m-root section#guides{padding-top:12px !important;padding-bottom:12px !important;}#p24m-root section#artprint{padding-top:10px !important;padding-bottom:12px !important;}#p24m-root section#customer{padding-top:12px !important;padding-bottom:32px !important;}}",
     "#pan24-foot-v18{background:#FAF9F6 !important;border-top:1px solid #ECE9E2 !important;}",
     "#pan24-foot-v18 .p24f__biz{border-top:1px solid #ECE9E2 !important;}",
     /* ===== [V195] 2026-12-27: 스크롤 시 상단 로고 + 카테고리 메뉴 고정 헤더 + 위젯 sticky 오프셋 ===== */
@@ -107,12 +111,14 @@
   else pan24V194Style();
   window.addEventListener('load', pan24V194Style);
 
-   /* ===== [V198] 2026-12-27: 모바일(<=480px) 히어로 아래 띠(마퀴) 3항목 짧은 문구 치환 — PC(>480px)는 원래 5개 풀문구 그대로 =====
+   /* ===== [V198] 2026-12-27: 모바일(<=480px) 히어로 아래 띠(마퀴) 3항목 짧은 문구 치환 — PC(>480px)는 5개 풀문구 유지, 3번째만 v19.12 문구 교체 =====
       · 원문 텍스트는 data-orig 에 보존 · matchMedia('(max-width: 480px)') change / resize 마다 다시 반영
-      · 480px 이하 3항목: '맞춤 제작' · '고해상 인화·무광 코팅' · 'PC 보호창' (4·5번째 항목은 CSS 로 숨김) */
+      · 480px 이하 3항목: '맞춤 제작' · '고해상 인화·무광 코팅' · '고급 아크릴' (4·5번째 항목은 CSS 로 숨김)
+      · PC(>480px) 3번째 항목: '투명 폴리카보네이트(PC) 보호창' → '폴리카보네이트(고급 아크릴) 전면창' (v19.12) */
    function pan24MarqueeMobText() {
      try {
-       var SHORT = ['맞춤 제작', '고해상 인화·무광 코팅', 'PC 보호창'];
+       var SHORT = ['맞춤 제작', '고해상 인화·무광 코팅', '고급 아크릴'];
+       var PC_THIRD = '폴리카보네이트(고급 아크릴) 전면창';
        var mq = window.matchMedia ? window.matchMedia('(max-width: 480px)') : null;
        var apply = function () {
          try {
@@ -125,7 +131,7 @@
              for (var i = 0; i < lis.length && i < SHORT.length; i++) {
                var li = lis[i];
                if (!li.hasAttribute('data-orig')) li.setAttribute('data-orig', li.textContent);
-               var want = mob ? SHORT[i] : li.getAttribute('data-orig');
+               var want = mob ? SHORT[i] : (i === 2 ? PC_THIRD : li.getAttribute('data-orig'));
                if (li.textContent !== want) li.textContent = want;
              }
            }
