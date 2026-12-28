@@ -1793,3 +1793,233 @@
     if (window.console && console.warn) console.warn('[PAN24 loader]', e);
   }
 })();
+
+/* ===== v19.16 (2026-12-28c) 2026 연말 · 2027 신정 배송 안내 팝업 — 메인(/) 전용 독립 IIFE =====
+   · 디자인 토큰은 라이브 pan24.com 메인(#p24m-root)과 동일: 웜 아이보리 #FCFBF8 · 화이트 카드 · 라인 #EAE7DF ·
+     타이틀 500/-.025em · 버튼 2px 라운드 다크 #18181B · 민트 #B4EFEB 포인트
+   · DOM API(createElement/textContent)만 사용 — innerHTML 0건
+   · 노출 조건: 경로가 / (또는 /index.html, /main) 이고, 2027-01-04 23:59:59 KST 이전이며,
+     localStorage['p24_popup_yearend_2026'] !== 오늘 KST 날짜(YYYY-MM-DD).
+   · 끄기/수정: EXPIRY_ISO 만 앞당기거나 이 IIFE 를 제거하고 커밋 → Header Code 로더 URL 의 커밋 SHA·ver 갱신 */
+(function initYearEndShippingPopup() {
+  'use strict';
+  var EXPIRY_ISO = '2027-01-04T23:59:59+09:00';
+  var STORAGE_KEY = 'p24_popup_yearend_2026';
+  var STYLE_ID = 'p24-yearend-popup-style';
+  var ROOT_ID = 'p24-yearend-popup';
+
+  function kstToday() {
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  var CSS = [
+    '#p24-yearend-popup,#p24-yearend-popup *{box-sizing:border-box;}',
+    '#p24-yearend-popup{position:fixed;inset:0;z-index:999990;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.42);font-family:\'Pretendard Variable\',Pretendard,-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif;font-size:14.5px;line-height:1.6;letter-spacing:-.01em;color:#3D3B36;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-align:left;animation:p24yp-fade .18s ease-out;}',
+    '#p24-yearend-popup .p24yp__card{position:relative;width:420px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#FCFBF8;border:1px solid #EAE7DF;border-radius:14px;box-shadow:0 28px 60px -30px rgba(24,24,27,.38),0 2px 8px rgba(24,24,27,.05);color:#3D3B36;word-break:keep-all;overflow-wrap:break-word;animation:p24yp-up .2s ease-out;}',
+    '#p24-yearend-popup .p24yp__bar{height:4px;background:#B4EFEB;}',
+    '#p24-yearend-popup .p24yp__in{padding:20px 22px 18px;}',
+    '#p24-yearend-popup .p24yp__x{position:absolute;top:10px;right:10px;z-index:1;width:40px;height:40px;min-width:40px;min-height:40px;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:2px;background:transparent;color:#6E6A62;font-family:inherit;font-size:26px;font-weight:400;line-height:1;cursor:pointer;transition:color .15s ease;}',
+    '#p24-yearend-popup .p24yp__x:hover{color:#18181B;}',
+    '#p24-yearend-popup .p24yp__label{display:inline-flex;align-items:center;margin:0;padding:5px 11px 4px;border-radius:999px;background:#B4EFEB;color:#142624;font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.02em;}',
+    '#p24-yearend-popup .p24yp__title{margin:10px 0 0;padding:0 30px 0 0;font-family:inherit;font-size:20px;font-weight:500;line-height:1.32;letter-spacing:-.025em;color:#18181B;}',
+    '#p24-yearend-popup .p24yp__hi{margin:8px 0 0;padding:0;font-size:14px;font-weight:500;line-height:1.65;letter-spacing:-.01em;color:#4A453D;}',
+    '#p24-yearend-popup .p24yp__sched{margin:14px 0 0;padding:0;background:#FFFFFF;border:1px solid #EAE7DF;border-radius:10px;overflow:hidden;}',
+    '#p24-yearend-popup .p24yp__row{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;align-items:start;margin:0;padding:11px 14px;}',
+    '#p24-yearend-popup .p24yp__row + .p24yp__row{border-top:1px solid #F0EDE5;}',
+    '#p24-yearend-popup .p24yp__row--hl{background:#F1FAF9;box-shadow:inset 3px 0 0 #B4EFEB;}',
+    '#p24-yearend-popup .p24yp__dt{margin:0;padding:0;font-size:13.5px;font-weight:500;line-height:1.5;color:#4A453D;letter-spacing:-.01em;}',
+    '#p24-yearend-popup .p24yp__dd{margin:0;padding:0;min-width:0;}',
+    '#p24-yearend-popup .p24yp__val{display:block;font-size:15.5px;font-weight:600;line-height:1.5;color:#18181B;letter-spacing:-.015em;}',
+    '#p24-yearend-popup .p24yp__row--hl .p24yp__val{color:#142624;}',
+    '#p24-yearend-popup .p24yp__sub{display:block;margin-top:1px;font-size:13px;font-weight:500;line-height:1.45;color:#4A453D;letter-spacing:-.01em;}',
+    '#p24-yearend-popup .p24yp__note{margin:12px 0 0;padding:0;font-size:13px;font-weight:500;line-height:1.65;letter-spacing:-.01em;color:#4A453D;}',
+    '#p24-yearend-popup .p24yp__ask{display:flex;align-items:center;margin:12px 0 0;padding:11px 0 0;border-top:1px solid #EAE7DF;font-size:13.5px;line-height:1.5;color:#4A453D;}',
+    '#p24-yearend-popup .p24yp__askk{margin-right:10px;color:#6E6A62;font-weight:500;}',
+    '#p24-yearend-popup .p24yp__tel{display:inline-flex;align-items:center;min-height:24px;color:#18181B;font-weight:600;letter-spacing:0;text-decoration:none;}',
+    '#p24-yearend-popup .p24yp__tel:hover{text-decoration:underline;text-underline-offset:3px;}',
+    '#p24-yearend-popup .p24yp__acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px;}',
+    '#p24-yearend-popup .p24yp__btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:0 10px;border-radius:2px;font-family:inherit;font-size:13.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease;}',
+    '#p24-yearend-popup .p24yp__btn--ghost{border:1px solid rgba(24,24,27,.22);background:transparent;color:#3D3B36;}',
+    '#p24-yearend-popup .p24yp__btn--ghost:hover{border-color:rgba(24,24,27,.42);background:rgba(24,24,27,.045);color:#18181B;}',
+    '#p24-yearend-popup .p24yp__btn--dark{border:1px solid #18181B;background:#18181B;color:#FAF9F5;}',
+    '#p24-yearend-popup .p24yp__btn--dark:hover{background:#2C2C31;border-color:#2C2C31;}',
+    '#p24-yearend-popup .p24yp__btn:focus-visible,#p24-yearend-popup .p24yp__x:focus-visible,#p24-yearend-popup .p24yp__tel:focus-visible{outline:2px solid #18181B;outline-offset:2px;}',
+    '@keyframes p24yp-fade{from{opacity:0}to{opacity:1}}',
+    '@keyframes p24yp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}',
+    '@media (max-width:767px){',
+    '  #p24-yearend-popup{display:block;padding:0;}',
+    '  #p24-yearend-popup .p24yp__card{position:absolute;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:auto;max-width:420px;margin:0 auto;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);animation-name:p24yp-up-m;}',
+    '  #p24-yearend-popup .p24yp__in{padding:15px 16px 14px;}',
+    '  #p24-yearend-popup .p24yp__x{top:6px;right:6px;width:44px;height:44px;min-width:44px;min-height:44px;}',
+    '  #p24-yearend-popup .p24yp__label{padding:4px 10px 3px;font-size:11.5px;}',
+    '  #p24-yearend-popup .p24yp__title{margin-top:8px;padding-right:34px;font-size:19px;line-height:1.3;}',
+    '  #p24-yearend-popup .p24yp__hi{margin-top:6px;font-size:13.5px;line-height:1.6;}',
+    '  #p24-yearend-popup .p24yp__sched{margin-top:11px;}',
+    '  #p24-yearend-popup .p24yp__row{grid-template-columns:88px minmax(0,1fr);column-gap:10px;padding:8px 12px;}',
+    '  #p24-yearend-popup .p24yp__dt{font-size:13px;line-height:1.45;}',
+    '  #p24-yearend-popup .p24yp__val{font-size:15px;line-height:1.45;}',
+    '  #p24-yearend-popup .p24yp__note{margin-top:10px;font-size:13px;line-height:1.6;}',
+    '  #p24-yearend-popup .p24yp__ask{margin-top:10px;padding-top:9px;}',
+    '  #p24-yearend-popup .p24yp__acts{margin-top:11px;gap:8px;}',
+    '  #p24-yearend-popup .p24yp__btn{min-height:46px;padding:0 6px;font-size:13px;}',
+    '}',
+    '@keyframes p24yp-up-m{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}',
+    '@media (prefers-reduced-motion:reduce){#p24-yearend-popup,#p24-yearend-popup .p24yp__card{animation:none;}}'
+  ].join('\n');
+
+  function build(onClose) {
+    if (!document.getElementById(STYLE_ID)) {
+      var st = el('style');
+      st.id = STYLE_ID;
+      st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    var root = el('div');
+    root.id = ROOT_ID;
+    root.className = 'p24yp';
+    root.setAttribute('role', 'presentation');
+
+    var card = el('div', 'p24yp__card');
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-labelledby', 'p24yp-title');
+    card.setAttribute('aria-describedby', 'p24yp-hi');
+
+    var bar = el('div', 'p24yp__bar');
+    bar.setAttribute('aria-hidden', 'true');
+    card.appendChild(bar);
+
+    var closeX = el('button', 'p24yp__x', '\u00D7');
+    closeX.type = 'button';
+    closeX.setAttribute('aria-label', '배송 안내 닫기');
+    closeX.addEventListener('click', onClose);
+    card.appendChild(closeX);
+
+    var inner = el('div', 'p24yp__in');
+
+    inner.appendChild(el('span', 'p24yp__label', '배송 안내'));
+
+    var title = el('h2', 'p24yp__title', '2026 연말 · 2027 신정 배송 안내');
+    title.id = 'p24yp-title';
+    inner.appendChild(title);
+
+    var hi = el('p', 'p24yp__hi', '한 해 동안 판24를 찾아 주셔서 감사합니다. 연말연시 택배 일정으로 출고가 아래와 같이 운영됩니다.');
+    hi.id = 'p24yp-hi';
+    inner.appendChild(hi);
+
+    var sched = el('dl', 'p24yp__sched');
+    function addRow(label, value, sub, hl) {
+      var row = el('div', 'p24yp__row' + (hl ? ' p24yp__row--hl' : ''));
+      row.appendChild(el('dt', 'p24yp__dt', label));
+      var dd = el('dd', 'p24yp__dd');
+      dd.appendChild(el('span', 'p24yp__val', value));
+      if (sub) dd.appendChild(el('span', 'p24yp__sub', sub));
+      row.appendChild(dd);
+      sched.appendChild(row);
+    }
+    addRow('연말 마지막 출고', '12월 30일(수)', null, false);
+    addRow('택배 출고 휴무', '12월 31일(목) ~ 1월 3일(일)', '1월 1일 신정 · 주말 포함', false);
+    addRow('정상 발송 재개', '2027년 1월 4일(월) 순차 발송', null, true);
+    inner.appendChild(sched);
+
+    inner.appendChild(el('p', 'p24yp__note', '주문제작 상품은 제작 완료 후 출고되며, 연말연시 물량 증가로 배송이 1~2일 지연될 수 있습니다.'));
+
+    var ask = el('div', 'p24yp__ask');
+    ask.appendChild(el('span', 'p24yp__askk', '문의'));
+    ask.appendChild(document.createTextNode(' '));
+    var tel = el('a', 'p24yp__tel', '031-975-0628');
+    tel.setAttribute('href', 'tel:031-975-0628');
+    ask.appendChild(tel);
+    inner.appendChild(ask);
+
+    var acts = el('div', 'p24yp__acts');
+    var hideToday = el('button', 'p24yp__btn p24yp__btn--ghost', '오늘 하루 보지 않기');
+    hideToday.type = 'button';
+    hideToday.addEventListener('click', function () { onClose('today'); });
+    var closeBtn = el('button', 'p24yp__btn p24yp__btn--dark', '닫기');
+    closeBtn.type = 'button';
+    closeBtn.addEventListener('click', function () { onClose('close'); });
+    acts.appendChild(hideToday);
+    acts.appendChild(closeBtn);
+    inner.appendChild(acts);
+
+    card.appendChild(inner);
+    root.appendChild(card);
+    (document.body || document.documentElement).appendChild(root);
+    return root;
+  }
+
+  function init() {
+    try {
+      var p = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (p !== '/' && p !== '/index.html' && p !== '/main') return;
+      if (Date.now() > Date.parse(EXPIRY_ISO)) return;
+      if (document.getElementById(ROOT_ID)) return;
+
+      var today = kstToday();
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === today) return;
+      } catch (_e) {}
+
+      var shownAt = Date.now();
+      var prevOverflow = null;
+      var root = null;
+      var closed = false;
+
+      function onKey(e) {
+        if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+          try { e.preventDefault(); } catch (_e) {}
+          close();
+        }
+      }
+
+      function close(mode) {
+        if (closed) return;
+        closed = true;
+        if (mode === 'today') {
+          try { localStorage.setItem(STORAGE_KEY, today); } catch (_e) {}
+        }
+        document.removeEventListener('keydown', onKey, true);
+        try { if (root && root.parentNode) root.parentNode.removeChild(root); } catch (_e) {}
+        try {
+          if (prevOverflow !== null) document.documentElement.style.overflow = prevOverflow;
+        } catch (_e) {}
+        try { window.__PAN24_YE_POPUP__ = { shownAt: shownAt, closedAt: Date.now(), mode: mode || 'close' }; } catch (_e) {}
+      }
+
+      function open() {
+        root = build(close);
+        root.addEventListener('click', function (e) {
+          if (e.target === root) close();
+        });
+        document.addEventListener('keydown', onKey, true);
+        try {
+          prevOverflow = document.documentElement.style.overflow || '';
+          document.documentElement.style.overflow = 'hidden';
+        } catch (_e) {}
+        try {
+          window.__PAN24_YE_POPUP__ = { shownAt: shownAt, closedAt: null, mode: null };
+          window.__PAN24_DIRECT__ = window.__PAN24_DIRECT__ || {};
+          window.__PAN24_DIRECT__.yearendPopup = 1;
+        } catch (_e) {}
+      }
+
+      open();
+    } catch (e) {
+      if (window.console && console.warn) console.warn('[PAN24 yearend popup]', e);
+    }
+  }
+
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  } catch (_e) {}
+})();
