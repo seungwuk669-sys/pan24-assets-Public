@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -2024,20 +2024,23 @@
   } catch (_e) {}
 })();
 
-/* ===== v19.17→v19.19 (2026-12-28e→g) 홈 #about 「판24 제작 스토리」·잉크 보강·출력 체크리스트 — 메인(/) 전용 독립 IIFE =====
+/* ===== v19.17→v19.20 (2026-12-28e→h) 홈 #about 「판24 제작 스토리」·잉크 보강·출력 체크리스트 — 메인(/) 전용 독립 IIFE =====
    · ① #about 첫 .split__p 안의 "고해상도 인화와 무광 코팅을 더합니다." 문장을
         "담기 전, 대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고 무광 코팅을 더해 선명하게 마감합니다."
         로 정확히 치환(텍스트 노드만 교체 — 앞뒤 문장 보존 · v19.18 '프레임에 대형 피그먼트 장비에서' 조사 중복 해소)
    · ② #about .split__facts 체크리스트의 '완전 조립 포장' 바로 위에 4번째(순서상 3번째) 항목 삽입 (v19.19)
         <li><b>고해상도 피그먼트 출력</b><span>대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 출력하고 무광 코팅을 더해 마감합니다.</span></li>
         기존 항목과 완전히 동일한 DOM 구조(li > b + span · 클래스 없음 · 추가 속성 없음) · data-p24-about-facts="1" 가드 + 제목 텍스트 중복 검사 idempotent
-   · ③ .split__media 바로 아래에 「판24 제작 스토리」 가로 카드 삽입 — v19.19 슬림형 · 대표님 확정 문구
-        배지 '판24 제작 스토리'(#B4EFEB/#1F4A46) · 제목 h3 '고객님,' · 본문 1·2(#4A453D 13px / 둘째 문단 #26231F·500) · 각주 '※ 작업 이해를 돕는 연출 이미지입니다.'(#52525B 11.5px)
-        PC(>768px): 사진 176×112 좌측 + 우측 텍스트 세로 중앙 정렬(align-items:center) · padding 14px 20px · gap 20px · 카드 높이 약 150px
-        모바일(≤768px): 상단 헤더 행(썸네일 102×72 + 배지·제목 17.5px) + 아래 본문 2문단·각주 1열 · padding 14px
+   · ③ .split__media 바로 아래에 「판24 제작 스토리」 가로 카드 삽입 — v19.20 PC 3열 대칭 · 대표님 확정 문구
+        배지 '판24 제작 스토리'(#B4EFEB/#1F4A46) · 제목 h3 '고객님,' · 본문 1·2(둘째 문단 #26231F·500) · 각주(연출 이미지 안내) 문구·요소 제거
+        PC(>768px): [좌 176×112 대표님 사진] · [본문] · [우 176×112 웜 흑백 플로터 사진] 3열 · 세로 중앙 정렬(align-items:center) · padding 16px clamp(28px,5vw,72px) · gap 28px(우측 사진 margin-left:auto)
+        PC 문구: 배지 13px · 제목 22px · 본문 clamp(13px, calc(0.9375vw + 1px), 14.5px) (1440px=14.5px · 1280px=13px — 우측 사진과 겹침·줄바꿈 없이 1줄)
+        모바일(≤768px): v19.19 그대로(상단 헤더 행 썸네일 102×72 + 배지·제목 17.5px + 본문 2문단 13px) · 우측 플로터 사진 display:none
    · DOM API(createElement / textContent)만 사용 — innerHTML 0건 · data-p24-about-story="1" idempotent 가드
    · 이미지 jsDelivr 영구 URL: https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@2a70f0daaa6d2ae4be59ef80838642fb88c093aa/assets/maker_side_profile_bw_1228.jpg
         (커밋 2a70f0daaa6d2ae4be59ef80838642fb88c093aa · 1000×562 · JPEG q86 · 124,370B · sha256 be7fed52…)
+   · v19.20 우측 플로터 이미지 jsDelivr 영구 URL: https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@671bb150a72c8fb020829cbeea02eef01cb2d2ed/assets/about_plotter_bw_1228.jpg
+        (커밋 671bb150a72c8fb020829cbeea02eef01cb2d2ed · 1248×832 · JPEG 171,412B · sha256 0f80d69f…)
    · PC(>768px) 좌우 가로 카드(#about .wrap 안, max-width:100%) / 모바일(≤768px) 썸네일 헤더 + 본문 · 가로 오버플로우 0 */
 (function initAboutMakerStory() {
   'use strict';
@@ -2049,32 +2052,37 @@
   var FACT_DESC = '대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 출력하고 무광 코팅을 더해 마감합니다.';
   var FACT_BEFORE = '완전 조립 포장';
   var IMG_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@2a70f0daaa6d2ae4be59ef80838642fb88c093aa/assets/maker_side_profile_bw_1228.jpg';
+  var PLOTTER_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@671bb150a72c8fb020829cbeea02eef01cb2d2ed/assets/about_plotter_bw_1228.jpg';
   var OLD_SENTENCE = '고해상도 인화와 무광 코팅을 더합니다.';
   var NEW_SENTENCE = '담기 전, 대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고 무광 코팅을 더해 선명하게 마감합니다.';
   var CHIP_TEXT = '판24 제작 스토리';
   var TITLE_TEXT = '고객님,';
   var BODY1_TEXT = '디자인·출력·액자 제작·검수·포장까지 한 점 한 점 직접 챙겨, 주문 후 받으시는 기쁨과 설치 후 후회하지 않는 만족감까지 드리고 싶습니다.';
   var BODY2_TEXT = '단 1개의 제품도 허투루 만들지 않겠습니다.';
-  var NOTE_TEXT = '※ 작업 이해를 돕는 연출 이미지입니다.';
 
   var CSS = [
     '#about .p24abs{display:flex;align-items:center;gap:20px;margin:14px 0 0;padding:16px 20px;background:#FCFBF8;border:1px solid #EAE7DF;border-radius:14px;box-sizing:border-box;min-width:0;max-width:100%;font-family:\'Pretendard Variable\',Pretendard,-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif;text-align:left;-webkit-font-smoothing:antialiased;}',
     '#about .p24abs *{box-sizing:border-box;}',
     '#about .p24abs__fig{margin:0;padding:0;flex:0 0 176px;width:176px;height:112px;border-radius:10px;overflow:hidden;background:#EDEAE2;min-width:0;display:block;}',
     '#about .p24abs__fig img{display:block;width:100%;max-width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;object-fit:cover;object-position:60% 38%;}',
+    '#about .p24abs__fig--right{display:none;}',
     '#about .p24abs__txt{flex:1 1 auto;min-width:0;max-width:100%;padding:0;}',
     '#about .p24abs__chip{display:inline-flex;align-items:center;margin:0;padding:3px 10px;border-radius:999px;background:#B4EFEB;color:#1F4A46;font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.01em;}',
     '#about .p24abs__title{margin:5px 0 0;padding:0;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.025em;color:#18181B;word-break:keep-all;overflow-wrap:break-word;}',
     '#about .p24abs__body{margin:4px 0 0;padding:0;font-size:13px;font-weight:400;line-height:1.55;letter-spacing:-.01em;color:#4A453D;word-break:keep-all;overflow-wrap:break-word;max-width:900px;}',
     '#about .p24abs__body.p24abs__body--strong{margin-top:1px;color:#26231F;font-weight:500;}',
-    '#about .p24abs__note{margin:3px 0 0;padding:0;font-size:11.5px;font-weight:400;line-height:1.45;letter-spacing:-.005em;color:#52525B;word-break:keep-all;overflow-wrap:break-word;}',
     '@media (min-width:769px){',
-    '  #about .p24abs{margin-top:14px;padding:16px 20px;gap:20px;border-radius:14px;}',
+    '  #about .p24abs{margin-top:14px;padding:16px clamp(28px, 5vw, 72px);gap:28px;border-radius:14px;}',
     '  #about .p24abs__fig{flex:0 0 176px;width:176px;height:112px;}',
-    '  #about .p24abs__txt{padding:0;}',
+    '  #about .p24abs__fig--right{display:block;flex:0 0 176px;width:176px;height:112px;margin-left:auto;}',
+    '  #about .p24abs__fig--right img{object-position:50% 50%;}',
+    '  #about .p24abs__txt{flex:1 1 auto;padding:0;}',
+    '  #about .p24abs__chip{font-size:13px;}',
+    '  #about .p24abs__title{font-size:22px;}',
+    '  #about .p24abs__body{font-size:clamp(13px, calc(0.9375vw + 1px), 14.5px);max-width:none;}',
     '}',
     '@media (max-width:768px){',
-    '  #about .p24abs{display:grid;grid-template-columns:102px minmax(0,1fr);grid-template-areas:"fig chip" "fig title" "b1 b1" "b2 b2" "note note";column-gap:12px;row-gap:0;align-items:center;margin:12px 0 0;padding:14px;border-radius:12px;}',
+    '  #about .p24abs{display:grid;grid-template-columns:102px minmax(0,1fr);grid-template-areas:"fig chip" "fig title" "b1 b1" "b2 b2";column-gap:12px;row-gap:0;align-items:center;margin:12px 0 0;padding:14px;border-radius:12px;}',
     '  #about .p24abs__fig{grid-area:fig;flex:none;width:102px;height:72px;align-self:start;border-radius:6px;}',
     '  #about .p24abs__fig img{object-position:60% 35%;}',
     '  #about .p24abs__txt{display:contents;}',
@@ -2082,7 +2090,6 @@
     '  #about .p24abs__title{grid-area:title;align-self:start;margin:0;font-size:17.5px;line-height:1.3;}',
     '  #about .p24abs__body{grid-area:b1;margin:10px 0 0;font-size:13px;line-height:1.55;max-width:none;}',
     '  #about .p24abs__body.p24abs__body--strong{grid-area:b2;margin:0;}',
-    '  #about .p24abs__note{grid-area:note;margin:3px 0 0;font-size:11.5px;line-height:1.45;}',
     '}'
   ].join('\n');
 
@@ -2167,7 +2174,7 @@
     var fig = el('figure', 'p24abs__fig');
     var img = el('img', 'p24abs__img');
     img.src = IMG_URL;
-    img.alt = '판24 공방에서 우드 액자를 정교하게 작업하는 모습 (웜 흑백 연출 이미지)';
+    img.alt = '판24 제작 스토리 연출 이미지';
     img.width = 1000;
     img.height = 562;
     img.loading = 'lazy';
@@ -2180,8 +2187,19 @@
     txt.appendChild(el('h3', 'p24abs__title', TITLE_TEXT));
     txt.appendChild(el('p', 'p24abs__body', BODY1_TEXT));
     txt.appendChild(el('p', 'p24abs__body p24abs__body--strong', BODY2_TEXT));
-    txt.appendChild(el('p', 'p24abs__note', NOTE_TEXT));
     card.appendChild(txt);
+
+    /* v19.20 — PC 3열 대칭: 우측 176×112 웜 흑백 플로터 사진 (모바일 ≤768px은 CSS로 display:none) */
+    var figR = el('figure', 'p24abs__fig p24abs__fig--right');
+    var imgR = el('img', 'p24abs__img');
+    imgR.src = PLOTTER_URL;
+    imgR.alt = '대형 피그먼트 출력 장비 연출 이미지';
+    imgR.width = 1248;
+    imgR.height = 832;
+    imgR.loading = 'lazy';
+    imgR.decoding = 'async';
+    figR.appendChild(imgR);
+    card.appendChild(figR);
 
     return card;
   }
