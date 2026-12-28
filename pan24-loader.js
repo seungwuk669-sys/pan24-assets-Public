@@ -1803,7 +1803,7 @@
    · 끄기/수정: EXPIRY_ISO 만 앞당기거나 이 IIFE 를 제거하고 커밋 → Header Code 로더 URL 의 커밋 SHA·ver 갱신 */
 (function initYearEndShippingPopup() {
   'use strict';
-  var EXPIRY_ISO = '2027-01-04T23:59:59+09:00';
+  var EXPIRY_ISO = '2027-01-05T23:59:59+09:00';
   var STORAGE_KEY = 'p24_popup_yearend_2026';
   var STYLE_ID = 'p24-yearend-popup-style';
   var ROOT_ID = 'p24-yearend-popup';
