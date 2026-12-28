@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -569,6 +569,139 @@
     } catch (_e) {}
   }
 
+  /* [PF] v19.14 (2026-12-28): 홈 '#portfolio .pf-grid' — 게시판 /64 최신 15건 자동 연동(syncPortfolioFromBoard).
+     · pan24.com/www.pan24.com 동일 오리진 + /admin 제외, '#portfolio .pf-grid' 가 있는 홈에서만 실행.
+     · fetch('/64', {credentials:'same-origin', cache:'no-cache'}) → DOMParser(text/html) → a.post_link_wrap 에서
+       idx 중복 제거·최대 15건 추출 (idx · .card-thumbnail-wrap 배경 url · .title-block em(.notice-block 제외) · 제목).
+     · 검증 가드: 파싱 성공 5건 미만이거나 fetch/파싱 실패면 기존 정적 15장을 그대로 두고 아무것도 덮어쓰지 않는다.
+     · 기존 카드 idx 목록과 다를 때만 DOM API(createElement/textContent — innerHTML 문자열 주입 없음)로 교체.
+       기존 카드와 같은 마크업·클래스: article.pf-card > a.pf-card__media > img + h3.pf-card__title > a > em + 제목. */
+  function pan24SyncPortfolio(stats) {
+    try {
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      if (!window.fetch || !window.DOMParser) return;
+      if (window.__PAN24_PF_SYNC__) return;
+      var isHome = (path === '/' || path === '/index.html');
+      if (!document.querySelector('#portfolio .pf-grid')) {
+        if (!isHome) return;
+        var w = window.__PAN24_PF_SYNC_WAIT__ || 0;
+        if (w < 24) { window.__PAN24_PF_SYNC_WAIT__ = w + 1; setTimeout(function () { pan24SyncPortfolio(stats); }, 250); }
+        return;
+      }
+      window.__PAN24_PF_SYNC__ = true;
+
+      function trim(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+
+      function extractItems(html) {
+        var out = [], seen = {}, i, j;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        if (!doc) return out;
+        var links = doc.querySelectorAll('a.post_link_wrap');
+        for (i = 0; i < links.length && out.length < 15; i++) {
+          var a = links[i];
+          var m = /[?&]idx=(\d+)/.exec(a.getAttribute('href') || '');
+          if (!m) continue;
+          var idx = m[1];
+          if (seen[idx]) continue;
+          var th = a.querySelector('.card-thumbnail-wrap');
+          var um = th ? /url\(\s*["']?(https:\/\/[^"')]+)/i.exec(th.getAttribute('style') || '') : null;
+          if (!um) continue;
+          var tb = a.querySelector('.title-block');
+          if (!tb) continue;
+          var cat = '', ems = tb.querySelectorAll('em');
+          for (j = 0; j < ems.length; j++) {
+            var cls = ' ' + (ems[j].getAttribute('class') || '') + ' ';
+            if (cls.indexOf(' notice-block ') !== -1) continue;
+            cat = trim(ems[j].textContent);
+            if (cat) break;
+          }
+          var cl = tb.cloneNode(true);
+          var rm = cl.querySelectorAll('em, span');
+          for (j = 0; j < rm.length; j++) { if (rm[j].parentNode) rm[j].parentNode.removeChild(rm[j]); }
+          var title = trim(cl.textContent);
+          if (!title) continue;
+          seen[idx] = 1;
+          out.push({ idx: idx, thumb: um[1], cat: cat, title: title });
+        }
+        return out;
+      }
+
+      function boardHref(idx) { return 'https://www.pan24.com/64/?idx=' + idx + '&bmode=view'; }
+
+      function buildCard(it) {
+        var href = boardHref(it.idx);
+        var catPlain = trim(it.cat.replace(/^\[/, '').replace(/\]$/, ''));
+        var label = trim((catPlain ? catPlain + ' ' : '') + it.title);
+        var art = document.createElement('article');
+        art.className = 'pf-card';
+        var media = document.createElement('a');
+        media.className = 'pf-card__media';
+        media.setAttribute('href', href);
+        media.setAttribute('aria-label', label + ' 보기');
+        var img = document.createElement('img');
+        img.setAttribute('src', it.thumb);
+        img.setAttribute('alt', label);
+        img.setAttribute('loading', 'lazy');
+        img.setAttribute('decoding', 'async');
+        media.appendChild(img);
+        art.appendChild(media);
+        var h3 = document.createElement('h3');
+        h3.className = 'pf-card__title';
+        var link = document.createElement('a');
+        link.setAttribute('href', href);
+        if (it.cat) {
+          var em = document.createElement('em');
+          em.textContent = it.cat;
+          link.appendChild(em);
+          link.appendChild(document.createTextNode(' ' + it.title));
+        } else {
+          link.appendChild(document.createTextNode(it.title));
+        }
+        h3.appendChild(link);
+        art.appendChild(h3);
+        return art;
+      }
+
+      function applyItems(items) {
+        var grid = document.querySelector('#portfolio .pf-grid');
+        if (!grid) return;
+        var arts = grid.querySelectorAll('article.pf-card'), oldIds = [], i;
+        for (i = 0; i < arts.length; i++) {
+          var ha = arts[i].querySelector('a[href]');
+          var hm = ha ? /[?&]idx=(\d+)/.exec(ha.getAttribute('href') || '') : null;
+          oldIds.push(hm ? hm[1] : '');
+        }
+        var same = oldIds.length === items.length;
+        if (same) {
+          for (i = 0; i < items.length; i++) { if (oldIds[i] !== items[i].idx) { same = false; break; } }
+        }
+        if (same) return;
+        var frag = document.createDocumentFragment();
+        for (i = 0; i < items.length; i++) frag.appendChild(buildCard(items[i]));
+        while (grid.firstChild) grid.removeChild(grid.firstChild);
+        grid.appendChild(frag);
+        if (stats) stats.pfSync = (stats.pfSync || 0) + 1;
+      }
+
+      fetch('/64', { credentials: 'same-origin', cache: 'no-cache' })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+          return res.text();
+        })
+        .then(function (html) {
+          var items = extractItems(html);
+          if (items.length < 5) throw new Error('parsed ' + items.length + ' items (<5) — keep static 15');
+          applyItems(items);
+        })
+        .catch(function (e) {
+          if (window.console && console.warn) console.warn('[PAN24 pf-sync] keep static portfolio:', (e && e.message) ? e.message : e);
+        });
+    } catch (_e) {}
+  }
+
   function pan24InjectFooter(stats) {
     try {
       if (document.getElementById('pan24-foot-v18')) return;
@@ -669,6 +802,7 @@
         pan24SwapBest(stats);
         pan24PcHeaderIcons(stats);
         pan24InjectFooter(stats);
+        pan24SyncPortfolio(stats);
         try {
           var mo = new MutationObserver(function (muts) {
             for (var i = 0; i < muts.length; i++) {
