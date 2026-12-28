@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -2024,10 +2024,10 @@
   } catch (_e) {}
 })();
 
-/* ===== v19.17 (2026-12-28e) 홈 #about 「판24 제작 스토리」·잉크 보강 — 메인(/) 전용 독립 IIFE =====
+/* ===== v19.17→v19.18 (2026-12-28e→f) 홈 #about 「판24 제작 스토리」·잉크 보강 — 메인(/) 전용 독립 IIFE =====
    · ① #about 첫 .split__p 안의 "고해상도 인화와 무광 코팅을 더합니다." 문장을
-        "대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고, 무광 코팅을 더해 선명하게 마감합니다."
-        로 정확히 치환(텍스트 노드만 교체 — 앞뒤 문장 보존)
+        "담기 전, 대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고 무광 코팅을 더해 선명하게 마감합니다."
+        로 정확히 치환(텍스트 노드만 교체 — 앞뒤 문장 보존 · v19.18 '프레임에 대형 피그먼트 장비에서' 조사 중복 해소)
    · ② .split__media 바로 아래에 「판24 제작 스토리」 가로 카드 삽입
         좌: 사진 1000×562 (PC 340×226 · 모바일 3:2 full-width) · 우: 칩 #B4EFEB / 제목 500 / 본문 #4A453D 400 / 캡션 #52525B
    · DOM API(createElement / textContent)만 사용 — innerHTML 0건 · data-p24-about-story="1" idempotent 가드
@@ -2041,7 +2041,7 @@
   var CARD_ID = 'p24-about-story';
   var IMG_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@2a70f0daaa6d2ae4be59ef80838642fb88c093aa/assets/maker_side_profile_bw_1228.jpg';
   var OLD_SENTENCE = '고해상도 인화와 무광 코팅을 더합니다.';
-  var NEW_SENTENCE = '대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고, 무광 코팅을 더해 선명하게 마감합니다.';
+  var NEW_SENTENCE = '담기 전, 대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고 무광 코팅을 더해 선명하게 마감합니다.';
 
   var CSS = [
     '#about .p24abs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:14px 0 0;padding:12px 12px 14px;background:#FCFBF8;border:1px solid #EAE7DF;border-radius:14px;box-sizing:border-box;min-width:0;max-width:100%;font-family:\'Pretendard Variable\',Pretendard,-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif;text-align:left;-webkit-font-smoothing:antialiased;}',
