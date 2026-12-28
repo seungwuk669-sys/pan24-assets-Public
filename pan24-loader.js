@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -2022,4 +2022,157 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   } catch (_e) {}
+})();
+
+/* ===== v19.17 (2026-12-28e) 홈 #about 「판24 제작 스토리」·잉크 보강 — 메인(/) 전용 독립 IIFE =====
+   · ① #about 첫 .split__p 안의 "고해상도 인화와 무광 코팅을 더합니다." 문장을
+        "대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고, 무광 코팅을 더해 선명하게 마감합니다."
+        로 정확히 치환(텍스트 노드만 교체 — 앞뒤 문장 보존)
+   · ② .split__media 바로 아래에 「판24 제작 스토리」 가로 카드 삽입
+        좌: 사진 1000×562 (PC 340×226 · 모바일 3:2 full-width) · 우: 칩 #B4EFEB / 제목 500 / 본문 #4A453D 400 / 캡션 #52525B
+   · DOM API(createElement / textContent)만 사용 — innerHTML 0건 · data-p24-about-story="1" idempotent 가드
+   · 이미지 jsDelivr 영구 URL: https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@2a70f0daaa6d2ae4be59ef80838642fb88c093aa/assets/maker_side_profile_bw_1228.jpg
+        (커밋 2a70f0daaa6d2ae4be59ef80838642fb88c093aa · 1000×562 · JPEG q86 · 124,370B · sha256 be7fed52…)
+   · PC(>768px) 좌우 가로 카드(#about .wrap 안, max-width:100%) / 모바일(≤768px) 1열 세로 스택 · 가로 오버플로우 0 */
+(function initAboutMakerStory() {
+  'use strict';
+  var STYLE_ID = 'p24-about-story-style';
+  var GUARD_ATTR = 'data-p24-about-story';
+  var CARD_ID = 'p24-about-story';
+  var IMG_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@2a70f0daaa6d2ae4be59ef80838642fb88c093aa/assets/maker_side_profile_bw_1228.jpg';
+  var OLD_SENTENCE = '고해상도 인화와 무광 코팅을 더합니다.';
+  var NEW_SENTENCE = '대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고, 무광 코팅을 더해 선명하게 마감합니다.';
+
+  var CSS = [
+    '#about .p24abs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:14px 0 0;padding:12px 12px 14px;background:#FCFBF8;border:1px solid #EAE7DF;border-radius:14px;box-sizing:border-box;min-width:0;max-width:100%;font-family:\'Pretendard Variable\',Pretendard,-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif;text-align:left;-webkit-font-smoothing:antialiased;}',
+    '#about .p24abs *{box-sizing:border-box;}',
+    '#about .p24abs__fig{margin:0;padding:0;width:100%;max-width:100%;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#EDEAE2;min-width:0;display:block;}',
+    '#about .p24abs__fig img{display:block;width:100%;max-width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;object-fit:cover;object-position:55% 40%;}',
+    '#about .p24abs__txt{min-width:0;max-width:100%;padding:0 4px 2px;}',
+    '#about .p24abs__chip{display:inline-flex;align-items:center;margin:0;padding:4px 11px;border-radius:999px;background:#B4EFEB;color:#1F4A46;font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:.01em;}',
+    '#about .p24abs__title{margin:9px 0 0;padding:0;font-size:19px;font-weight:500;line-height:1.34;letter-spacing:-.025em;color:#18181B;word-break:keep-all;overflow-wrap:break-word;}',
+    '#about .p24abs__body{margin:7px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.68;letter-spacing:-.01em;color:#4A453D;word-break:keep-all;overflow-wrap:break-word;}',
+    '#about .p24abs__note{margin:6px 0 0;padding:0;font-size:12.5px;font-weight:400;line-height:1.5;letter-spacing:-.005em;color:#52525B;word-break:keep-all;overflow-wrap:break-word;}',
+    '@media (min-width:769px){',
+    '  #about .p24abs{grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px;padding:16px 24px 16px 16px;border-radius:16px;}',
+    '  #about .p24abs__fig{width:100%;aspect-ratio:auto;height:226px;}',
+    '  #about .p24abs__txt{padding:0 0 0 0;}',
+    '  #about .p24abs__chip{padding:5px 12px;font-size:13px;}',
+    '  #about .p24abs__title{margin-top:10px;font-size:clamp(20px,1.7vw,23px);line-height:1.32;}',
+    '  #about .p24abs__body{margin-top:8px;font-size:15px;line-height:1.7;max-width:720px;}',
+    '  #about .p24abs__note{margin-top:7px;font-size:13px;line-height:1.5;}',
+    '}'
+  ].join('\n');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function ensureStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var st = el('style');
+    st.id = STYLE_ID;
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function patchIntroText(about) {
+    var ps = about.querySelectorAll('.split__p');
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      if (!p || p.textContent.indexOf(OLD_SENTENCE) === -1) continue;
+      var hit = false;
+      try {
+        var walker = document.createTreeWalker(p, 4 /* NodeFilter.SHOW_TEXT */, null, false);
+        var node;
+        while ((node = walker.nextNode())) {
+          var v = node.nodeValue || '';
+          if (v.indexOf(OLD_SENTENCE) !== -1) {
+            node.nodeValue = v.replace(OLD_SENTENCE, NEW_SENTENCE);
+            hit = true;
+          }
+        }
+      } catch (_e1) {}
+      if (!hit) {
+        /* 문장이 여러 텍스트 노드로 쪼개진 경우 폴백 — textContent 문자열 치환(innerHTML 미사용) */
+        p.textContent = p.textContent.replace(OLD_SENTENCE, NEW_SENTENCE);
+        hit = true;
+      }
+      if (hit) return true;
+    }
+    return false;
+  }
+
+  function buildCard() {
+    var card = el('div', 'p24abs');
+    card.id = CARD_ID;
+    card.setAttribute(GUARD_ATTR, '1');
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', '판24 제작 스토리');
+
+    var fig = el('figure', 'p24abs__fig');
+    var img = el('img', 'p24abs__img');
+    img.src = IMG_URL;
+    img.alt = '판24 공방에서 우드 액자를 정교하게 작업하는 모습 (웜 흑백 연출 이미지)';
+    img.width = 1000;
+    img.height = 562;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    fig.appendChild(img);
+    card.appendChild(fig);
+
+    var txt = el('div', 'p24abs__txt');
+    txt.appendChild(el('span', 'p24abs__chip', '판24 제작 스토리'));
+    txt.appendChild(el('h3', 'p24abs__title', '하나씩 직접 확인하고 맞춤 제작합니다'));
+    txt.appendChild(el('p', 'p24abs__body', '대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 출력해, 국내 공장 직영으로 주문하신 규격에 맞춰 제작합니다.'));
+    txt.appendChild(el('p', 'p24abs__note', '※ 작업 이해를 돕는 연출 이미지입니다.'));
+    card.appendChild(txt);
+
+    return card;
+  }
+
+  function apply() {
+    try {
+      var about = document.getElementById('about');
+      if (!about) return false;
+      if (document.querySelector('[' + GUARD_ATTR + '="1"]')) return true;
+
+      ensureStyle();
+      patchIntroText(about);
+
+      var media = about.querySelector('.split__media');
+      if (!media || !media.parentNode) return false;
+      var card = buildCard();
+      media.parentNode.insertBefore(card, media.nextSibling);
+      return true;
+    } catch (e) {
+      if (window.console && console.warn) console.warn('[PAN24 about story]', e);
+      return false;
+    }
+  }
+
+  function start() {
+    try {
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      var p = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (p !== '/' && p !== '/index.html' && p !== '/main') return;
+      if (apply()) return;
+
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (apply() || tries >= 24) clearInterval(timer);
+      }, 250);
+      window.addEventListener('load', function () { try { apply(); } catch (_e2) {} });
+    } catch (_e) {}
+  }
+
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  } catch (_e0) {}
 })();
