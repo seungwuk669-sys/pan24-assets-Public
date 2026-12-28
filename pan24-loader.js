@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -2035,7 +2035,7 @@
         배지 '판24 제작 스토리'(#B4EFEB/#1F4A46) · 제목 h3 '고객님,' · 본문 1·2(둘째 문단 #26231F·500) · 각주(연출 이미지 안내) 문구·요소 제거
         PC(>768px): [좌 176×112 대표님 사진] · [본문] · [우 176×112 웜 흑백 플로터 사진] 3열 · 세로 중앙 정렬(align-items:center) · padding 16px clamp(28px,5vw,72px) · gap 28px(우측 사진 margin-left:auto)
         PC 문구: 배지 13px · 제목 22px · 본문 clamp(13px, calc(0.9375vw + 1px), 14.5px) (1440px=14.5px · 1280px=13px — 우측 사진과 겹침·줄바꿈 없이 1줄)
-        모바일(≤768px): v19.21 상단 헤더 행 = 썸네일 102×72 + 배지 '판24 제작 스토리'(세로 중앙) · 「고객님,」 제목 17.5px은 그 아래 본문 블록 맨 위(전체 폭) · 본문 2문단 13px · 우측 플로터 사진 display:none
+        모바일(≤768px): v19.22 2행 그리드(사진 왼쪽 102×72 · 오른쪽 칼럼 = 배지 '판24 제작 스토리'(상단) / 「고객님,」 제목 17.5px(아래로 내려 사진 아랫선에 맞춤)) · 본문 2문단 13px(제목 아래 8px) · 우측 플로터 사진 display:none
    · DOM API(createElement / textContent)만 사용 — innerHTML 0건 · data-p24-about-story="1" idempotent 가드
    · 이미지 jsDelivr 영구 URL: https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@2a70f0daaa6d2ae4be59ef80838642fb88c093aa/assets/maker_side_profile_bw_1228.jpg
         (커밋 2a70f0daaa6d2ae4be59ef80838642fb88c093aa · 1000×562 · JPEG q86 · 124,370B · sha256 be7fed52…)
@@ -2082,13 +2082,13 @@
     '  #about .p24abs__body{font-size:clamp(13px, calc(0.9375vw + 1px), 14.5px);max-width:none;}',
     '}',
     '@media (max-width:768px){',
-    '  #about .p24abs{display:grid;grid-template-columns:102px minmax(0,1fr);grid-template-areas:"fig chip" "title title" "b1 b1" "b2 b2";column-gap:12px;row-gap:0;align-items:center;margin:12px 0 0;padding:14px;border-radius:12px;}',
-    '  #about .p24abs__fig{grid-area:fig;flex:none;width:102px;height:72px;align-self:center;border-radius:6px;}',
+    '  #about .p24abs{display:grid;grid-template-columns:102px minmax(0,1fr);grid-template-areas:"fig chip" "fig title" "b1 b1" "b2 b2";column-gap:12px;row-gap:0;align-items:center;margin:12px 0 0;padding:14px;border-radius:12px;}',
+    '  #about .p24abs__fig{grid-area:fig;flex:none;width:102px;height:72px;align-self:start;border-radius:6px;}',
     '  #about .p24abs__fig img{object-position:60% 35%;}',
     '  #about .p24abs__txt{display:contents;}',
-    '  #about .p24abs__chip{grid-area:chip;justify-self:start;align-self:center;margin:0;padding:3px 9px;font-size:12px;}',
-    '  #about .p24abs__title{grid-area:title;align-self:start;margin:10px 0 0;font-size:17.5px;line-height:1.3;}',
-    '  #about .p24abs__body{grid-area:b1;margin:4px 0 0;font-size:13px;line-height:1.55;max-width:none;}',
+    '  #about .p24abs__chip{grid-area:chip;justify-self:start;align-self:start;margin:2px 0 0;padding:3px 9px;font-size:12px;}',
+    '  #about .p24abs__title{grid-area:title;align-self:end;margin:14px 0 0;font-size:17.5px;line-height:1.3;}',
+    '  #about .p24abs__body{grid-area:b1;margin:8px 0 0;font-size:13px;line-height:1.55;max-width:none;}',
     '  #about .p24abs__body.p24abs__body--strong{grid-area:b2;margin:0;}',
     '}'
   ].join('\n');
