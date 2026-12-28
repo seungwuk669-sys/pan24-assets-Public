@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -93,6 +93,11 @@
     "@media (max-width:991px){#pan24-mob-catbar{display:block !important;background:#F6F4EF !important;border-bottom:1px solid #E3DDD2 !important;box-shadow:none !important;margin:0 !important;padding:0 !important;}#pan24-mob-catbar .p24mc__in{display:flex !important;align-items:center !important;gap:8px !important;padding:8px 14px 9px !important;margin:0 !important;overflow-x:auto !important;overflow-y:hidden !important;white-space:nowrap !important;-webkit-overflow-scrolling:touch !important;scrollbar-width:none !important;}#pan24-mob-catbar .p24mc__in::-webkit-scrollbar{display:none !important;}#pan24-mob-catbar .p24mc__item{flex:0 0 auto !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;height:34px !important;margin:0 !important;padding:0 14px !important;border-radius:999px !important;border:1px solid #DDD7CC !important;background:#FFFFFF !important;box-shadow:0 1px 2px rgba(24,24,27,.06) !important;box-sizing:border-box !important;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif !important;font-size:13px !important;font-weight:600 !important;letter-spacing:-.01em !important;line-height:1 !important;color:#2E2C27 !important;text-decoration:none !important;white-space:nowrap !important;}#pan24-mob-catbar .p24mc__item:hover,#pan24-mob-catbar .p24mc__item:focus-visible{color:#18181B !important;}}",
     "@media (min-width:992px){#pan24-mob-catbar{display:none !important;}}",
     "html.pan24-hdr-stuck #pan24-mob-catbar{position:fixed !important;top:var(--pan24-hdr-mobmenu-top,55px) !important;left:0 !important;right:0 !important;width:100% !important;max-width:none !important;margin:0 !important;z-index:995 !important;box-shadow:0 1px 0 rgba(24,24,27,.04) !important;}",
+    /* [V1924] v19.24 (2026-12-29a): 모바일 로고 헤더 행 54→46px(PC 무변동) + 홈 모바일 마퀴 가로 흐름(PC 5문구 그대로) */
+    "@media (max-width:768px){#doz_header_wrap #inline_header_mobile #s201905235ce5ecb8e4a50 .inline-col-group{height:46px !important;}#doz_header_wrap #inline_header_mobile #w201905235ce5ecb8e1624 a{height:46px !important;line-height:46px !important;}#doz_header_wrap #inline_header_mobile #w201905235ce5ecb8e2817 a,#doz_header_wrap #inline_header_mobile #w20251110a8d5fa8723efd a{height:46px !important;}#doz_header_wrap #inline_header_mobile #s201905235ce5ecb8e4a50 .pan24-mob-icwrap{height:46px !important;}#doz_header_wrap #inline_header_mobile #s201905235ce5ecb8e4a50 .pan24-mob-ic{height:46px !important;}#inline_header_mobile #s201905235ce5ecb8e4a50 .inline-inside,#inline_header_mobile #s201905235ce5ecb8e4a50 .inline-section{height:46px !important;}}",
+    "@media (max-width:768px){#p24m-root .marquee{overflow:hidden !important;padding:9px 0 !important;}#p24m-root .marquee__track{display:flex !important;width:max-content !important;justify-content:flex-start !important;animation:p24mMarqueeMob 28s linear infinite !important;will-change:transform !important;}#p24m-root .marquee__list{display:flex !important;align-items:center !important;flex:0 0 auto !important;flex-wrap:nowrap !important;row-gap:0 !important;white-space:nowrap !important;padding:0 !important;font-size:12.5px !important;letter-spacing:.03em !important;font-weight:500 !important;color:#F4EFE4 !important;text-align:left !important;}#p24m-root .marquee__list + .marquee__list{display:flex !important;}#p24m-root .marquee__list li{display:flex !important;align-items:center !important;white-space:nowrap !important;}#p24m-root .marquee__list li:nth-child(4),#p24m-root .marquee__list li:nth-child(5){display:flex !important;}#p24m-root .marquee__list li::after{display:block !important;content:'' !important;width:4px !important;height:4px !important;border-radius:50% !important;background:#C89B4B !important;margin:0 10px !important;flex:0 0 auto !important;}#p24m-root .marquee__list li:last-child::after{display:block !important;}}",
+    "@keyframes p24mMarqueeMob{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}",
+    "@media (max-width:768px) and (prefers-reduced-motion:reduce){#p24m-root .marquee__track{animation:none !important;transform:none !important;width:auto !important;justify-content:center !important;}#p24m-root .marquee__list + .marquee__list{display:none !important;}#p24m-root .marquee__list{flex-wrap:wrap !important;justify-content:center !important;row-gap:4px !important;padding:0 10px !important;white-space:normal !important;}}",
   ].join('\n');
   function pan24V194Style() {
     try {
@@ -111,37 +116,257 @@
   else pan24V194Style();
   window.addEventListener('load', pan24V194Style);
 
-   /* ===== [V198] 2026-12-27: 모바일(<=480px) 히어로 아래 띠(마퀴) 3항목 짧은 문구 치환 — PC(>480px)는 5개 풀문구 유지, 3번째만 v19.12 문구 교체 =====
-      · 원문 텍스트는 data-orig 에 보존 · matchMedia('(max-width: 480px)') change / resize 마다 다시 반영
-      · 480px 이하 3항목: '맞춤 제작' · '고해상 인화·무광 코팅' · '고급 아크릴' (4·5번째 항목은 CSS 로 숨김)
-      · PC(>480px) 3번째 항목: '투명 폴리카보네이트(PC) 보호창' → '폴리카보네이트(고급 아크릴) 전면창' (v19.12) */
+
+  /* ===== [V1924] v19.24 (2026-12-29a) 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일 — 경로 스코프 전용 =====
+     · html.p24-board-page.p24-board-{번호} 로만 한정 → 홈(/)·/54·/59·상품 상세 등 다른 페이지에는 적용 0.
+     · 제목(검정 형광펜 박스 제거 · 중고딕 500 톤) · 서브 탭 필 · 검색바 · 글쓰기 · 콤팩트 목록 행 ·
+       /52 상태 배지(제작진행·제작완료·주문완료) · /67 리뷰 별점 폰트 보정 · /64 카드 · 페이지네이션 · 모바일 서브메뉴 펼침. */
+  var PAN24_BOARD_SKIN_CSS = [
+    "/* ===== v19.24 (2026-12-29a) PAN24 게시판 스킨 통일 — /51·/52·/67·/64·/66 전용 경로 스코프 ===== */",
+    "/* 중고딕 톤: 굵기 500 이하(700/800 금지) · 진한 먹 #18181B / 그레이 #52525B */",
+    "/* 1) 제목: 옛 검정 형광펜 박스 → 투명 배경 + 진한 먹 타이틀 */",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6{margin:0 !important;padding:0 !important;text-align:center !important;line-height:1.3 !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget{margin-top:0 !important;padding-top:0 !important;padding-bottom:0 !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6.p24-btitle{margin:0 0 4px !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:30px !important;font-weight:500 !important;letter-spacing:-0.02em !important;color:#18181B !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6.p24-btitle > span,",
+    "html.p24-board-page .widget_text_wrap .text-table h6 > span[style*=\"background-color: rgb(0, 0, 0)\"]{background-color:transparent !important;color:#18181B !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:30px !important;font-weight:500 !important;letter-spacing:-0.02em !important;line-height:1.3 !important;padding:0 !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6.p24-bsub{margin:0 !important;font-size:15px !important;line-height:1.55 !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6.p24-bsub > span{background-color:transparent !important;color:#52525B !important;font-size:15px !important;font-weight:400 !important;letter-spacing:-0.01em !important;line-height:1.55 !important;padding:0 !important;}",
+    "/* 2) 상단 서브 탭/카테고리 메뉴 — 둥근 필 */",
+    "html.p24-board-page .sub-menu{margin:0 0 2px !important;}",
+    "html.p24-board-page .sub-menu > ul{display:block !important;text-align:center !important;font-size:0 !important;line-height:0 !important;}",
+    "html.p24-board-page .sub-menu > ul > li{display:inline-block !important;vertical-align:middle !important;margin:0 3px 6px !important;padding:0 !important;line-height:1 !important;}",
+    "html.p24-board-page .sub-menu > ul > li > a{display:inline-flex !important;align-items:center !important;justify-content:center !important;height:36px !important;margin:0 !important;padding:0 16px !important;border-radius:999px !important;border:1px solid #E4E0D8 !important;background:#FFFFFF !important;color:#4B4A45 !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:13.5px !important;font-weight:500 !important;line-height:1 !important;letter-spacing:-0.01em !important;text-decoration:none !important;white-space:nowrap !important;box-sizing:border-box !important;}",
+    "html.p24-board-page .sub-menu > ul > li > a:hover{color:#18181B !important;border-color:#C6C1B6 !important;background:#FAF9F6 !important;}",
+    "html.p24-board-page .sub-menu > ul > li > a.active,",
+    "html.p24-board-page .sub-menu > ul > li.active > a{background:#18181B !important;border-color:#18181B !important;color:#FFFFFF !important;}",
+    "html.p24-board-page .sub-menu > ul > li > a .plain_name{font-size:inherit !important;color:inherit !important;font-weight:inherit !important;letter-spacing:inherit !important;background:transparent !important;}",
+    "/* 3) 목록 상단: 제목 + 글쓰기 + 검색바 */",
+    "html.p24-board-page .board-head{display:flex !important;align-items:center !important;justify-content:space-between !important;flex-wrap:wrap !important;gap:8px 16px !important;padding:0 0 10px !important;}",
+    "html.p24-board-page .board-head .heading{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;float:none !important;margin:0 !important;padding:0 !important;min-width:0 !important;}",
+    "html.p24-board-page .board-head .heading > header{float:none !important;margin:0 !important;padding:0 !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:16px !important;font-weight:500 !important;letter-spacing:-0.01em !important;color:#18181B !important;line-height:1.4 !important;}",
+    "html.p24-board-page .board-head .heading > header em{font-style:normal !important;margin-left:4px !important;font-size:12.5px !important;font-weight:500 !important;color:#8B877D !important;letter-spacing:0 !important;}",
+    "html.p24-board-page .board-head .tools{float:none !important;margin:0 !important;padding:0 !important;}",
+    "html.p24-board-page .board-head .tools form{position:relative !important;display:block !important;width:240px !important;max-width:100% !important;margin:0 0 0 auto !important;padding:0 !important;border:0 !important;}",
+    "html.p24-board-page .board-head .tools .form-control{display:block !important;width:100% !important;height:38px !important;margin:0 !important;padding:0 40px 0 14px !important;border:1px solid #DDD8CE !important;border-radius:10px !important;background:#FAF9F6 !important;color:#18181B !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:13.5px !important;font-weight:400 !important;line-height:36px !important;box-shadow:none !important;box-sizing:border-box !important;outline:none !important;}",
+    "html.p24-board-page .board-head .tools .form-control:focus{border-color:#18181B !important;background:#FFFFFF !important;}",
+    "html.p24-board-page .board-head .tools .form-control::placeholder{color:#9A958A !important;opacity:1 !important;}",
+    "html.p24-board-page .board-head .tools a.ico-search{position:absolute !important;top:0 !important;right:0 !important;display:flex !important;align-items:center !important;justify-content:center !important;width:40px !important;height:38px !important;margin:0 !important;padding:0 !important;color:#52525B !important;text-decoration:none !important;}",
+    "html.p24-board-page .board-head .tools a.ico-search i{font-size:15px !important;color:#52525B !important;line-height:1 !important;}",
+    "html.p24-board-page .widget.board .btn-write{float:none !important;margin:0 !important;}",
+    "html.p24-board-page .widget.board .btn-write a.btn,",
+    "html.p24-board-page .widget.board .btn-block-right a.btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;height:36px !important;margin:0 !important;padding:0 16px !important;border-radius:9px !important;border:1px solid #18181B !important;background:#18181B !important;color:#FFFFFF !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:13px !important;font-weight:500 !important;line-height:1 !important;letter-spacing:-0.01em !important;text-decoration:none !important;box-sizing:border-box !important;}",
+    "html.p24-board-page .widget.board .btn-write a.btn:hover,",
+    "html.p24-board-page .widget.board .btn-block-right a.btn:hover{background:#2B2B31 !important;border-color:#2B2B31 !important;color:#FFFFFF !important;}",
+    "/* 4) 표 목록 (/51·/52·/66) — PC */",
+    "html.p24-board-page .li_board{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;color:#18181B !important;}",
+    "html.p24-board-page .li_board > ul.li_header{background:#FAF9F6 !important;border-top:1px solid #ECEAE4 !important;border-bottom:1px solid #E2DDD3 !important;}",
+    "html.p24-board-page .li_board > ul.li_header > li{padding:9px 10px !important;border:0 !important;font-size:12.5px !important;font-weight:500 !important;color:#77736A !important;letter-spacing:-0.01em !important;vertical-align:middle !important;background:transparent !important;}",
+    "html.p24-board-page .li_board > ul.li_header > li.no,",
+    "html.p24-board-page .li_board > ul.li_header > li.date,",
+    "html.p24-board-page .li_board > ul.li_header > li.time{text-align:center !important;}",
+    "html.p24-board-page .li_board > ul.li_body{background:#FFFFFF !important;border-bottom:1px solid #ECEAE4 !important;transition:background-color .12s ease !important;}",
+    "html.p24-board-page .li_board > ul.li_body:hover{background:#F8F7F4 !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li{height:auto !important;padding:11px 10px !important;border:0 !important;font-size:13.5px !important;font-weight:400 !important;color:#52525B !important;line-height:1.4 !important;vertical-align:middle !important;box-sizing:border-box !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li.count{font-size:12.5px !important;color:#9A958A !important;font-variant-numeric:tabular-nums !important;text-align:center !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li.name{font-size:13px !important;color:#52525B !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li.time{font-size:13px !important;color:#77736A !important;text-align:center !important;}",
+    "html.p24-board-page .li_board > ul.li_body a.list_text_title{color:#18181B !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:14.5px !important;font-weight:500 !important;line-height:1.4 !important;letter-spacing:-0.01em !important;text-decoration:none !important;}",
+    "html.p24-board-page .li_board > ul.li_body a.list_text_title span{font-size:inherit !important;color:inherit !important;font-weight:inherit !important;}",
+    "html.p24-board-page .li_board > ul.li_body:hover a.list_text_title{color:#046C3B !important;}",
+    "html.p24-board-page .li_board > ul.li_body span.comment-count{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:12.5px !important;font-weight:500 !important;color:#8B877D !important;}",
+    "html.p24-board-page .li_board > ul.li_body .bt-lock{color:#6E6A61 !important;}",
+    "html.p24-board-page .li_board > ul.li_body .tit_ico{display:inline-block !important;}",
+    "/* 상태 배지 (제작진행 · 제작완료 · 주문완료) */",
+    "html.p24-board-page .li_board em.p24-pill{height:23px !important;margin:0 6px 0 0 !important;padding:0 9px !important;border-radius:999px !important;font-style:normal !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:12px !important;font-weight:500 !important;line-height:1 !important;letter-spacing:-0.01em !important;white-space:nowrap !important;vertical-align:middle !important;box-sizing:border-box !important;}",
+    "html.p24-board-page .li_board em.p24-pill--order{background:#EEECE7 !important;color:#44403C !important;}",
+    "html.p24-board-page .li_board em.p24-pill--ing{background:#FDF0D5 !important;color:#8A4B08 !important;}",
+    "html.p24-board-page .li_board em.p24-pill--done{background:#E3F1E6 !important;color:#1E5B37 !important;}",
+    "html.p24-board-page .li_board li.category em.p24-pill{display:inline-flex !important;align-items:center !important;justify-content:center !important;}",
+    "@media (max-width:767px){",
+    "html.p24-board-page .li_board li.category em.p24-pill{display:none !important;}",
+    "html.p24-board-page .li_board li.tit em.p24-pill{display:inline-flex !important;align-items:center !important;justify-content:center !important;}",
+    "}",
+    "/* 5) 페이지네이션 */",
+    "html.p24-board-page .paging-block{text-align:center !important;padding:4px 0 0 !important;}",
+    "html.p24-board-page ul.pagination{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:4px !important;margin:22px 0 8px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;}",
+    "html.p24-board-page ul.pagination > li{display:inline-block !important;margin:0 !important;padding:0 !important;}",
+    "html.p24-board-page ul.pagination > li > a{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-width:34px !important;height:34px !important;margin:0 !important;padding:0 8px !important;border-radius:9px !important;border:1px solid transparent !important;background:transparent !important;color:#52525B !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:13.5px !important;font-weight:500 !important;line-height:1 !important;text-decoration:none !important;box-sizing:border-box !important;}",
+    "html.p24-board-page ul.pagination > li > a:hover{background:#F3F1EC !important;color:#18181B !important;border-color:#E4E0D8 !important;}",
+    "html.p24-board-page ul.pagination > li.active > a{background:#18181B !important;border-color:#18181B !important;color:#FFFFFF !important;}",
+    "html.p24-board-page ul.pagination > li > a.disabled{color:#C6C2B8 !important;pointer-events:none !important;}",
+    "html.p24-board-page ul.pagination > li > a i{font-size:12px !important;line-height:1 !important;}",
+    "html.p24-board-page .li_footer{margin:4px 0 0 !important;}",
+    "/* 6) /67 네이버페이 리뷰게시판 */",
+    "html.p24-board-67 .li_table{display:block !important;width:100% !important;}",
+    "html.p24-board-67 .li_table ul.list{margin:0 !important;padding:0 !important;border-bottom:1px solid #ECEAE4 !important;background:#FFFFFF !important;transition:background-color .12s ease !important;}",
+    "html.p24-board-67 .li_table ul.list:hover{background:#F8F7F4 !important;}",
+    "html.p24-board-67 .li_table ul.list > span.post_link_wrap{display:table !important;width:100% !important;padding:12px 10px !important;box-sizing:border-box !important;}",
+    "html.p24-board-67 .li_table .board_thumb_wrap{width:80px !important;padding:0 16px 0 0 !important;vertical-align:top !important;box-sizing:border-box !important;}",
+    "html.p24-board-67 .li_table .board_thumb_wrap img.board_thumb{display:block !important;width:62px !important;height:62px !important;object-fit:cover !important;border-radius:10px !important;border:1px solid #ECEAE4 !important;background:#F4F2ED !important;}",
+    "html.p24-board-67 .li_table .list_text_title{vertical-align:top !important;padding:0 !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.tit{margin:0 0 4px !important;padding:0 !important;font-size:14.5px !important;line-height:1.4 !important;color:#18181B !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.tit > a:first-child{display:block !important;margin:0 0 2px !important;padding:0 !important;font-size:13px !important;line-height:1.4 !important;color:#52525B !important;text-decoration:none !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.tit > a:first-child .text-primary{font-size:13px !important;color:#52525B !important;font-weight:500 !important;}",
+    "html.p24-board-67 .li_table a.title_link{display:inline-block !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:14.5px !important;font-weight:500 !important;line-height:1.4 !important;color:#18181B !important;letter-spacing:-0.01em !important;text-decoration:none !important;}",
+    "html.p24-board-67 .li_table a.title_link span{font-size:inherit !important;color:inherit !important;font-weight:inherit !important;}",
+    "html.p24-board-67 .li_table ul.list:hover a.title_link{color:#046C3B !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.author{margin:1px 0 0 !important;padding:0 10px 0 0 !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:12.5px !important;font-weight:400 !important;color:#77736A !important;line-height:1.6 !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.author img{width:32px !important;height:auto !important;vertical-align:middle !important;margin-left:4px !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.grade{margin:0 !important;padding:0 10px 0 0 !important;vertical-align:middle !important;}",
+    "html.p24-board-67 .li_table .interlock_star_point{align-items:center !important;gap:1px !important;}",
+    "html.p24-board-67 .li_table .interlock_star_point span.bt-star{display:inline-block !important;width:auto !important;height:auto !important;margin:0 !important;padding:0 !important;font-size:13px !important;line-height:1 !important;}",
+    "html.p24-board-67 .li_table .interlock_star_point span.bt-star::before{content:'★' !important;display:inline-block !important;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;font-size:13px !important;font-weight:400 !important;line-height:1 !important;color:#D5D0C5 !important;}",
+    "html.p24-board-67 .li_table .interlock_star_point span.bt-star.active::before{color:#E9A319 !important;}",
+    "/* 7) /64 포트폴리오 갤러리 */",
+    "html.p24-board-64 .list-style .list-style-card .card_wrapper{border-radius:10px !important;border-color:#ECEAE4 !important;}",
+    "html.p24-board-64 .list-style .list-style-card .card-body{padding:8px 2px 10px !important;}",
+    "html.p24-board-64 .list-style .list-style-card .title{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:13.5px !important;font-weight:500 !important;line-height:1.4 !important;color:#18181B !important;letter-spacing:-0.01em !important;}",
+    "html.p24-board-64 .list-style .list-style-card .title em{font-style:normal !important;font-size:12.5px !important;font-weight:500 !important;color:#8B877D !important;}",
+    "html.p24-board-64 .list-style .list-style-card:hover .title{color:#046C3B !important;}",
+    "/* 8) 모바일 (<=991px): 서브메뉴 펼침 + 제목 가림 해소 / (<=767px): 목록형 보드 모바일 */",
+    "@media (max-width: 991px){",
+    "html.p24-board-page .section_first.mobile_section_first.section_wrap{padding-top:calc(var(--pan24-hdr-h,137px) + 12px) !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6.p24-btitle{margin:0 0 6px !important;font-size:23px !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6.p24-btitle > span,",
+    "html.p24-board-page .widget_text_wrap .text-table h6 > span[style*=\"background-color: rgb(0, 0, 0)\"]{font-size:23px !important;}",
+    "html.p24-board-page .widget_text_wrap.p24-btitle-widget .text-table h6.p24-bsub > span{font-size:14px !important;}",
+    "html.p24-board-page .pc_section .sub_menu_hide{display:block !important;width:100% !important;max-width:100% !important;overflow-x:auto !important;overflow-y:hidden !important;-webkit-overflow-scrolling:touch !important;scrollbar-width:none !important;padding:4px 15px 6px !important;margin:0 !important;box-sizing:border-box !important;}",
+    "html.p24-board-page .pc_section .sub_menu_hide::-webkit-scrollbar{display:none !important;}",
+    "html.p24-board-page .sub-menu > ul{display:flex !important;justify-content:flex-start !important;flex-wrap:nowrap !important;gap:7px !important;width:max-content !important;min-width:100% !important;padding:0 !important;text-align:left !important;white-space:nowrap !important;}",
+    "html.p24-board-page .sub-menu > ul > li{margin:0 !important;flex:0 0 auto !important;}",
+    "html.p24-board-page .sub-menu > ul > li > a{height:34px !important;padding:0 14px !important;font-size:13px !important;}",
+    "html.p24-board-page .board-head{padding:0 15px 9px !important;gap:6px !important;}",
+    "html.p24-board-page .board-head .heading{width:100% !important;}",
+    "html.p24-board-page .board-head .tools{width:100% !important;}",
+    "html.p24-board-page .board-head .tools form{width:100% !important;margin:0 !important;}",
+    "html.p24-board-page .board-head .tools .form-control{height:40px !important;font-size:14px !important;line-height:38px !important;background:#FFFFFF !important;}",
+    "html.p24-board-page .board-head .tools a.ico-search{height:40px !important;width:42px !important;}",
+    "}",
+    "@media (max-width: 767px){",
+    "html.p24-board-page .li_board{display:block !important;width:100% !important;}",
+    "html.p24-board-page .li_board > ul.li_body{padding:11px 15px !important;min-height:0 !important;position:relative !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li{height:auto !important;padding:0 !important;font-size:13px !important;line-height:1.45 !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li.tit{margin:0 0 3px !important;padding-right:52px !important;line-height:1.4 !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li.name,",
+    "html.p24-board-page .li_board > ul.li_body > li.time{display:inline-block !important;padding:0 !important;font-size:12.5px !important;line-height:1.4 !important;}",
+    "html.p24-board-page .li_board > ul.li_body > li.time{margin-left:9px !important;}",
+    "html.p24-board-page .li_board > ul.li_body a.list_text_title{font-size:15px !important;line-height:1.4 !important;}",
+    "html.p24-board-page .li_board > ul.li_body span.comment-count{position:absolute !important;top:11px !important;right:15px !important;margin:0 !important;font-size:12.5px !important;color:#77736A !important;}",
+    "html.p24-board-page .li_board > ul.li_body .bt-lock{font-size:16px !important;width:13px !important;height:16px !important;}",
+    "html.p24-board-page .li_board em.p24-pill{height:22px !important;padding:0 8px !important;font-size:11.5px !important;}",
+    "html.p24-board-67 .li_table ul.list > span.post_link_wrap{padding:11px 15px !important;}",
+    "html.p24-board-67 .li_table .board_thumb_wrap{width:70px !important;padding:0 10px 0 0 !important;}",
+    "html.p24-board-67 .li_table .board_thumb_wrap img.board_thumb{width:58px !important;height:58px !important;border-radius:8px !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.tit{font-size:14.5px !important;}",
+    "html.p24-board-67 .li_table a.title_link{font-size:14.5px !important;}",
+    "html.p24-board-67 .li_table .list_text_title li.tit > a:first-child .text-primary{font-size:12.5px !important;}",
+    "html.p24-board-64 .list-style .list-style-card .title{font-size:13px !important;}",
+    "html.p24-board-64 .list-style .list-style-card .title em{font-size:12px !important;}",
+    "}",
+  ].join('\n');
+  function pan24BoardSkin() {
+    try {
+      var h = (location.hostname || '').toLowerCase();
+      if (h !== 'pan24.com' && h !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      var m = /^\/(51|52|67|64|66)(?:\/|$)/.exec(path);
+      if (!m) return;
+      if (!html.classList.contains('p24-board-page')) html.classList.add('p24-board-page');
+      if (!html.classList.contains('p24-board-' + m[1])) html.classList.add('p24-board-' + m[1]);
+      if (document.getElementById('pan24-board-skin-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pan24-board-skin-css';
+      st.textContent = PAN24_BOARD_SKIN_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    } catch (_e) {}
+  }
+  function pan24BoardSkinMark() {
+    try {
+      if (!html.classList.contains('p24-board-page')) return;
+      /* 1) 검정 형광펜 제목 → p24-btitle / p24-bsub (투명 배경 · 진한 먹 500) */
+      var spans = document.querySelectorAll('.widget_text_wrap .text-table h6 span');
+      for (var i = 0; i < spans.length; i++) {
+        var sp = spans[i];
+        if (!/background-color:\s*rgb\(\s*0\s*,\s*0\s*,\s*0\s*\)/i.test(sp.getAttribute('style') || '')) continue;
+        var h6 = sp.parentNode;
+        if (h6 && h6.tagName === 'H6') h6.classList.add('p24-btitle');
+        var w = h6;
+        while (w && w !== document.body) {
+          if (w.classList && w.classList.contains('widget_text_wrap')) { w.classList.add('p24-btitle-widget'); break; }
+          w = w.parentNode;
+        }
+      }
+      var heads = document.querySelectorAll('.widget_text_wrap.p24-btitle-widget .text-table h6');
+      for (var j = 0; j < heads.length; j++) {
+        if (!heads[j].classList.contains('p24-btitle') && !heads[j].classList.contains('p24-bsub')) heads[j].classList.add('p24-bsub');
+      }
+      /* 2) 상태 배지: [주문완료] [제작진행] [제작완료] → 둥근 pill (대괄호 제거, 텍스트 동일 매칭만) */
+      var ems = document.querySelectorAll('.li_board li.category em, .li_board li.tit em');
+      for (var k = 0; k < ems.length; k++) {
+        var em = ems[k];
+        var t = (em.textContent || '').replace(/\s+/g, ' ').trim();
+        var mm = /^\[?\s*(주문완료|제작진행|제작완료)\s*\]?$/.exec(t);
+        if (!mm) continue;
+        var kind = mm[1] === '제작진행' ? 'ing' : (mm[1] === '제작완료' ? 'done' : 'order');
+        if (em.classList.contains('p24-pill--' + kind)) continue;
+        em.classList.add('p24-pill', 'p24-pill--' + kind);
+        if (t.charAt(0) === '[') em.textContent = mm[1];
+      }
+    } catch (_e) {}
+  }
+  pan24BoardSkin();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { pan24BoardSkin(); pan24BoardSkinMark(); });
+  else { pan24BoardSkin(); pan24BoardSkinMark(); }
+  window.addEventListener('load', pan24BoardSkinMark);
+
+  /* [V1924] 중복 Pretendard 제거 — Header Code 의 jsDelivr Pretendard <link> 삭제에 따른 안전망.
+     아임웹 기본 Pretendard(vendor-cdn.imweb.me/fonts/pretendard) <link> 가 없는 페이지에서만 jsDelivr 폴백 1회 주입. */
+  function pan24PretendardFallback() {
+    try {
+      var h = (location.hostname || '').toLowerCase();
+      if (h !== 'pan24.com' && h !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      var ls = document.querySelectorAll('link[rel="stylesheet"]');
+      for (var i = 0; i < ls.length; i++) {
+        var href = ls[i].href || '';
+        if (href.indexOf('vendor-cdn.imweb.me/fonts/pretendard') !== -1) return;
+      }
+      if (document.getElementById('pan24-pretendard-fallback')) return;
+      var l = document.createElement('link');
+      l.id = 'pan24-pretendard-fallback';
+      l.rel = 'stylesheet';
+      l.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css';
+      (document.head || document.documentElement).appendChild(l);
+    } catch (_e) {}
+  }
+  pan24PretendardFallback();
+
+   /* ===== [V1924] v19.24 (2026-12-29a): 모바일 짧은 문구 치환 제거 — PC 5문구 그대로(3번째 '폴리카보네이트(고급 아크릴) 전면창' 통일)
+      · 모바일(<=768px)은 가로 흐름 마퀴(2벌 복제 · 28초/1바퀴 · V194 CSS 끝 [V1924] 규칙), PC(>=769px)는 기존 정지 1줄 그대로.
+      · 원문 텍스트는 data-orig 에 보존 */
    function pan24MarqueeMobText() {
      try {
-       var SHORT = ['맞춤 제작', '고해상 인화·무광 코팅', '고급 아크릴'];
        var PC_THIRD = '폴리카보네이트(고급 아크릴) 전면창';
-       var mq = window.matchMedia ? window.matchMedia('(max-width: 480px)') : null;
        var apply = function () {
          try {
            var root = document.getElementById('p24m-root');
            if (!root) return;
            var lists = root.querySelectorAll('.marquee__list');
-           var mob = !!(mq && mq.matches);
            for (var l = 0; l < lists.length; l++) {
              var lis = lists[l].children;
-             for (var i = 0; i < lis.length && i < SHORT.length; i++) {
+             for (var i = 0; i < lis.length; i++) {
                var li = lis[i];
                if (!li.hasAttribute('data-orig')) li.setAttribute('data-orig', li.textContent);
-               var want = mob ? SHORT[i] : (i === 2 ? PC_THIRD : li.getAttribute('data-orig'));
+               var want = (i === 2) ? PC_THIRD : li.getAttribute('data-orig');
                if (li.textContent !== want) li.textContent = want;
              }
            }
          } catch (_eA) {}
        };
        apply();
-       if (mq) {
-         if (mq.addEventListener) mq.addEventListener('change', apply);
-         else if (mq.addListener) mq.addListener(apply);
-       }
        window.addEventListener('resize', apply);
        window.addEventListener('orientationchange', apply);
        window.addEventListener('load', apply);
@@ -577,6 +802,51 @@
      · 기존 카드 idx 목록과 다를 때만 DOM API(createElement/textContent — innerHTML 문자열 주입 없음)로 교체.
        기존 카드와 같은 마크업·클래스: article.pf-card > a.pf-card__media > img + h3.pf-card__title > a > em + 제목. */
   /* [PF] v19.15: /64 게시판 HTML 을 한 번만 가져와 #portfolio(15건) 와 하단 Instagram(.cs__iggrid 6컷)이 같은 응답을 재사용한다. */
+  /* [V1924] v19.24 (2026-12-29a): 홈 자동연동 fetch 지연 로드 + sessionStorage 5분 캐시.
+     · 첫 로드에서 /64·/51·/52·/67 HTML 전체(합계 약 1.84MB)를 바로 받지 않는다.
+       해당 섹션이 뷰포트 500px 앞에 올 때(IntersectionObserver rootMargin '500px 0px')만 1회 요청.
+       미지원/실패 시 requestIdleCallback(timeout 2500) → setTimeout 2500 폴백.
+     · 같은 탭 재방문(5분 TTL 300,000ms)은 파싱된 소형 JSON 만 sessionStorage 에 저장해 재사용(HTML 통째 저장 0).
+     · 캐시·fetch·파싱 실패면 조용히 기존 정적 폴백(15장·6컷·7행)을 그대로 둔다. */
+  var P24_BCACHE_PREFIX = 'p24bc1:';
+  var P24_BCACHE_TTL = 300000;
+  function pan24CacheGet(path) {
+    try {
+      var raw = sessionStorage.getItem(P24_BCACHE_PREFIX + path);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o.t !== 'number') return null;
+      var age = Date.now() - o.t;
+      if (age < 0 || age > P24_BCACHE_TTL) { try { sessionStorage.removeItem(P24_BCACHE_PREFIX + path); } catch (_e0) {} return null; }
+      return o.d || null;
+    } catch (_e) { return null; }
+  }
+  function pan24CacheSet(path, data) {
+    try {
+      if (!data) return;
+      sessionStorage.setItem(P24_BCACHE_PREFIX + path, JSON.stringify({ t: Date.now(), d: data }));
+    } catch (_e) {}
+  }
+  function pan24WhenNear(el, cb) {
+    var fired = false;
+    function fire() { if (fired) return; fired = true; try { cb(); } catch (_e) {} }
+    try {
+      if (el && window.IntersectionObserver) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i] && entries[i].isIntersecting) { try { io.disconnect(); } catch (_e0) {} fire(); return; }
+          }
+        }, { rootMargin: '500px 0px' });
+        io.observe(el);
+        return;
+      }
+    } catch (_e1) {}
+    try {
+      if (window.requestIdleCallback) { window.requestIdleCallback(function () { fire(); }, { timeout: 2500 }); return; }
+    } catch (_e2) {}
+    setTimeout(fire, 2500);
+  }
+  function pan24Trim(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
   var __p24Board64Promise = null;
   function pan24FetchBoard64() {
     if (!__p24Board64Promise) {
@@ -585,8 +855,93 @@
           if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
           return res.text();
         });
+      try { __p24Board64Promise.catch(function () { __p24Board64Promise = null; }); } catch (_e0) {}
     }
     return __p24Board64Promise;
+  }
+
+  /* /64 응답 Document 에서 포트폴리오 15건 추출 */
+  function pan24ExtractPfItems(doc) {
+    var out = [], seen = {}, i, j;
+    if (!doc) return out;
+    var links = doc.querySelectorAll('a.post_link_wrap');
+    for (i = 0; i < links.length && out.length < 15; i++) {
+      var a = links[i];
+      var m = /[?&]idx=(\d+)/.exec(a.getAttribute('href') || '');
+      if (!m) continue;
+      var idx = m[1];
+      if (seen[idx]) continue;
+      var th = a.querySelector('.card-thumbnail-wrap');
+      var um = th ? /url\(\s*["']?(https:\/\/[^"')]+)/i.exec(th.getAttribute('style') || '') : null;
+      if (!um) continue;
+      var tb = a.querySelector('.title-block');
+      if (!tb) continue;
+      var cat = '', ems = tb.querySelectorAll('em');
+      for (j = 0; j < ems.length; j++) {
+        var cls = ' ' + (ems[j].getAttribute('class') || '') + ' ';
+        if (cls.indexOf(' notice-block ') !== -1) continue;
+        cat = pan24Trim(ems[j].textContent);
+        if (cat) break;
+      }
+      var cl = tb.cloneNode(true);
+      var rm = cl.querySelectorAll('em, span');
+      for (j = 0; j < rm.length; j++) { if (rm[j].parentNode) rm[j].parentNode.removeChild(rm[j]); }
+      var title = pan24Trim(cl.textContent);
+      if (!title) continue;
+      seen[idx] = 1;
+      out.push({ idx: idx, thumb: um[1], cat: cat, title: title });
+    }
+    return out;
+  }
+
+  /* /64 응답 Document 에서 아임웹 인스타 위젯(a.item_container) 최신 6컷 원본 추출(적용 시 현재 그리드와 비교) */
+  function pan24ExtractIgRaw(doc) {
+    var out = [], seen = {}, i;
+    if (!doc) return out;
+    var nodes = doc.querySelectorAll('a.item_container');
+    for (i = 0; i < nodes.length && out.length < 8; i++) {
+      var a = nodes[i];
+      var href = pan24Trim(a.getAttribute('href') || '');
+      if (!/^https:\/\/(www\.)?instagram\.com\//.test(href)) continue;
+      if (seen[href]) continue;
+      var iw = a.querySelector('.img_wrap') || a.querySelector('[data-src]');
+      var cdn = '';
+      if (iw) {
+        cdn = pan24Trim(iw.getAttribute('data-src') || '');
+        if (!cdn) {
+          var um = /url\(\s*["']?(https:\/\/[^"')]+)/i.exec(iw.getAttribute('style') || '');
+          cdn = um ? um[1] : '';
+        }
+      }
+      if (!/^https:\/\//.test(cdn)) cdn = '';
+      var capEl = a.querySelector('.text_wrap p.title') || a.querySelector('.text_wrap');
+      var line = '', txt = capEl ? (capEl.textContent || '') : '', lines = txt.split(/\r?\n/);
+      for (var k = 0; k < lines.length; k++) { var t = pan24Trim(lines[k]); if (t) { line = t; break; } }
+      if (line.length > 80) line = line.slice(0, 78) + '…';
+      seen[href] = 1;
+      out.push({ href: href, cdn: cdn, line: line, reel: href.indexOf('/reel/') !== -1 });
+    }
+    return out;
+  }
+
+  /* /64 데이터 { pf: [...15], ig: [...6] } — 캐시(5분) 우선, 없으면 fetch 1회 → 파싱 → 캐시 */
+  var __p24Board64DataPromise = null;
+  function pan24Board64Data() {
+    var cached = pan24CacheGet('/64');
+    if (cached && cached.pf && cached.pf.length >= 5) return Promise.resolve(cached);
+    if (__p24Board64DataPromise) return __p24Board64DataPromise;
+    __p24Board64DataPromise = pan24FetchBoard64()
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        if (!doc) throw new Error('parse failed');
+        var pf = pan24ExtractPfItems(doc);
+        var ig = pan24ExtractIgRaw(doc);
+        var data = { pf: pf, ig: ig };
+        if (pf && pf.length >= 5) pan24CacheSet('/64', data);
+        return data;
+      })
+      .catch(function (e) { __p24Board64DataPromise = null; throw e; });
+    return __p24Board64DataPromise;
   }
 
   function pan24SyncPortfolio(stats) {
@@ -606,48 +961,12 @@
       }
       window.__PAN24_PF_SYNC__ = true;
 
-      function trim(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
-
-      function extractItems(html) {
-        var out = [], seen = {}, i, j;
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        if (!doc) return out;
-        var links = doc.querySelectorAll('a.post_link_wrap');
-        for (i = 0; i < links.length && out.length < 15; i++) {
-          var a = links[i];
-          var m = /[?&]idx=(\d+)/.exec(a.getAttribute('href') || '');
-          if (!m) continue;
-          var idx = m[1];
-          if (seen[idx]) continue;
-          var th = a.querySelector('.card-thumbnail-wrap');
-          var um = th ? /url\(\s*["']?(https:\/\/[^"')]+)/i.exec(th.getAttribute('style') || '') : null;
-          if (!um) continue;
-          var tb = a.querySelector('.title-block');
-          if (!tb) continue;
-          var cat = '', ems = tb.querySelectorAll('em');
-          for (j = 0; j < ems.length; j++) {
-            var cls = ' ' + (ems[j].getAttribute('class') || '') + ' ';
-            if (cls.indexOf(' notice-block ') !== -1) continue;
-            cat = trim(ems[j].textContent);
-            if (cat) break;
-          }
-          var cl = tb.cloneNode(true);
-          var rm = cl.querySelectorAll('em, span');
-          for (j = 0; j < rm.length; j++) { if (rm[j].parentNode) rm[j].parentNode.removeChild(rm[j]); }
-          var title = trim(cl.textContent);
-          if (!title) continue;
-          seen[idx] = 1;
-          out.push({ idx: idx, thumb: um[1], cat: cat, title: title });
-        }
-        return out;
-      }
-
       function boardHref(idx) { return 'https://www.pan24.com/64/?idx=' + idx + '&bmode=view'; }
 
       function buildCard(it) {
         var href = boardHref(it.idx);
-        var catPlain = trim(it.cat.replace(/^\[/, '').replace(/\]$/, ''));
-        var label = trim((catPlain ? catPlain + ' ' : '') + it.title);
+        var catPlain = pan24Trim(it.cat.replace(/^\[/, '').replace(/\]$/, ''));
+        var label = pan24Trim((catPlain ? catPlain + ' ' : '') + it.title);
         var art = document.createElement('article');
         art.className = 'pf-card';
         var media = document.createElement('a');
@@ -699,15 +1018,18 @@
         if (stats) stats.pfSync = (stats.pfSync || 0) + 1;
       }
 
-      pan24FetchBoard64()
-        .then(function (html) {
-          var items = extractItems(html);
-          if (items.length < 5) throw new Error('parsed ' + items.length + ' items (<5) — keep static 15');
-          applyItems(items);
-        })
-        .catch(function (e) {
-          if (window.console && console.warn) console.warn('[PAN24 pf-sync] keep static portfolio:', (e && e.message) ? e.message : e);
-        });
+      var pfSec = document.querySelector('#portfolio') || document.querySelector('#portfolio .pf-grid');
+      pan24WhenNear(pfSec, function () {
+        pan24Board64Data()
+          .then(function (data) {
+            var items = (data && data.pf) || [];
+            if (items.length < 5) throw new Error('parsed ' + items.length + ' items (<5) — keep static 15');
+            applyItems(items);
+          })
+          .catch(function (e) {
+            if (window.console && console.warn) console.warn('[PAN24 pf-sync] keep static portfolio:', (e && e.message) ? e.message : e);
+          });
+      });
     } catch (_e) {}
   }
 
@@ -717,7 +1039,9 @@
      · .board--rv   ← fetch('/67') 최신 7건 (리뷰 제목·별점)
      · .cs__iggrid  ← pan24FetchBoard64() 로 이미 받은 /64 HTML 안의 아임웹 인스타 위젯(a.item_container) 최신 6컷 재사용(추가 요청 0)
      · pan24.com/www.pan24.com 동일 오리진, /admin 제외, 홈(#boards-top · .cs__iggrid · #portfolio .pf-grid 중 하나 존재)에서만.
-     · innerHTML 문자열 주입 없음(createElement/createElementNS/textContent). 파싱 3건 미만·fetch 실패면 기존 정적 HTML 유지. */
+     · innerHTML 문자열 주입 없음(createElement/createElementNS/textContent). 파싱 3건 미만·fetch 실패면 기존 정적 HTML 유지.
+     · [V1924] v19.24 (2026-12-29a): 4곳 모두 pan24WhenNear() 로 뷰포트 500px 앞에서만 fetch, 파싱 결과 소형 JSON 만
+       sessionStorage 5분 캐시(p24bc1:/51·/52·/67·/64). 실패 시 정적 폴백 유지. */
   function pan24SyncBoards(stats) {
     try {
       var host = (location.hostname || '').toLowerCase();
@@ -741,6 +1065,18 @@
             if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
             return res.text();
           });
+      }
+      /* 캐시(5분) 우선 → 없으면 fetch → 파싱 소형 배열 → 캐시 저장 */
+      function getBoardItems(p, extractFn) {
+        var cached = pan24CacheGet(p);
+        if (cached && Object.prototype.toString.call(cached) === '[object Array]' && cached.length >= 3) return Promise.resolve(cached);
+        return getBoard(p).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          if (!doc) throw new Error('parse failed');
+          var items = extractFn(doc);
+          if (items && items.length >= 3) pan24CacheSet(p, items);
+          return items || [];
+        });
       }
 
       /* static HTML 과 같은 자물쇠 SVG (svg.board__lock > rect + path) */
@@ -794,11 +1130,7 @@
       }
 
       /* 1) 질문/견적과 답변 (.board--qa) ← /51 최신 7건 — 제목·비밀글 lock 만. 작성자/본문 없음. */
-      function applyQa(html) {
-        var box = document.querySelector('.board--qa .board__list');
-        if (!box) return;
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        if (!doc) return;
+      function extractQa(doc) {
         var src = doc.querySelectorAll('ul.li_body'), out = [], seen = {}, i;
         for (i = 0; i < src.length && out.length < 7; i++) {
           var r = src[i];
@@ -812,9 +1144,14 @@
           var lock = isLocked(r) || /confirmSecret/.test(ta.getAttribute('onclick') || '');
           out.push({ idx: idx, title: title, lock: lock });
         }
-        if (out.length < 3) { warn('qa', new Error('parsed ' + out.length + ' items (<3)')); return; }
+        return out;
+      }
+      function renderQa(out) {
+        var box = document.querySelector('.board--qa .board__list');
+        if (!box) return;
+        if (!out || out.length < 3) { warn('qa', new Error('parsed ' + (out ? out.length : 0) + ' items (<3)')); return; }
         function qaHref(it) { return it.idx ? ('https://www.pan24.com/51/?idx=' + it.idx + '&bmode=view') : 'https://www.pan24.com/51'; }
-        var frag = document.createDocumentFragment();
+        var frag = document.createDocumentFragment(), i;
         for (i = 0; i < out.length; i++) {
           var it = out[i];
           var li = document.createElement('li');
@@ -846,11 +1183,7 @@
         if (badge.indexOf('제작완료') !== -1) return 'board__em board__em--done';
         return 'board__em';
       }
-      function applyWork(html) {
-        var box = document.querySelector('.board--work .board__list');
-        if (!box) return;
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        if (!doc) return;
+      function extractWork(doc) {
         var src = doc.querySelectorAll('ul.li_body'), out = [], seen = {}, i;
         for (i = 0; i < src.length && out.length < 7; i++) {
           var r = src[i];
@@ -869,8 +1202,13 @@
           if (!tText) tText = tTitle;
           out.push({ idx: idx, title: title, lock: isLocked(r), badge: badge, tTitle: tTitle, tText: tText });
         }
-        if (out.length < 3) { warn('work', new Error('parsed ' + out.length + ' items (<3)')); return; }
-        var frag = document.createDocumentFragment();
+        return out;
+      }
+      function renderWork(out) {
+        var box = document.querySelector('.board--work .board__list');
+        if (!box) return;
+        if (!out || out.length < 3) { warn('work', new Error('parsed ' + (out ? out.length : 0) + ' items (<3)')); return; }
+        var frag = document.createDocumentFragment(), i;
         for (i = 0; i < out.length; i++) {
           var it = out[i];
           var li = document.createElement('li');
@@ -920,11 +1258,7 @@
       }
 
       /* 3) 네이버페이 리뷰 (.board--rv) ← /67 최신 7건 (최신순 확인) — 리뷰 제목(서버 말줄임 그대로)·별점. */
-      function applyRv(html) {
-        var box = document.querySelector('.board--rv .board__list');
-        if (!box) return;
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        if (!doc) return;
+      function extractRv(doc) {
         var src = doc.querySelectorAll('span.post_link_wrap'), out = [], seen = {}, i;
         for (i = 0; i < src.length && out.length < 7; i++) {
           var w = src[i];
@@ -940,8 +1274,13 @@
           if (text.length > 80) text = text.slice(0, 79) + '…';
           out.push({ idx: idx, text: text, stars: all.length ? Math.min(5, Math.max(0, on)) : -1 });
         }
-        if (out.length < 3) { warn('rv', new Error('parsed ' + out.length + ' items (<3)')); return; }
-        var frag = document.createDocumentFragment();
+        return out;
+      }
+      function renderRv(out) {
+        var box = document.querySelector('.board--rv .board__list');
+        if (!box) return;
+        if (!out || out.length < 3) { warn('rv', new Error('parsed ' + (out ? out.length : 0) + ' items (<3)')); return; }
+        var frag = document.createDocumentFragment(), i;
         for (i = 0; i < out.length; i++) {
           var it = out[i];
           var li = document.createElement('li');
@@ -984,15 +1323,6 @@
             · 현재 그리드에 같은 게시물이 있으면 그 이미지(아임웹 CDN 썸네일)를 재사용.
             · 새 게시물처럼 CDN(scontent-*.cdninstagram.com) 이미지가 필요하면 referrerPolicy=no-referrer 로 미리 로드해
               실제로 불러온 경우에만 교체(하나라도 실패하면 기존 6컷 그대로 유지). */
-      function igBgUrl(style) {
-        var m = /url\(\s*["']?(https:\/\/[^"')]+)/i.exec(style || '');
-        return m ? m[1] : '';
-      }
-      function igFirstLine(s) {
-        var lines = String(s || '').split(/\r?\n/);
-        for (var i = 0; i < lines.length; i++) { var t = trim(lines[i]); if (t) return t; }
-        return '';
-      }
       function igPreload(url) {
         return new Promise(function (resolve) {
           try {
@@ -1046,13 +1376,10 @@
         putList(grid, frag);
         bump('igSync');
       }
-      function applyIg(html) {
+      function applyIgItems(raw) {
         var grid = document.querySelector('.cs__iggrid');
         if (!grid) return;
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        if (!doc) return;
-        var items = doc.querySelectorAll('a.item_container');
-        if (items.length < 3) { warn('ig', new Error('widget items ' + items.length + ' (<3)')); return; }
+        if (!raw || raw.length < 3) { warn('ig', new Error('parsed ' + (raw ? raw.length : 0) + ' items (<3)')); return; }
         var old = grid.querySelectorAll('a.cs__igitem'), map = {}, oldList = [], i;
         for (i = 0; i < old.length; i++) {
           var oh = old[i].getAttribute('href') || '';
@@ -1062,27 +1389,16 @@
             map[oh] = { src: oi.getAttribute('src'), alt: oi.getAttribute('alt') || '', label: old[i].getAttribute('aria-label') || '' };
           }
         }
-        var cands = [], seenIg = {};
-        for (i = 0; i < items.length && cands.length < 6; i++) {
-          var a = items[i];
-          var href = trim(a.getAttribute('href') || '');
-          if (!/^https:\/\/(www\.)?instagram\.com\//.test(href)) continue;
-          if (seenIg[href]) continue;
-          var iw = a.querySelector('.img_wrap') || a.querySelector('[data-src]');
-          var cdn = iw ? (trim(iw.getAttribute('data-src') || '') || igBgUrl(iw.getAttribute('style'))) : '';
-          if (!/^https:\/\//.test(cdn)) cdn = '';
-          var ex = map[href];
-          var src = (ex && ex.src) ? ex.src : cdn;
+        var cands = [];
+        for (i = 0; i < raw.length && cands.length < 6; i++) {
+          var it = raw[i];
+          var ex = map[it.href];
+          var src = (ex && ex.src) ? ex.src : it.cdn;
           if (!src) continue;
-          seenIg[href] = 1;
-          var capEl = a.querySelector('.text_wrap p.title') || a.querySelector('.text_wrap');
-          var line = igFirstLine(capEl ? capEl.textContent : '');
-          if (line.length > 80) line = line.slice(0, 78) + '…';
-          var reel = href.indexOf('/reel/') !== -1;
-          var kind = reel ? '인스타그램 릴스 보기' : '인스타그램 게시물 보기';
-          var alt = (ex && ex.alt) ? ex.alt : (line || '판24 인스타그램 작업물');
-          var label = (ex && ex.label) ? ex.label : (line ? (kind + ': ' + line) : kind);
-          cands.push({ href: href, src: src, cdn: cdn, alt: alt, label: label, reused: !!(ex && ex.src) });
+          var kind = it.reel ? '인스타그램 릴스 보기' : '인스타그램 게시물 보기';
+          var alt = (ex && ex.alt) ? ex.alt : (it.line || '판24 인스타그램 작업물');
+          var label = (ex && ex.label) ? ex.label : (it.line ? (kind + ': ' + it.line) : kind);
+          cands.push({ href: it.href, src: src, cdn: it.cdn, alt: alt, label: label, reused: !!(ex && ex.src) });
         }
         if (cands.length < 3) { warn('ig', new Error('parsed ' + cands.length + ' items (<3)')); return; }
         var need = [], j;
@@ -1098,17 +1414,31 @@
         }).catch(function (e) { warn('ig', e); });
       }
 
-      if (document.querySelector('.board--qa .board__list')) {
-        getBoard('/51').then(applyQa).catch(function (e) { warn('qa', e); });
+      var qaBox = document.querySelector('.board--qa .board__list');
+      if (qaBox) {
+        pan24WhenNear(document.querySelector('.board--qa') || qaBox, function () {
+          getBoardItems('/51', extractQa).then(renderQa).catch(function (e) { warn('qa', e); });
+        });
       }
-      if (document.querySelector('.board--work .board__list')) {
-        getBoard('/52').then(applyWork).catch(function (e) { warn('work', e); });
+      var workBox = document.querySelector('.board--work .board__list');
+      if (workBox) {
+        pan24WhenNear(document.querySelector('.board--work') || workBox, function () {
+          getBoardItems('/52', extractWork).then(renderWork).catch(function (e) { warn('work', e); });
+        });
       }
-      if (document.querySelector('.board--rv .board__list')) {
-        getBoard('/67').then(applyRv).catch(function (e) { warn('rv', e); });
+      var rvBox = document.querySelector('.board--rv .board__list');
+      if (rvBox) {
+        pan24WhenNear(document.querySelector('.board--rv') || rvBox, function () {
+          getBoardItems('/67', extractRv).then(renderRv).catch(function (e) { warn('rv', e); });
+        });
       }
-      if (document.querySelector('.cs__iggrid')) {
-        pan24FetchBoard64().then(applyIg).catch(function (e) { warn('ig', e); });
+      var igGrid = document.querySelector('.cs__iggrid');
+      if (igGrid) {
+        pan24WhenNear(igGrid, function () {
+          pan24Board64Data()
+            .then(function (data) { applyIgItems(data && data.ig); })
+            .catch(function (e) { warn('ig', e); });
+        });
       }
     } catch (_e) {}
   }
