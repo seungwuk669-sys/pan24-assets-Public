@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -576,6 +576,19 @@
      · 검증 가드: 파싱 성공 5건 미만이거나 fetch/파싱 실패면 기존 정적 15장을 그대로 두고 아무것도 덮어쓰지 않는다.
      · 기존 카드 idx 목록과 다를 때만 DOM API(createElement/textContent — innerHTML 문자열 주입 없음)로 교체.
        기존 카드와 같은 마크업·클래스: article.pf-card > a.pf-card__media > img + h3.pf-card__title > a > em + 제목. */
+  /* [PF] v19.15: /64 게시판 HTML 을 한 번만 가져와 #portfolio(15건) 와 하단 Instagram(.cs__iggrid 6컷)이 같은 응답을 재사용한다. */
+  var __p24Board64Promise = null;
+  function pan24FetchBoard64() {
+    if (!__p24Board64Promise) {
+      __p24Board64Promise = fetch('/64', { credentials: 'same-origin', cache: 'no-cache' })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+          return res.text();
+        });
+    }
+    return __p24Board64Promise;
+  }
+
   function pan24SyncPortfolio(stats) {
     try {
       var host = (location.hostname || '').toLowerCase();
@@ -686,11 +699,7 @@
         if (stats) stats.pfSync = (stats.pfSync || 0) + 1;
       }
 
-      fetch('/64', { credentials: 'same-origin', cache: 'no-cache' })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
-          return res.text();
-        })
+      pan24FetchBoard64()
         .then(function (html) {
           var items = extractItems(html);
           if (items.length < 5) throw new Error('parsed ' + items.length + ' items (<5) — keep static 15');
@@ -699,6 +708,408 @@
         .catch(function (e) {
           if (window.console && console.warn) console.warn('[PAN24 pf-sync] keep static portfolio:', (e && e.message) ? e.message : e);
         });
+    } catch (_e) {}
+  }
+
+  /* [BOARDS] v19.15 (2026-12-28b): 홈의 남은 실시간 갱신 영역 4곳 자동 연동.
+     · .board--qa   ← fetch('/51') 최신 7건 (제목 + 비밀글 자물쇠만 — 작성자·본문 절대 미노출)
+     · .board--work ← fetch('/52') 최신 7건 (말머리 배지·이미 마스킹된 제목·날짜 그대로 — 개인 실명 추가 노출 없음)
+     · .board--rv   ← fetch('/67') 최신 7건 (리뷰 제목·별점)
+     · .cs__iggrid  ← pan24FetchBoard64() 로 이미 받은 /64 HTML 안의 아임웹 인스타 위젯(a.item_container) 최신 6컷 재사용(추가 요청 0)
+     · pan24.com/www.pan24.com 동일 오리진, /admin 제외, 홈(#boards-top · .cs__iggrid · #portfolio .pf-grid 중 하나 존재)에서만.
+     · innerHTML 문자열 주입 없음(createElement/createElementNS/textContent). 파싱 3건 미만·fetch 실패면 기존 정적 HTML 유지. */
+  function pan24SyncBoards(stats) {
+    try {
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      if (!window.fetch || !window.DOMParser) return;
+      if (window.__PAN24_BOARDS_SYNC__) return;
+      var hasBoards = !!document.querySelector('#boards-top');
+      var hasIg = !!document.querySelector('.cs__iggrid');
+      var hasPf = !!document.querySelector('#portfolio .pf-grid');
+      if (!hasBoards && !hasIg && !hasPf) return;
+      window.__PAN24_BOARDS_SYNC__ = true;
+
+      function trim(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+      function bump(key) { if (stats) stats[key] = (stats[key] || 0) + 1; }
+      function warn(where, e) { if (window.console && console.warn) console.warn('[PAN24 board-sync] keep static ' + where + ':', (e && e.message) ? e.message : e); }
+      function getBoard(p) {
+        return fetch(p, { credentials: 'same-origin', cache: 'no-cache' })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+            return res.text();
+          });
+      }
+
+      /* static HTML 과 같은 자물쇠 SVG (svg.board__lock > rect + path) */
+      function svgLock() {
+        var NS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'board__lock');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        var rect = document.createElementNS(NS, 'rect');
+        rect.setAttribute('x', '5');
+        rect.setAttribute('y', '11');
+        rect.setAttribute('width', '14');
+        rect.setAttribute('height', '9');
+        rect.setAttribute('rx', '1.6');
+        svg.appendChild(rect);
+        var pth = document.createElementNS(NS, 'path');
+        pth.setAttribute('d', 'M8.2 11V8.2a3.8 3.8 0 0 1 7.6 0V11');
+        svg.appendChild(pth);
+        return svg;
+      }
+      function isLocked(row) {
+        var ic = row.querySelector('i.bt-lock, .bt-lock');
+        if (!ic) return false;
+        var st = ic.getAttribute('style') || '';
+        return st.indexOf('none') === -1;
+      }
+      function rowIdx(row, ta) {
+        var parts = [];
+        if (ta) { parts.push(ta.getAttribute('href') || ''); parts.push(ta.getAttribute('onclick') || ''); }
+        var la = row.querySelector('.link_area a');
+        if (la) { parts.push(la.getAttribute('href') || ''); parts.push(la.getAttribute('onclick') || ''); }
+        var m = /[?&]idx=(\d+)/.exec(parts.join(' '));
+        return m ? m[1] : '';
+      }
+      function putList(box, frag) {
+        while (box.firstChild) box.removeChild(box.firstChild);
+        box.appendChild(frag);
+      }
+      function sameRows(box, frag, sig) {
+        var olds = box.children;
+        var n = frag.children.length;
+        if (olds.length !== n) return false;
+        for (var i = 0; i < n; i++) { if (sig(olds[i]) !== sig(frag.children[i])) return false; }
+        return true;
+      }
+
+      /* 1) 질문/견적과 답변 (.board--qa) ← /51 최신 7건 — 제목·비밀글 lock 만. 작성자/본문 없음. */
+      function applyQa(html) {
+        var box = document.querySelector('.board--qa .board__list');
+        if (!box) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        if (!doc) return;
+        var src = doc.querySelectorAll('ul.li_body'), out = [], seen = {}, i;
+        for (i = 0; i < src.length && out.length < 7; i++) {
+          var r = src[i];
+          var ta = r.querySelector('a.list_text_title');
+          if (!ta) continue;
+          var sp = ta.querySelector('span');
+          var title = trim((sp || ta).textContent);
+          if (!title) continue;
+          var idx = rowIdx(r, ta);
+          if (idx) { if (seen[idx]) continue; seen[idx] = 1; }
+          var lock = isLocked(r) || /confirmSecret/.test(ta.getAttribute('onclick') || '');
+          out.push({ idx: idx, title: title, lock: lock });
+        }
+        if (out.length < 3) { warn('qa', new Error('parsed ' + out.length + ' items (<3)')); return; }
+        function qaHref(it) { return it.idx ? ('https://www.pan24.com/51/?idx=' + it.idx + '&bmode=view') : 'https://www.pan24.com/51'; }
+        var frag = document.createDocumentFragment();
+        for (i = 0; i < out.length; i++) {
+          var it = out[i];
+          var li = document.createElement('li');
+          li.className = 'board__row';
+          var a = document.createElement('a');
+          a.className = 'rowlink';
+          a.setAttribute('href', qaHref(it));
+          if (it.lock) a.appendChild(svgLock());
+          var txt = document.createElement('span');
+          txt.className = 'board__txt';
+          txt.textContent = it.title;
+          a.appendChild(txt);
+          li.appendChild(a);
+          frag.appendChild(li);
+        }
+        function qaSig(li) {
+          var a = li.querySelector('a.rowlink');
+          var t = li.querySelector('.board__txt');
+          return [(a ? a.getAttribute('href') || '' : ''), trim(t ? t.textContent : ''), li.querySelector('svg.board__lock') ? 'L' : ''].join('\u00a6');
+        }
+        if (sameRows(box, frag, qaSig)) return;
+        putList(box, frag);
+        bump('qaSync');
+      }
+
+      /* 2) 작업현황 (.board--work) ← /52 최신 7건 — 말머리 배지·마스킹 제목·상대/원본 날짜 그대로. */
+      function workEmClass(badge) {
+        if (badge.indexOf('제작진행') !== -1) return 'board__em board__em--ing';
+        if (badge.indexOf('제작완료') !== -1) return 'board__em board__em--done';
+        return 'board__em';
+      }
+      function applyWork(html) {
+        var box = document.querySelector('.board--work .board__list');
+        if (!box) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        if (!doc) return;
+        var src = doc.querySelectorAll('ul.li_body'), out = [], seen = {}, i;
+        for (i = 0; i < src.length && out.length < 7; i++) {
+          var r = src[i];
+          var ta = r.querySelector('a.list_text_title');
+          if (!ta) continue;
+          var sp = ta.querySelector('span');
+          var title = trim((sp || ta).textContent);
+          if (!title) continue;
+          var idx = rowIdx(r, ta);
+          if (idx) { if (seen[idx]) continue; seen[idx] = 1; }
+          var em = r.querySelector('li.category em') || r.querySelector('li.tit em');
+          var badge = trim(em ? em.textContent : '');
+          var tm = r.querySelector('li.time');
+          var tTitle = tm ? trim(tm.getAttribute('title') || '') : '';
+          var tText = tm ? trim(tm.textContent || '') : '';
+          if (!tText) tText = tTitle;
+          out.push({ idx: idx, title: title, lock: isLocked(r), badge: badge, tTitle: tTitle, tText: tText });
+        }
+        if (out.length < 3) { warn('work', new Error('parsed ' + out.length + ' items (<3)')); return; }
+        var frag = document.createDocumentFragment();
+        for (i = 0; i < out.length; i++) {
+          var it = out[i];
+          var li = document.createElement('li');
+          li.className = 'board__row';
+          var a = document.createElement('a');
+          a.className = 'rowlink';
+          /* 비밀글은 기존처럼 /52 목록으로 (공개글이면 view 링크) */
+          a.setAttribute('href', (it.lock || !it.idx) ? 'https://www.pan24.com/52' : ('https://www.pan24.com/52/?idx=' + it.idx + '&bmode=view'));
+          if (it.lock) a.appendChild(svgLock());
+          var txt = document.createElement('span');
+          txt.className = 'board__txt';
+          if (it.badge) {
+            var bem = document.createElement('em');
+            bem.className = workEmClass(it.badge);
+            bem.textContent = it.badge;
+            txt.appendChild(bem);
+          }
+          txt.appendChild(document.createTextNode(it.title));
+          a.appendChild(txt);
+          li.appendChild(a);
+          if (it.tText || it.tTitle) {
+            var dt = document.createElement('span');
+            dt.className = 'board__date';
+            if (it.tTitle) dt.setAttribute('title', it.tTitle);
+            dt.textContent = it.tText || it.tTitle;
+            li.appendChild(dt);
+          }
+          frag.appendChild(li);
+        }
+        function workSig(li) {
+          var a = li.querySelector('a.rowlink');
+          var txt = li.querySelector('.board__txt');
+          var em = txt ? txt.querySelector('em') : null;
+          var dt = li.querySelector('.board__date');
+          var t = '';
+          if (txt) {
+            var c = txt.cloneNode(true);
+            var es = c.querySelectorAll('em');
+            for (var k = 0; k < es.length; k++) { if (es[k].parentNode) es[k].parentNode.removeChild(es[k]); }
+            t = trim(c.textContent);
+          }
+          return [(a ? a.getAttribute('href') || '' : ''), em ? em.className : '', em ? trim(em.textContent) : '', t, dt ? (dt.getAttribute('title') || '') : '', dt ? trim(dt.textContent) : '', li.querySelector('svg.board__lock') ? 'L' : ''].join('\u00a6');
+        }
+        if (sameRows(box, frag, workSig)) return;
+        putList(box, frag);
+        bump('workSync');
+      }
+
+      /* 3) 네이버페이 리뷰 (.board--rv) ← /67 최신 7건 (최신순 확인) — 리뷰 제목(서버 말줄임 그대로)·별점. */
+      function applyRv(html) {
+        var box = document.querySelector('.board--rv .board__list');
+        if (!box) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        if (!doc) return;
+        var src = doc.querySelectorAll('span.post_link_wrap'), out = [], seen = {}, i;
+        for (i = 0; i < src.length && out.length < 7; i++) {
+          var w = src[i];
+          var tl = w.querySelector('a.title_link');
+          if (!tl) continue;
+          var sp = tl.querySelector('span');
+          var text = trim(sp ? sp.textContent : tl.textContent);
+          if (!text) continue;
+          var idx = rowIdx(w, tl);
+          if (idx) { if (seen[idx]) continue; seen[idx] = 1; }
+          var all = w.querySelectorAll('span.bt-star');
+          var on = w.querySelectorAll('span.bt-star.active').length;
+          if (text.length > 80) text = text.slice(0, 79) + '…';
+          out.push({ idx: idx, text: text, stars: all.length ? Math.min(5, Math.max(0, on)) : -1 });
+        }
+        if (out.length < 3) { warn('rv', new Error('parsed ' + out.length + ' items (<3)')); return; }
+        var frag = document.createDocumentFragment();
+        for (i = 0; i < out.length; i++) {
+          var it = out[i];
+          var li = document.createElement('li');
+          li.className = 'board__row';
+          var a = document.createElement('a');
+          a.className = 'rowlink';
+          a.setAttribute('href', 'https://www.pan24.com/67');
+          var txt = document.createElement('span');
+          txt.className = 'board__txt';
+          txt.textContent = it.text;
+          a.appendChild(txt);
+          li.appendChild(a);
+          if (it.stars >= 0) {
+            var st = document.createElement('span');
+            st.className = 'board__stars';
+            st.setAttribute('role', 'img');
+            st.setAttribute('aria-label', '별점 5점 만점에 ' + it.stars + '점');
+            for (var k = 0; k < 5; k++) {
+              var ic = document.createElement('i');
+              if (k < it.stars) ic.className = 'on';
+              ic.textContent = '★';
+              st.appendChild(ic);
+            }
+            li.appendChild(st);
+          }
+          frag.appendChild(li);
+        }
+        function rvSig(li) {
+          var a = li.querySelector('a.rowlink');
+          var t = li.querySelector('.board__txt');
+          var st = li.querySelector('.board__stars');
+          return [(a ? a.getAttribute('href') || '' : ''), trim(t ? t.textContent : ''), st ? (st.getAttribute('aria-label') || '') : '', st ? String(st.querySelectorAll('i.on').length) : ''].join('\u00a6');
+        }
+        if (sameRows(box, frag, rvSig)) return;
+        putList(box, frag);
+        bump('rvSync');
+      }
+
+      /* 4) 하단 Instagram (.cs__iggrid) ← /64 응답의 아임웹 라이브 인스타 위젯(a.item_container) 최신 6컷.
+            · 현재 그리드에 같은 게시물이 있으면 그 이미지(아임웹 CDN 썸네일)를 재사용.
+            · 새 게시물처럼 CDN(scontent-*.cdninstagram.com) 이미지가 필요하면 referrerPolicy=no-referrer 로 미리 로드해
+              실제로 불러온 경우에만 교체(하나라도 실패하면 기존 6컷 그대로 유지). */
+      function igBgUrl(style) {
+        var m = /url\(\s*["']?(https:\/\/[^"')]+)/i.exec(style || '');
+        return m ? m[1] : '';
+      }
+      function igFirstLine(s) {
+        var lines = String(s || '').split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) { var t = trim(lines[i]); if (t) return t; }
+        return '';
+      }
+      function igPreload(url) {
+        return new Promise(function (resolve) {
+          try {
+            var im = new Image();
+            var done = false;
+            var fin = function (ok) { if (done) return; done = true; resolve(ok); };
+            var t = setTimeout(function () { fin(false); }, 6000);
+            im.onload = function () { clearTimeout(t); fin(im.naturalWidth > 0 && im.naturalHeight > 0); };
+            im.onerror = function () { clearTimeout(t); fin(false); };
+            if ('referrerPolicy' in im) im.referrerPolicy = 'no-referrer';
+            im.src = url;
+          } catch (_e) { resolve(false); }
+        });
+      }
+      function putIg(grid, cands, oldList) {
+        var same = oldList.length === cands.length, i;
+        if (same) {
+          for (i = 0; i < cands.length; i++) {
+            if (oldList[i].href !== cands[i].href || oldList[i].src !== cands[i].src) { same = false; break; }
+          }
+        }
+        if (same) return;
+        var frag = document.createDocumentFragment();
+        for (i = 0; i < cands.length; i++) {
+          (function (it) {
+            var a = document.createElement('a');
+            a.className = 'cs__igitem';
+            a.setAttribute('href', it.href);
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+            if (it.label) a.setAttribute('aria-label', it.label);
+            var img = document.createElement('img');
+            img.setAttribute('src', it.src);
+            img.setAttribute('alt', it.alt);
+            img.setAttribute('referrerpolicy', 'no-referrer');
+            img.setAttribute('loading', 'lazy');
+            img.setAttribute('decoding', 'async');
+            var fb = it.reused ? it.cdn : '', triedFb = false;
+            img.onerror = function () {
+              /* CDN 차단·만료: 같은 게시물의 다른 이미지로 1회 폴백 → 그래도 실패하면 카드 제거(깨진 아이콘 방지) */
+              if (fb && !triedFb && img.getAttribute('src') !== fb) { triedFb = true; img.setAttribute('src', fb); return; }
+              img.onerror = null;
+              var box = img.parentNode;
+              if (box && box.parentNode) box.parentNode.removeChild(box);
+              bump('igDrop');
+            };
+            a.appendChild(img);
+            frag.appendChild(a);
+          })(cands[i]);
+        }
+        putList(grid, frag);
+        bump('igSync');
+      }
+      function applyIg(html) {
+        var grid = document.querySelector('.cs__iggrid');
+        if (!grid) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        if (!doc) return;
+        var items = doc.querySelectorAll('a.item_container');
+        if (items.length < 3) { warn('ig', new Error('widget items ' + items.length + ' (<3)')); return; }
+        var old = grid.querySelectorAll('a.cs__igitem'), map = {}, oldList = [], i;
+        for (i = 0; i < old.length; i++) {
+          var oh = old[i].getAttribute('href') || '';
+          var oi = old[i].querySelector('img');
+          oldList.push({ href: oh, src: oi ? (oi.getAttribute('src') || '') : '' });
+          if (oh && oi && oi.getAttribute('src')) {
+            map[oh] = { src: oi.getAttribute('src'), alt: oi.getAttribute('alt') || '', label: old[i].getAttribute('aria-label') || '' };
+          }
+        }
+        var cands = [], seenIg = {};
+        for (i = 0; i < items.length && cands.length < 6; i++) {
+          var a = items[i];
+          var href = trim(a.getAttribute('href') || '');
+          if (!/^https:\/\/(www\.)?instagram\.com\//.test(href)) continue;
+          if (seenIg[href]) continue;
+          var iw = a.querySelector('.img_wrap') || a.querySelector('[data-src]');
+          var cdn = iw ? (trim(iw.getAttribute('data-src') || '') || igBgUrl(iw.getAttribute('style'))) : '';
+          if (!/^https:\/\//.test(cdn)) cdn = '';
+          var ex = map[href];
+          var src = (ex && ex.src) ? ex.src : cdn;
+          if (!src) continue;
+          seenIg[href] = 1;
+          var capEl = a.querySelector('.text_wrap p.title') || a.querySelector('.text_wrap');
+          var line = igFirstLine(capEl ? capEl.textContent : '');
+          if (line.length > 80) line = line.slice(0, 78) + '…';
+          var reel = href.indexOf('/reel/') !== -1;
+          var kind = reel ? '인스타그램 릴스 보기' : '인스타그램 게시물 보기';
+          var alt = (ex && ex.alt) ? ex.alt : (line || '판24 인스타그램 작업물');
+          var label = (ex && ex.label) ? ex.label : (line ? (kind + ': ' + line) : kind);
+          cands.push({ href: href, src: src, cdn: cdn, alt: alt, label: label, reused: !!(ex && ex.src) });
+        }
+        if (cands.length < 3) { warn('ig', new Error('parsed ' + cands.length + ' items (<3)')); return; }
+        var need = [], j;
+        for (j = 0; j < cands.length; j++) { if (!cands[j].reused) need.push(cands[j]); }
+        if (!need.length) { putIg(grid, cands, oldList); return; }
+        var jobs = [];
+        for (j = 0; j < need.length; j++) jobs.push(igPreload(need[j].cdn));
+        Promise.all(jobs).then(function (res) {
+          var allOk = true;
+          for (var k = 0; k < res.length; k++) { if (!res[k]) allOk = false; }
+          if (!allOk) { warn('ig', new Error('Instagram CDN image preload failed — keep static 6')); return; }
+          putIg(grid, cands, oldList);
+        }).catch(function (e) { warn('ig', e); });
+      }
+
+      if (document.querySelector('.board--qa .board__list')) {
+        getBoard('/51').then(applyQa).catch(function (e) { warn('qa', e); });
+      }
+      if (document.querySelector('.board--work .board__list')) {
+        getBoard('/52').then(applyWork).catch(function (e) { warn('work', e); });
+      }
+      if (document.querySelector('.board--rv .board__list')) {
+        getBoard('/67').then(applyRv).catch(function (e) { warn('rv', e); });
+      }
+      if (document.querySelector('.cs__iggrid')) {
+        pan24FetchBoard64().then(applyIg).catch(function (e) { warn('ig', e); });
+      }
     } catch (_e) {}
   }
 
@@ -803,6 +1214,7 @@
         pan24PcHeaderIcons(stats);
         pan24InjectFooter(stats);
         pan24SyncPortfolio(stats);
+        pan24SyncBoards(stats);
         try {
           var mo = new MutationObserver(function (muts) {
             for (var i = 0; i < muts.length; i++) {
