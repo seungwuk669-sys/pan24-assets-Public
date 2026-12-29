@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.28 - 2026-12-29e: 홈 #collections 제목 라벨 → 글씨칸만 딱 감싸는 얇은 왼쪽 정렬 네모 블랙 라벨(width:fit-content · PC 14px/약 26px · 모바일 12.5px/약 24px · 강제 높이 없음) · v19.27 - 2026-12-29d: 홈 #collections 중복 버튼(.col__cta) 제거 + h3.col__title 슬림 블랙 박스 링크 전환(PC·모바일) + PC(≥800px) 히어로 제목→설명→버튼 세로 배치 + PC #boards-top↔#spaces 간격 38% 축소 + PC #boards-top 3단 게시판 행 높이 43px(작업현황 기준) 통일) · v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.30 - 2026-12-30a: 홈 WebP 전환(화면 표시 26장 — 정적 20 + #about 제작 스토리 2 + #spaces 새 공간 4, 반 고흐 표준 q82) · #spaces 새 공간 연출 4장(01 거실 해바라기·02 매장·식당 서예·03 로비 연혁 보드·04 오피스·회의실 세계지도, 1280×800 16:10) + 문구·팔레트·alt 교체 · .space__media img object-position center center · v19.28 - 2026-12-29e: 홈 #collections 제목 라벨 → 글씨칸만 딱 감싸는 얇은 왼쪽 정렬 네모 블랙 라벨(width:fit-content · PC 14px/약 26px · 모바일 12.5px/약 24px · 강제 높이 없음) · v19.27 - 2026-12-29d: 홈 #collections 중복 버튼(.col__cta) 제거 + h3.col__title 슬림 블랙 박스 링크 전환(PC·모바일) + PC(≥800px) 히어로 제목→설명→버튼 세로 배치 + PC #boards-top↔#spaces 간격 38% 축소 + PC #boards-top 3단 게시판 행 높이 43px(작업현황 기준) 통일) · v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -799,21 +799,63 @@
   /* [S] v1.6 (2026-12-26i): 홈 '어떤 공간에 걸까' 4컷 밝기 보정본(jsDelivr spaces/) 교체.
      · 아임웹 홈 위젯 HTML 은 그대로 두고, 로더가 준비되자마자 img[data-slot="space-*"] 의 src 만 바꾼다.
      · 4장 모두 loading="lazy" + 접힌 아래 섹션이라 화면에 보이기 전에 교체 완료 → 깜박임 없음.
-     · 주소는 Header Code 가 넘겨주는 data-pan24-base(@SHA/) 를 그대로 쓴다. */
+     · 주소는 Header Code 가 넘겨주는 data-pan24-base(@SHA/) 를 그대로 쓴다.
+     · v19.30 (2026-12-30a): 새 공간 연출 4장(1280×800 16:10 WebP → spaces/<slot>.webp) + 카드 문구·팔레트·alt 갱신.
+       위젯 HTML 이 이미 .../spaces/<slot>.webp 를 가리키면(하이브리드 B안) 다시 쓰지 않는다. 구 .jpg 는 GitHub 에 롤백용으로 남김. */
   var PAN24_SPACES = {'space-living':1, 'space-gallery':1, 'space-lobby':1, 'space-office':1};
+  /* [V1930] 새 사진에 맞춘 카드 문구·팔레트 점 3색·alt (대표님 확정: 02 '갤러리' → '매장·식당') */
+  var PAN24_SPACE_TEXT = {
+    'space-living': { name: '거실', desc: '원목 콘솔 위 블랙 알루미늄 액자에 담은 해바라기', alt: '밝은 베이지 벽 앞 원목 콘솔 위에 놓인 블랙 알루미늄 액자와 해바라기 그림', pal: ['#1E1E20', '#E5B519', '#C7AE8D'] },
+    'space-gallery': { name: '매장·식당', desc: '한식당 벽면에 걸린 월넛우드 관액자와 대형 서예 작품', alt: '한식당 벽면에 걸린 월넛우드 관액자와 대형 서예 작품, 아래 식탁과 의자', pal: ['#4B3621', '#EDE6D6', '#1F1F1F'] },
+    'space-lobby': { name: '로비', desc: '밝은 리셉션 벽에 걸린 무테캔버스 연혁 보드', alt: '밝은 리셉션 벽에 걸린 무테캔버스 연혁 보드, 왼쪽 화분과 오른쪽 창가', pal: ['#FFFFFF', '#D8D8D8', '#1A1A1A'] },
+    'space-office': { name: '오피스·회의실', desc: '회의실 벽에 걸린 대형 화이트 알루미늄 세계지도', alt: '회의실 벽에 걸린 대형 화이트 알루미늄 액자의 세계지도, 아래 원목 콘솔과 의자', pal: ['#E5E5E5', '#9FC5E8', '#C9B79C'] }
+  };
+  var PAN24_SPACE_LEAD = '같은 액자도 공간에 따라 전혀 다른 표정이 됩니다. 거실·매장·로비·오피스 네 가지 설치 연출을 먼저 만나보세요.';
+  function pan24SpaceCss() {
+    try {
+      if (document.getElementById('pan24-v1930-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pan24-v1930-css';
+      st.textContent = '#p24m-root #spaces .space__media img{object-position:center center !important;}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (_e) {}
+  }
+  function pan24SpaceCopy(img, slot) {
+    try {
+      var t = PAN24_SPACE_TEXT[slot];
+      if (!t) return;
+      if (img.getAttribute('alt') !== t.alt) img.setAttribute('alt', t.alt);
+      var art = (img.closest ? img.closest('.space') : null) || (img.parentNode && img.parentNode.parentNode && img.parentNode.parentNode.tagName === 'ARTICLE' ? img.parentNode.parentNode : null);
+      if (!art) return;
+      var nm = art.querySelector('.space__name');
+      if (nm && nm.textContent !== t.name) nm.textContent = t.name;
+      var ds = art.querySelector('.space__desc');
+      if (ds && ds.textContent !== t.desc) ds.textContent = t.desc;
+      var dots = art.querySelectorAll('.space__pal i');
+      for (var k = 0; k < dots.length && k < t.pal.length; k++) {
+        if (dots[k].getAttribute('data-p24-pal') !== t.pal[k]) {
+          dots[k].style.background = t.pal[k];
+          dots[k].setAttribute('data-p24-pal', t.pal[k]);
+        }
+      }
+    } catch (_e) {}
+  }
   function pan24SwapSpaces(base, stats) {
     try {
-      if (!base) return;
+      pan24SpaceCss();
+      var lead = document.querySelector('#spaces .sec__lead');
+      if (lead && lead.textContent !== PAN24_SPACE_LEAD) lead.textContent = PAN24_SPACE_LEAD;
       var list = document.querySelectorAll('img[data-slot^="space-"]');
       for (var i = 0; i < list.length; i++) {
         var img = list[i];
         var slot = img.getAttribute('data-slot');
         if (!slot || !PAN24_SPACES[slot]) continue;
-        var next = base + 'spaces/' + slot + '.jpg';
-        if (img.getAttribute('src') !== next) {
-          img.setAttribute('src', next);
-          if (stats) stats.spaces++;
-        }
+        pan24SpaceCopy(img, slot);
+        if (!base) continue;
+        var cur = img.getAttribute('src') || '';
+        if (cur.indexOf('spaces/' + slot + '.webp') !== -1) continue;
+        img.setAttribute('src', base + 'spaces/' + slot + '.webp');
+        if (stats) stats.spaces++;
       }
     } catch (_e) {}
   }
@@ -2580,8 +2622,8 @@
   var FACT_TITLE = '고해상도 피그먼트 출력';
   var FACT_DESC = '대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 출력하고 무광 코팅을 더해 마감합니다.';
   var FACT_BEFORE = '완전 조립 포장';
-  var IMG_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@2a70f0daaa6d2ae4be59ef80838642fb88c093aa/assets/maker_side_profile_bw_1228.jpg';
-  var PLOTTER_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@671bb150a72c8fb020829cbeea02eef01cb2d2ed/assets/about_plotter_bw_1228.jpg';
+  var IMG_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@f0db08e5c7ad1674815136fd52b724bc47b4ef37/assets/home-webp/maker_side_profile_bw_1228.webp';
+  var PLOTTER_URL = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@f0db08e5c7ad1674815136fd52b724bc47b4ef37/assets/home-webp/about_plotter_bw_1228.webp';
   var OLD_SENTENCE = '고해상도 인화와 무광 코팅을 더합니다.';
   var NEW_SENTENCE = '담기 전, 대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고 무광 코팅을 더해 선명하게 마감합니다.';
   var CHIP_TEXT = '판24 제작 스토리';
