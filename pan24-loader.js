@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.30 - 2026-12-30a: 홈 WebP 전환(화면 표시 26장 — 정적 20 + #about 제작 스토리 2 + #spaces 새 공간 4, 반 고흐 표준 q82) · #spaces 새 공간 연출 4장(01 거실 해바라기·02 매장·식당 서예·03 로비 연혁 보드·04 오피스·회의실 세계지도, 1280×800 16:10) + 문구·팔레트·alt 교체 · .space__media img object-position center center · v19.28 - 2026-12-29e: 홈 #collections 제목 라벨 → 글씨칸만 딱 감싸는 얇은 왼쪽 정렬 네모 블랙 라벨(width:fit-content · PC 14px/약 26px · 모바일 12.5px/약 24px · 강제 높이 없음) · v19.27 - 2026-12-29d: 홈 #collections 중복 버튼(.col__cta) 제거 + h3.col__title 슬림 블랙 박스 링크 전환(PC·모바일) + PC(≥800px) 히어로 제목→설명→버튼 세로 배치 + PC #boards-top↔#spaces 간격 38% 축소 + PC #boards-top 3단 게시판 행 높이 43px(작업현황 기준) 통일) · v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.31 - 2026-12-30b: 상세 7종 공통 — ① 중립 공통 「한 점 한 점, 직접 검수해 보냅니다」 섹션(#p24d-craft, 사진 3장)을 #p24d-detail 맨 아래(구매평·Q&A 위)에 삽입 ② 상단 고정(sticky) 1줄 꼭지 바로가기 바(#p24d-toc — h2 자동 스캔 · 짧은 라벨 · 스크롤 스파이 · 헤더·탭바 실측 top · 부드러운 이동) · 홈 #about 에서 「한 점 한 점, 직접 검수」 본문·사진(.split__top·.split__media) 숨기고 「판24 제작 스토리」 카드만 남김 · v19.30 - 2026-12-30a: 홈 WebP 전환(화면 표시 26장 — 정적 20 + #about 제작 스토리 2 + #spaces 새 공간 4, 반 고흐 표준 q82) · #spaces 새 공간 연출 4장(01 거실 해바라기·02 매장·식당 서예·03 로비 연혁 보드·04 오피스·회의실 세계지도, 1280×800 16:10) + 문구·팔레트·alt 교체 · .space__media img object-position center center · v19.28 - 2026-12-29e: 홈 #collections 제목 라벨 → 글씨칸만 딱 감싸는 얇은 왼쪽 정렬 네모 블랙 라벨(width:fit-content · PC 14px/약 26px · 모바일 12.5px/약 24px · 강제 높이 없음) · v19.27 - 2026-12-29d: 홈 #collections 중복 버튼(.col__cta) 제거 + h3.col__title 슬림 블랙 박스 링크 전환(PC·모바일) + PC(≥800px) 히어로 제목→설명→버튼 세로 배치 + PC #boards-top↔#spaces 간격 38% 축소 + PC #boards-top 3단 게시판 행 높이 43px(작업현황 기준) 통일) · v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -2956,4 +2956,611 @@
     window.addEventListener('DOMContentLoaded', function () { build(); });
     window.addEventListener('load', function () { build(); });
   } catch (_e) {}
+})();
+
+/* ===== v19.31 (2026-12-30b) 홈 #about — 「한 점 한 점, 직접 검수해 보냅니다」 본문·사진 정리, 「판24 제작 스토리」 카드만 남김 =====
+   · 홈(/, /index.html, /main)의 #p24m-root #about 에서만 적용 — .sec__rule · .split__top · .split__media 숨김(display:none)
+   · #p24-about-story(initAboutMakerStory 가 삽입한 카드)는 그대로 유지 (PC 3열 대칭 / 모바일 2행 그리드)
+   · #about 상하 패딩·카드 margin-top 정돈 (PC 24/24 · 모바일 12/12 · 카드 margin-top 0) → #reviews 아래 빈 공간 없이 카드만 깔끔히 */
+(function initHomeAboutTrim() {
+  'use strict';
+  var STYLE_ID = 'pan24-v1931-home-css';
+  var CSS = [
+    '/* v19.31: 홈 #about — 상단 검수 본문(.split__top)·사진(.split__media)·구분선(.sec__rule) 숨김, 제작 스토리 카드(#p24-about-story)만 노출 */',
+    '#p24m-root #about .sec__rule, #p24m-root #about .split__top, #p24m-root #about .split__media { display: none !important; }',
+    '#p24m-root #about { padding-top: 24px !important; padding-bottom: 24px !important; }',
+    '#p24m-root #about #p24-about-story { margin-top: 0 !important; }',
+    '@media (max-width:768px) {',
+    '  #p24m-root #about { padding-top: 12px !important; padding-bottom: 12px !important; }',
+    '}'
+  ].join('\n');
+
+  function apply() {
+    try {
+      if (document.getElementById(STYLE_ID)) return true;
+      if (!document.querySelector('#p24m-root #about')) return false;
+      var st = document.createElement('style');
+      st.id = STYLE_ID;
+      st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function start() {
+    try {
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      var p = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (p !== '/' && p !== '/index.html' && p !== '/main') return;
+      if (apply()) return;
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (apply() || tries >= 40) clearInterval(timer);
+      }, 250);
+      window.addEventListener('load', function () { try { apply(); } catch (_e2) {} });
+    } catch (_e) {}
+  }
+
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  } catch (_e0) {}
+})();
+
+/* ===== v19.31 (2026-12-30b) 상세 7종 공통 — ① 「한 점 한 점, 직접 검수해 보냅니다」(#p24d-craft) ② 상단 고정 꼭지 바로가기(#p24d-toc) =====
+   · 7종 상세(알루미늄·우드·무테캔버스·오픈개폐형·아크릴·출력/보드/X배너/브로마이드·학회포스터) — #p24d-detail 이 있을 때만 실행.
+   · ① #p24d-craft: #p24d-detail 맨 아래(상품정보 제공공시 뒤 · 사업자 정보 footer 앞 = 아임웹 기본 구매평·Q&A 위)에 삽입.
+        대표님 승인 중립 공통 문구 그대로 — 특정 상품 전용 표현(알루미늄·몰딩 등) 없음. 사진 3장 jsDelivr @f0db08e WebP(4:3, lazy).
+   · ② #p24d-toc: #p24d-detail 최상단에 position:sticky 1줄 칩 바. 머리글 h2 를 순서대로 스캔해 앵커 id(p24d-sec-N)·짧은 라벨 자동 부여(제작·검수 포함).
+        고정 헤더(아임웹 상단 3단 + 아임웹 상세 탭바 / 모바일 검정바+헤더+카테고리 알약바+상세 탭바) 높이를 스크롤 중 실측해 top 오프셋을 맞춘다.
+        클릭 시 부드러운 스크롤(제목 h2 가 바 바로 아래에 오도록) · 현재 섹션 칩 자동 하이라이트(scroll spy) · 모바일 가로 1줄 스크롤(활성 칩을 바 안에서만 중앙으로).
+        상세 끝(#p24d-detail 끝)을 지나면 sticky 컨테이너가 끝나 자연스럽게 함께 올라가 해제된다.
+   · idempotent: #p24d-craft[data-p24-craft="1"] · #p24d-toc[data-p24-toc="1"] · <style id="pan24-v1931-detail-css"> */
+(function initDetailCraftToc() {
+  'use strict';
+  var STYLE_ID = 'pan24-v1931-detail-css';
+  var TOC_ID = 'p24d-toc';
+  var CRAFT_ID = 'p24d-craft';
+  var ASSET_BASE = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@f0db08e5c7ad1674815136fd52b724bc47b4ef37/assets/home-webp/';
+
+  var CRAFT_TITLE = '한 점 한 점, 직접 검수해 보냅니다';
+  var CRAFT_PARAS = [
+    '판24의 맞춤 액자와 출력물은 대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 고해상도 출력하고, 무광 코팅을 더해 선명하게 마감합니다. 주문하신 규격에 맞춰 꼼꼼히 제작해 안전하게 포장해 보냅니다.',
+    '전면 창이 들어가는 액자에는 깨지면 파편이 튀는 일반 저가 아크릴 대신 국내산 폴리카보네이트(PC)를 씁니다. 충격에 강해 잘 깨지지 않아 아이 있는 집·사무실·전시 공간에서도 안심하고 거실 수 있고, 평활도와 투명도가 높아 작품 색감을 맑게 지켜 줍니다.',
+    '프레임 몰딩과 속판, 출력 용지까지 검증된 자재를 하나하나 확인하고, 완성된 제품도 보내기 전에 다시 살핍니다.'
+  ];
+  var CRAFT_ITEMS = [
+    ['국내산 정품 자재', '프레임·속판·원단 등 핵심 자재를 검수해 씁니다.'],
+    ['고해상도 피그먼트 출력', '대형 피그먼트 장비에서 엡손 정품 울트라크롬 잉크로 국내산 정품 인화지에 출력하고 무광 코팅을 더해 마감합니다.'],
+    ['국내산 폴리카보네이트(PC)', '일반 아크릴보다 충격·파손에 강해 안전하며, 높은 투명도와 평활도로 작품 색감을 오래 지켜 줍니다.'],
+    ['안전 포장 발송', '완성된 제품을 안전하게 포장해 발송합니다.']
+  ];
+  var CRAFT_SHIP_LABEL = '배송 안내';
+  var CRAFT_SHIP = '평일 12:00 이전 결제 시 당일 발송 · 발송 후 2~3일 도착 (주문량에 따라 일정이 달라질 수 있습니다)';
+  var CRAFT_PHOTOS = [
+    ['23cc4338754dd.webp', '블랙무광 알루미늄 액자 모서리의 45도 연귀 마감', 864, 648],
+    ['8f70cfd932192.webp', '얇고 슬림한 투명 폴리카보네이트(PC)판의 모서리와 단면', 1024, 768],
+    ['fabb6abb2d7d3.webp', '디아섹 아크릴 액자 모서리와 투명 전면 마감', 1008, 756]
+  ];
+
+  /* 짧은 라벨 매핑 — 위에서부터 순서대로 키워드 매칭(앞 규칙 우선) · ≤7자 */
+  var LABEL_RULES = [
+    [['공간에 놓인', '공간이 새롭', '학회 발표장'], '공간 연출'],
+    [['한눈에 보는 네 가지'], '품목 구성'],
+    [['출력 — 엡손', '출력 - 엡손'], '출력'],
+    [['보드 — 가볍게', '보드 - 가볍게'], '보드'],
+    [['브로마이드 — 벽에', '브로마이드 - 벽에'], '브로마이드'],
+    [['X배너'], 'X배너'],
+    [['어디서나 어울리는', '나무결이 살아', '앞면이 열리는', '얇은 세 겹'], '특징'],
+    [['가까이서 보', '가까이서 본'], '마감 디테일'],
+    [['세 가지 두께', '세 가지 컬러', '표면 타입', '세 가지 재질'], '옵션·컬러'],
+    [['소프트천'], '소프트천'],
+    [['판24가 고른'], '재질·구성'],
+    [['규격과 판매가', '규격은 일곱', '규격 사이즈'], '규격·가격'],
+    [['어떤 공간에', '어떤 자리에'], '추천 공간'],
+    [['고객들의 이야기'], '후기'],
+    [['걸이와 설치'], '걸이·설치'],
+    [['액자 분해·조립'], '분해·조립'],
+    [['사용 전 꼭 확인'], '확인사항'],
+    [['출력 파일 보내는'], '파일 방법'],
+    [['학회 발표 실무'], '발표 팁'],
+    [['배송 · 교환', '배송·교환'], '배송·교환'],
+    [['자주 묻는 질문'], 'FAQ'],
+    [['상품정보 제공공시'], '상품정보'],
+    [['한 점 한 점'], '제작·검수']
+  ];
+
+  var CSS = [
+    '/* v19.31: 상세 7종 공통 — 꼭지 바로가기 바(#p24d-toc) + 제작·검수 섹션(#p24d-craft) */',
+    '#p24d-detail #p24d-toc{position:sticky;top:210px;z-index:95;box-sizing:border-box;margin:0;padding:8px 0;background:#FFFFFF;border-bottom:1px solid #EAE7DF;box-shadow:0 6px 12px -8px rgba(24,24,27,.20);font-family:\'Pretendard\',\'Pretendard Variable\',-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif;-webkit-font-smoothing:antialiased;}',
+    '#p24d-detail #p24d-toc .p24d-toc__in{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;margin:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:0 16px;}',
+    '#p24d-detail #p24d-toc .p24d-toc__in::-webkit-scrollbar{display:none;width:0;height:0;}',
+    '#p24d-detail #p24d-toc a.p24d-toc__chip{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:0;padding:0 12px;border:0;border-radius:999px;background:#F4F2EC;color:#3F3B35;font-family:inherit;font-size:12.5px;font-weight:500;line-height:1;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .16s ease,color .16s ease;}',
+    '#p24d-detail #p24d-toc a.p24d-toc__chip:hover{background:#EAE7DF;color:#18181B;text-decoration:none;}',
+    '#p24d-detail #p24d-toc a.p24d-toc__chip.is-active{background:#18181B;color:#FFFFFF;}',
+    '#p24d-detail #p24d-toc a.p24d-toc__chip:focus-visible{outline:2px solid #18181B;outline-offset:2px;}',
+    '#p24d-detail #p24d-toc.is-dense .p24d-toc__in{gap:5px;}',
+    '#p24d-detail #p24d-toc.is-dense a.p24d-toc__chip{padding:0 9px;font-size:12.5px;min-height:32px;}',
+    '@media (min-width:760px){',
+    '  #p24d-detail #p24d-toc{padding:9px 0;}',
+    '  #p24d-detail #p24d-toc .p24d-toc__in{gap:7px;}',
+    '  #p24d-detail #p24d-toc a.p24d-toc__chip{min-height:34px;padding:0 13px;font-size:13px;}',
+    '}',
+    '/* 제작·검수(#p24d-craft) — 기존 상세 톤(#FCFBF8/#FFFFFF · #EAE7DF 보더 · #26231F/#4A453D 텍스트) */',
+    '#p24d-detail .p24d-craft{margin-top:48px;}',
+    '#p24d-detail .p24d-craft__top{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:20px;}',
+    '#p24d-detail .p24d-craft__copy p{margin:0;font-size:14px;line-height:1.68;letter-spacing:-.01em;color:#3D3B36;word-break:keep-all;overflow-wrap:break-word;}',
+    '#p24d-detail .p24d-craft__copy p + p{margin-top:10px;}',
+    '#p24d-detail .p24d-craft__list{list-style:none;margin:0;padding:4px 18px;background:#FCFBF8;border:1px solid #EAE7DF;border-radius:16px;}',
+    '#p24d-detail .p24d-craft__list li{display:block;margin:0;padding:12px 0;border-top:1px solid #EAE7DF;font-size:13px;line-height:1.58;letter-spacing:-.01em;color:#4A453D;word-break:keep-all;overflow-wrap:break-word;}',
+    '#p24d-detail .p24d-craft__list li:first-child{border-top:0;}',
+    '#p24d-detail .p24d-craft__list li b{display:block;margin:0 0 3px;font-size:14px;font-weight:700;line-height:1.42;letter-spacing:-.015em;color:#26231F;}',
+    '#p24d-detail .p24d-craft__list li span{display:block;}',
+    '#p24d-detail .p24d-craft__ship{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;margin:0;padding:11px 14px;border:1px solid #EAE7DF;border-radius:12px;background:#FFFFFF;font-size:12.5px;line-height:1.55;letter-spacing:-.01em;color:#4A453D;word-break:keep-all;}',
+    '#p24d-detail .p24d-craft__ship b{flex:0 0 auto;font-size:12.5px;font-weight:700;color:#26231F;}',
+    '#p24d-detail .p24d-craft__media{display:flex;gap:10px;margin:18px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;}',
+    '#p24d-detail .p24d-craft__media::-webkit-scrollbar{display:none;width:0;height:0;}',
+    '#p24d-detail .p24d-craft__fig{flex:0 0 78%;min-width:0;margin:0;scroll-snap-align:start;}',
+    '#p24d-detail .p24d-craft__ph{overflow:hidden;border-radius:12px;background:#EEEAE1;aspect-ratio:4/3;}',
+    '#p24d-detail .p24d-craft__ph img{display:block;width:100%;max-width:100%;height:100%;object-fit:cover;border:0;border-radius:0;margin:0;}',
+    '@media (min-width:760px){',
+    '  #p24d-detail .p24d-craft{margin-top:56px;}',
+    '  #p24d-detail .p24d-craft__top{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px 34px;margin-top:26px;align-items:start;}',
+    '  #p24d-detail .p24d-craft__copy p{font-size:14.5px;line-height:1.72;}',
+    '  #p24d-detail .p24d-craft__list{padding:6px 22px;}',
+    '  #p24d-detail .p24d-craft__list li{padding:13px 0;}',
+    '  #p24d-detail .p24d-craft__ship{padding:12px 16px;font-size:13px;}',
+    '  #p24d-detail .p24d-craft__ship b{font-size:13px;}',
+    '  #p24d-detail .p24d-craft__media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;overflow-x:visible;scroll-snap-type:none;padding-bottom:0;}',
+    '  #p24d-detail .p24d-craft__fig{flex:none;}',
+    '  #p24d-detail .p24d-craft__ph{border-radius:14px;}',
+    '}'
+  ].join('\n');
+
+  var st = {
+    ready: false, items: [], active: -1, detail: null, nav: null, scroller: null,
+    chrome: 0, raf: 0, touched: false, trackTimer: null
+  };
+
+  function ensureStyle() {
+    try {
+      if (document.getElementById(STYLE_ID)) return;
+      var s = document.createElement('style');
+      s.id = STYLE_ID;
+      s.textContent = CSS;
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) {}
+  }
+
+  function isShown(el) {
+    try {
+      if (!el) return false;
+      if (el.offsetParent === null) return false;
+      var cs = getComputedStyle(el);
+      return cs.display !== 'none' && cs.visibility !== 'hidden';
+    } catch (e) { return true; }
+  }
+
+  function cleanText(t) {
+    return String(t || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+
+  function labelFor(text) {
+    var t = cleanText(text);
+    for (var i = 0; i < LABEL_RULES.length; i++) {
+      var kws = LABEL_RULES[i][0];
+      for (var k = 0; k < kws.length; k++) {
+        if (t.indexOf(kws[k]) !== -1) return LABEL_RULES[i][1];
+      }
+    }
+    var fb = t.slice(0, 7).replace(/^\s+|\s+$/g, '');
+    return fb || '섹션';
+  }
+
+  function buildCraft() {
+    var sec = document.createElement('section');
+    sec.id = CRAFT_ID;
+    sec.className = 'p24d-sec p24d-craft';
+    sec.setAttribute('data-p24-craft', '1');
+    sec.setAttribute('aria-labelledby', CRAFT_ID + '-title');
+
+    var h2 = document.createElement('h2');
+    h2.className = 'p24d-sec__title';
+    h2.id = CRAFT_ID + '-title';
+    h2.textContent = CRAFT_TITLE;
+    sec.appendChild(h2);
+
+    var top = document.createElement('div');
+    top.className = 'p24d-craft__top';
+
+    var copy = document.createElement('div');
+    copy.className = 'p24d-craft__copy';
+    for (var i = 0; i < CRAFT_PARAS.length; i++) {
+      var p = document.createElement('p');
+      p.textContent = CRAFT_PARAS[i];
+      copy.appendChild(p);
+    }
+    top.appendChild(copy);
+
+    var ul = document.createElement('ul');
+    ul.className = 'p24d-craft__list';
+    for (i = 0; i < CRAFT_ITEMS.length; i++) {
+      var li = document.createElement('li');
+      var b = document.createElement('b');
+      b.textContent = CRAFT_ITEMS[i][0];
+      var sp = document.createElement('span');
+      sp.textContent = CRAFT_ITEMS[i][1];
+      li.appendChild(b);
+      li.appendChild(sp);
+      ul.appendChild(li);
+    }
+    top.appendChild(ul);
+
+    var ship = document.createElement('p');
+    ship.className = 'p24d-craft__ship';
+    var sb = document.createElement('b');
+    sb.textContent = CRAFT_SHIP_LABEL;
+    var ss = document.createElement('span');
+    ss.textContent = CRAFT_SHIP;
+    ship.appendChild(sb);
+    ship.appendChild(ss);
+    top.appendChild(ship);
+    sec.appendChild(top);
+
+    var media = document.createElement('div');
+    media.className = 'p24d-craft__media';
+    for (i = 0; i < CRAFT_PHOTOS.length; i++) {
+      var fig = document.createElement('figure');
+      fig.className = 'p24d-craft__fig';
+      var ph = document.createElement('div');
+      ph.className = 'p24d-craft__ph';
+      var img = document.createElement('img');
+      img.src = ASSET_BASE + CRAFT_PHOTOS[i][0];
+      img.alt = CRAFT_PHOTOS[i][1];
+      img.width = CRAFT_PHOTOS[i][2];
+      img.height = CRAFT_PHOTOS[i][3];
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      ph.appendChild(img);
+      fig.appendChild(ph);
+      media.appendChild(fig);
+    }
+    sec.appendChild(media);
+    return sec;
+  }
+
+  function ensureCraft(detail) {
+    try {
+      var cur = document.getElementById(CRAFT_ID);
+      if (cur && cur.getAttribute('data-p24-craft') === '1') return cur;
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);   /* 잘못 걸린 옛 요소가 있으면 정리 */
+      var sec = buildCraft();
+      var biz = detail.querySelector('.p24d-biz');
+      if (biz && biz.parentNode === detail) detail.insertBefore(sec, biz);
+      else detail.appendChild(sec);
+      return sec;
+    } catch (e) { return null; }
+  }
+
+  function scanHeadings(detail) {
+    var h2s = detail.querySelectorAll('h2');
+    var items = [];
+    var usedIds = {};
+    var usedLabels = {};
+    for (var i = 0; i < h2s.length; i++) {
+      var h = h2s[i];
+      if (!isShown(h)) continue;
+      var txt = cleanText(h.textContent);
+      if (!txt) continue;
+      var id = h.id;
+      if (!id || usedIds[id]) {
+        var n = items.length + 1;
+        var cand = 'p24d-sec-' + n;
+        while (document.getElementById(cand) || usedIds[cand]) { n++; cand = 'p24d-sec-' + n; }
+        id = h.id || cand;               /* 기존 id 가 있어도 중복이면 새로 부여 */
+        if (h.id && usedIds[h.id]) { h.removeAttribute('id'); id = cand; }
+        h.id = id;
+      }
+      usedIds[id] = 1;
+      var lab = labelFor(txt);
+      if (usedLabels[lab]) {
+        var base = lab, k = 2;
+        while (usedLabels[base + ' ' + k]) k++;
+        lab = base + ' ' + k;
+      }
+      usedLabels[lab] = 1;
+      items.push({ h2: h, id: id, label: lab, chip: null });
+    }
+    return items;
+  }
+
+  function buildToc(items) {
+    var nav = document.createElement('nav');
+    nav.id = TOC_ID;
+    nav.className = 'p24d-toc';
+    nav.setAttribute('data-p24-toc', '1');
+    nav.setAttribute('aria-label', '상세 섹션 바로가기');
+    var inner = document.createElement('div');
+    inner.className = 'p24d-toc__in';
+    for (var i = 0; i < items.length; i++) {
+      var a = document.createElement('a');
+      a.className = 'p24d-toc__chip';
+      a.setAttribute('href', '#' + items[i].id);
+      a.setAttribute('data-p24-target', items[i].id);
+      a.setAttribute('aria-current', 'false');
+      a.textContent = items[i].label;
+      (function (idx) {
+        a.addEventListener('click', function (ev) { onChipClick(idx, ev); });
+      })(i);
+      inner.appendChild(a);
+      items[i].chip = a;
+    }
+    nav.appendChild(inner);
+    st.scroller = inner;
+    return nav;
+  }
+
+  /* 아임웹은 좁은 PC 폭(예: 1024px 이하)에서 body{zoom:.85} 로 통째로 축소한다.
+     sticky top 은 zoom 이 걸린 좌표계의 CSS px 이므로, 실측(viewport px)을 zoom 으로 나눠 넣는다. */
+  function bodyZoom() {
+    try {
+      var z = parseFloat(getComputedStyle(document.body).zoom);
+      return (z && z > 0) ? z : 1;
+    } catch (e) { return 1; }
+  }
+
+  function defaultTop() {
+    try { return window.innerWidth <= 768 ? 175 : 210; } catch (e) { return 210; }
+  }
+
+  /* 스크롤 중 화면 상단에 고정된 바(들)의 가장 아래 좌표를 실측 — 아임웹 헤더 3단 + 상세 탭바(PC) / 검정바·헤더·카테고리 알약바·상세 탭바(모바일) */
+  function chromeBottom() {
+    var maxB = 0;
+    try {
+      var vw = window.innerWidth || 0;
+      var list = document.querySelectorAll('#pan24-mob-topbar, #pan24-mob-catbar, ._prod_detail_tab_fixed, .fixed_transform');
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        var cs;
+        try { cs = getComputedStyle(el); } catch (e1) { continue; }
+        if (!cs || cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+        var r = el.getBoundingClientRect();
+        if (r.height < 8 || r.width < vw * 0.5) continue;
+        if (r.bottom <= 2 || r.bottom > 340) continue;
+        if (r.bottom > maxB) maxB = r.bottom;
+      }
+    } catch (e) {}
+    return Math.round(maxB);
+  }
+
+  function tocTop() {
+    var c = chromeBottom();
+    if (c > 0) st.chrome = c;
+    var top = st.chrome > 0 ? st.chrome : defaultTop();
+    return top;
+  }
+
+  function applyMetrics() {
+    try {
+      var cs = getComputedStyle(st.detail);
+      var pt = parseFloat(cs.paddingTop) || 0;
+      var pl = parseFloat(cs.paddingLeft) || 0;
+      var pr = parseFloat(cs.paddingRight) || 0;
+      st.nav.style.marginTop = (-pt) + 'px';
+      st.nav.style.marginLeft = (-pl) + 'px';
+      st.nav.style.marginRight = (-pr) + 'px';
+      st.nav.style.marginBottom = (window.innerWidth >= 760 ? 30 : 22) + 'px';
+      st.scroller.style.paddingLeft = pl + 'px';
+      st.scroller.style.paddingRight = pr + 'px';
+      fitToc();
+    } catch (e) {}
+  }
+
+  /* PC(≥760px)에서 칩이 한 줄 폭을 넘으면(예: 오픈개폐형 15개·학회포스터 14개) 살짝 촘촘한 모드로 한 줄에 맞춘다.
+     그래도 넘치면 가로 스크롤(숨김 스크롤바)로 그대로 탐색 가능. */
+  function fitToc() {
+    try {
+      if (!st.nav || !st.scroller) return;
+      st.nav.classList.remove('is-dense');
+      if (window.innerWidth >= 760) {
+        if (st.scroller.scrollWidth > st.scroller.clientWidth + 1) st.nav.classList.add('is-dense');
+      }
+    } catch (e) {}
+  }
+
+  function centerChip(chip, instant) {
+    try {
+      if (!chip || !st.scroller) return;
+      var sr = st.scroller.getBoundingClientRect();
+      var cr = chip.getBoundingClientRect();
+      var left = st.scroller.scrollLeft + (cr.left - sr.left) - (sr.width - cr.width) / 2;
+      if (left < 0) left = 0;
+      var max = st.scroller.scrollWidth - st.scroller.clientWidth;
+      if (left > max) left = max;
+      if (Math.abs(st.scroller.scrollLeft - left) < 2) return;
+      if (instant) { st.scroller.scrollLeft = left; return; }
+      if (st.scroller.scrollTo) st.scroller.scrollTo({ left: left, behavior: 'smooth' });
+      else st.scroller.scrollLeft = left;
+    } catch (e) {}
+  }
+
+  function setActive(i) {
+    if (i === st.active) return;
+    if (i < 0 || i >= st.items.length) return;
+    st.active = i;
+    for (var k = 0; k < st.items.length; k++) {
+      var chip = st.items[k].chip;
+      if (!chip) continue;
+      if (k === i) {
+        chip.classList.add('is-active');
+        chip.setAttribute('aria-current', 'true');
+      } else {
+        chip.classList.remove('is-active');
+        chip.setAttribute('aria-current', 'false');
+      }
+    }
+    centerChip(st.items[i].chip, false);
+  }
+
+  function spy() {
+    try {
+      if (!st.ready || !st.nav) return;
+      var navR = st.nav.getBoundingClientRect();
+      var line = navR.bottom + 24;
+      var idx = 0;
+      for (var i = 0; i < st.items.length; i++) {
+        var r = st.items[i].h2.getBoundingClientRect();
+        if (r.top <= line) idx = i;
+      }
+      setActive(idx);
+    } catch (e) {}
+  }
+
+  function tick() {
+    try {
+      if (!st.ready) return;
+      var top = tocTop();
+      var cssTop = Math.round((top / bodyZoom()) * 100) / 100 + 'px';
+      if (st.nav.style.top !== cssTop) st.nav.style.top = cssTop;
+      spy();
+    } catch (e) {}
+  }
+
+  function onScroll() {
+    try {
+      if (st.raf) return;
+      var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+      st.raf = raf(function () { st.raf = 0; tick(); });
+    } catch (e) { tick(); }
+  }
+
+  function targetY(it) {
+    var top = tocTop();
+    var navH = st.nav.getBoundingClientRect().height || 48;
+    var gap = window.innerWidth >= 760 ? 14 : 12;
+    var y = Math.round(it.h2.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - (top + navH + gap));
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (y > maxY) y = maxY;
+    if (y < 0) y = 0;
+    return y;
+  }
+
+  /* 클릭 이동 후 추적: 상세 사진(지연 로딩·치수 미지정)이 불러와지며 레이아웃이 밀리면
+     스크롤이 멈춘 틈에 목표 위치를 다시 맞춘다. 사용자가 직접 스크롤(wheel·touch·key)하면 즉시 중단. */
+  function startTrack(it) {
+    try {
+      if (st.trackTimer) { clearInterval(st.trackTimer); st.trackTimer = null; }
+      st.touched = false;
+      var started = Date.now();
+      var lastY = Math.round(window.pageYOffset || window.scrollY || 0);
+      var idle = 0;
+      st.trackTimer = setInterval(function () {
+        try {
+          if (st.touched || !st.ready) { clearInterval(st.trackTimer); st.trackTimer = null; return; }
+          if (Date.now() - started > 4500) { clearInterval(st.trackTimer); st.trackTimer = null; return; }
+          var curY = Math.round(window.pageYOffset || window.scrollY || 0);
+          var want = targetY(it);
+          if (Math.abs(curY - want) <= 8) { idle = 0; lastY = curY; return; }
+          if (curY === lastY) idle++; else idle = 0;
+          lastY = curY;
+          if (idle >= 2) {
+            idle = 0;
+            try { window.scrollTo({ top: want, behavior: 'smooth' }); }
+            catch (e2) { window.scrollTo(0, want); }
+          }
+        } catch (e3) { clearInterval(st.trackTimer); st.trackTimer = null; }
+      }, 100);
+    } catch (e) {}
+  }
+
+  function jumpTo(it) {
+    try {
+      st.touched = false;
+      var y = targetY(it);
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, y); }
+      startTrack(it);
+    } catch (e) {}
+  }
+
+  function onChipClick(idx, ev) {
+    try {
+      if (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || (typeof ev.button === 'number' && ev.button !== 0)) return;
+        ev.preventDefault();
+      }
+      var it = st.items[idx];
+      if (!it) return;
+      setActive(idx);
+      centerChip(it.chip, false);
+      jumpTo(it);
+    } catch (e) {}
+  }
+
+  function onUserTouch() {
+    st.touched = true;
+    if (st.trackTimer) { clearInterval(st.trackTimer); st.trackTimer = null; }
+  }
+
+  function enhance() {
+    try {
+      if (st.ready) return true;
+      var detail = document.getElementById('p24d-detail');
+      if (!detail) return false;
+      if (!detail.querySelector('h2')) return false;   /* 상세 본문이 아직 안 붙었으면 다음 주기 */
+      ensureStyle();
+      ensureCraft(detail);
+      if (document.getElementById(TOC_ID)) { st.ready = true; return true; }
+      var items = scanHeadings(detail);
+      if (!items.length) return false;
+      st.detail = detail;
+      st.items = items;
+      var nav = buildToc(items);
+      st.nav = nav;
+      detail.insertBefore(nav, detail.firstChild);
+      applyMetrics();
+      tick();
+      /* 첫 레이아웃 후 활성 칩을 바 안에서 보이게 */
+      setTimeout(function () { try { tick(); centerChip(st.items[st.active >= 0 ? st.active : 0].chip, true); } catch (e) {} }, 150);
+      st.ready = true;
+      try {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', function () { applyMetrics(); onScroll(); });
+        window.addEventListener('orientationchange', function () { setTimeout(function () { applyMetrics(); onScroll(); }, 250); });
+        window.addEventListener('wheel', onUserTouch, { passive: true });
+        window.addEventListener('touchstart', onUserTouch, { passive: true });
+        window.addEventListener('keydown', onUserTouch, true);
+        window.addEventListener('load', function () { applyMetrics(); tick(); });
+      } catch (e) {}
+      return true;
+    } catch (e) {
+      try { if (window.console && console.warn) console.warn('[PAN24 detail craft/toc]', e); } catch (e2) {}
+      return false;
+    }
+  }
+
+  function start() {
+    try {
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      if (location.pathname === '/admin' || location.pathname.indexOf('/admin/') === 0) return;
+      if (enhance()) return;
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (enhance() || tries >= 300) clearInterval(timer);   /* 최대 30초 */
+      }, 100);
+      window.addEventListener('load', function () { try { enhance(); } catch (_e) {} });
+      /* 상세 DOM 이 나중에 다시 그려질 경우(옵션 변경 등) 한 번 더 */
+      setTimeout(function () { try { enhance(); } catch (_e1) {} }, 2500);
+      setTimeout(function () { try { enhance(); } catch (_e2) {} }, 5000);
+    } catch (_e) {}
+  }
+
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  } catch (_e0) {}
 })();
