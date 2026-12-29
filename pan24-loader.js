@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.27 - 2026-12-29d: 홈 #collections 중복 버튼(.col__cta) 제거 + h3.col__title 슬림 블랙 박스 링크 전환(PC·모바일) + PC(≥800px) 히어로 제목→설명→버튼 세로 배치 + PC #boards-top↔#spaces 간격 38% 축소 + PC #boards-top 3단 게시판 행 높이 43px(작업현황 기준) 통일) · v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -426,6 +426,99 @@
   window.addEventListener('load', pan24HomeBoardsWatch);
   setTimeout(pan24HomeBoardsWatch, 900);
   setTimeout(pan24HomeBoardsMark, 2600);
+
+  /* ===== [V1927] v19.27 (2026-12-29d) 홈 메인 4건 =====
+     1) 컬렉션(#collections): 중복 CTA 버튼(.col__cta) 숨김 + h3.col__title 을 슬림 블랙 박스(링크)로 — PC·모바일 공통.
+     2) PC(>=800px) 메인 히어로: .hero__inner 세로 배치(제목 → 설명 → 버튼) — 사이트 자체 PC 전환점이 800px 이라 그 구간에만 적용, 모바일(<=799px) 규칙 없음 = 0px 변경.
+     · 홈(/) 또는 #collections / #p24m-root 가 있을 때만 html.p24-v1927 + <style id="pan24-v1927-css"> 주입 → 다른 페이지·/admin 영향 0.
+     · 제목 링크 감싸기는 textContent / createElement('a') 만 사용(innerHTML 문자열 주입 없음) · data-p24-v1927 로 1회 멱등.
+     3) C: PC(>=769px) #boards-top padding-bottom · #spaces padding-top → clamp(14px,1.4vw,20px) (1440 기준 64.6→40px, 약 38% 축소).
+     4) D: PC(>=1024px) #boards-top .board__row height 43px 고정 + padding 0 → 작업현황(.board--work) 행 높이 기준으로 3개 보드 행·구분선 일치. */
+  var PAN24_V1927_CSS = [
+    "/* ===== v19.27 (2026-12-29d) 홈 #collections — 중복 버튼(.col__cta) 제거 + 슬림 블랙 제목 박스(PC·모바일) ===== */",
+    "/* 스코프: html.p24-v1927 #p24m-root #collections (홈 전용 · 다른 페이지·/admin 영향 0) */",
+    "/* 1) 기존 아래 검정 버튼(알루미늄 액자 보기 등) 숨김 — CSS 로만(깜박임 0 · 되돌리기 쉬움) */",
+    "html.p24-v1927 #p24m-root #collections .col__cta{display:none !important;}",
+    "/* 2) h3.col__title = 슬림 블랙 박스 (기존 .btn--dark 와 같은 #18181B · 흰 글씨 · 중고딕 500) — 내부 <a> 가 박스 전체를 채워 클릭 */",
+    "html.p24-v1927 #p24m-root #collections .col__title{display:flex !important;align-items:center !important;justify-content:center !important;flex:1 1 auto !important;width:100% !important;min-width:0 !important;box-sizing:border-box !important;margin:10px 0 0 !important;padding:0 !important;background:#18181B !important;color:#FFFFFF !important;border-radius:7px !important;overflow:hidden !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:12.5px !important;font-weight:500 !important;line-height:1.3 !important;letter-spacing:-0.01em !important;text-align:center !important;word-break:keep-all !important;transition:background-color .15s ease !important;}",
+    "html.p24-v1927 #p24m-root #collections .col__title:hover{background:#046C3B !important;}",
+    "html.p24-v1927 #p24m-root #collections .col__title > a{display:flex !important;align-items:center !important;justify-content:center !important;width:100% !important;min-height:36px !important;padding:8px 10px !important;box-sizing:border-box !important;color:#FFFFFF !important;font:inherit !important;font-weight:500 !important;line-height:inherit !important;letter-spacing:inherit !important;text-align:center !important;text-decoration:none !important;word-break:keep-all !important;}",
+    "html.p24-v1927 #p24m-root #collections .col__title > a:hover, html.p24-v1927 #p24m-root #collections .col__title > a:focus-visible{color:#FFFFFF !important;text-decoration:none !important;}",
+    "/* 3) PC(≥700px · 컬렉션 4열 구간) — 14.5px · 패딩 9px 14px · 최소높이 38px (기존 44px 버튼보다 6px 슬림) */",
+    "@media (min-width:700px){",
+    "html.p24-v1927 #p24m-root #collections .col__title{font-size:14.5px !important;border-radius:8px !important;}",
+    "html.p24-v1927 #p24m-root #collections .col__title > a{min-height:38px !important;padding:9px 14px !important;}",
+    "}",
+    "/* ===== v19.27 (2026-12-29d) PC 히어로(≥800px) — 제목 → 설명 → 버튼 세로 정렬 (모바일·700~799px 은 규칙 없음 = 0px 변경) ===== */",
+    "@media (min-width:800px){",
+    "html.p24-v1927 #p24m-root .hero__inner{flex-direction:column !important;align-items:flex-start !important;justify-content:flex-end !important;gap:0 !important;}",
+    "html.p24-v1927 #p24m-root .hero__sub{margin-top:12px !important;}",
+    "html.p24-v1927 #p24m-root .hero__cta{flex:0 0 auto !important;flex-wrap:wrap !important;align-self:flex-start !important;width:auto !important;margin-top:22px !important;padding-bottom:0 !important;gap:10px !important;}",
+    "}",
+    "/* ===== v19.27 (2026-12-29d) C. PC(>=769px) #boards-top ↔ #spaces 간격 축소 — 1440 기준 34.56+30=64.6px → 20+20=40px (약 38% 축소) · 모바일(<=719px) 규칙 무변경 ===== */",
+    "@media (min-width:769px){",
+    "html.p24-v1927 #p24m-root #boards-top{padding-bottom:clamp(14px,1.4vw,20px) !important;}",
+    "html.p24-v1927 #p24m-root #spaces{padding-top:clamp(14px,1.4vw,20px) !important;}",
+    "}",
+    "/* ===== v19.27 (2026-12-29d) D. PC(>=1024px) #boards-top 3단 게시판 행 높이 통일 — 작업현황(.board--work) 실측 43px 기준 ===== */",
+    "/* 작업현황 행 = pill 22px + 상하 패딩 20px + 구분선 1px = 43px. 고정 height 43px(border-box) + 상하 패딩 0 + flex 중앙정렬 → 3개 보드 1~7행 top/bottom Δ<=0.5px */",
+    "@media (min-width:1024px){",
+    "html.p24-v1927 #p24m-root #boards-top .board__row{height:43px !important;min-height:43px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box !important;align-items:center !important;}",
+    "}"
+  ].join('\n');
+  function pan24V1927Skin() {
+    try {
+      var h = (location.hostname || '').toLowerCase();
+      if (h !== 'pan24.com' && h !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      var isHome = (path === '/' || path === '' || path === '/index.html');
+      if (!isHome && !document.getElementById('collections') && !document.getElementById('p24m-root')) return;
+      if (!html.classList.contains('p24-v1927')) html.classList.add('p24-v1927');
+      if (document.getElementById('pan24-v1927-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pan24-v1927-css';
+      st.textContent = PAN24_V1927_CSS;
+      (document.head || html).appendChild(st);
+    } catch (_e) {}
+  }
+  function pan24V1927Collections() {
+    try {
+      if (!html.classList.contains('p24-v1927')) return;
+      var titles = document.querySelectorAll('#collections article.col h3.col__title');
+      for (var i = 0; i < titles.length; i++) {
+        var t = titles[i];
+        if (t.getAttribute('data-p24-v1927') === '1') continue;
+        var card = t.parentNode;
+        while (card && card.nodeType === 1 && !(card.tagName === 'ARTICLE' || (card.classList && card.classList.contains('col')))) { card = card.parentNode; }
+        var media = (card && card.querySelector) ? card.querySelector('.col__media') : null;
+        var href = media ? (media.getAttribute('href') || '') : '';
+        if (!href) continue;
+        if (t.querySelector('a')) { t.setAttribute('data-p24-v1927', '1'); continue; }
+        var txt = (t.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+        if (!txt) continue;
+        while (t.firstChild) t.removeChild(t.firstChild);
+        var a = document.createElement('a');
+        a.setAttribute('href', href);
+        a.className = 'p24-col-link';
+        a.textContent = txt;
+        t.appendChild(a);
+        t.setAttribute('data-p24-v1927', '1');
+      }
+    } catch (_e) {}
+  }
+  function pan24V1927Watch() {
+    try {
+      pan24V1927Skin();
+      pan24V1927Collections();
+    } catch (_e) {}
+  }
+  pan24V1927Skin();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pan24V1927Watch);
+  else pan24V1927Watch();
+  window.addEventListener('load', pan24V1927Watch);
+  setTimeout(pan24V1927Watch, 700);
+  setTimeout(pan24V1927Watch, 2400);
 
   /* [V1924] 중복 Pretendard 제거 — Header Code 의 jsDelivr Pretendard <link> 삭제에 따른 안전망.
      아임웹 기본 Pretendard(vendor-cdn.imweb.me/fonts/pretendard) <link> 가 없는 페이지에서만 jsDelivr 폴백 1회 주입. */
