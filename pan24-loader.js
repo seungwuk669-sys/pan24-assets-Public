@@ -3509,6 +3509,7 @@
       if (st.ready) return true;
       var detail = document.getElementById('p24d-detail');
       if (!detail) return false;
+      if (detail.getClientRects && detail.getClientRects().length === 0) return false;   /* 숨김 템플릿(#view-order 등)은 건드리지 않음 */
       if (!detail.querySelector('h2')) return false;   /* 상세 본문이 아직 안 붙었으면 다음 주기 */
       ensureStyle();
       ensureCraft(detail);
@@ -3531,6 +3532,8 @@
         window.addEventListener('orientationchange', function () { setTimeout(function () { applyMetrics(); onScroll(); }, 250); });
         window.addEventListener('wheel', onUserTouch, { passive: true });
         window.addEventListener('touchstart', onUserTouch, { passive: true });
+        window.addEventListener('pointerdown', onUserTouch, true);
+        window.addEventListener('mousedown', onUserTouch, true);
         window.addEventListener('keydown', onUserTouch, true);
         window.addEventListener('load', function () { applyMetrics(); tick(); });
       } catch (e) {}
@@ -3546,6 +3549,8 @@
       var host = (location.hostname || '').toLowerCase();
       if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
       if (location.pathname === '/admin' || location.pathname.indexOf('/admin/') === 0) return;
+      /* 7종 상세 라우트(loader 가 idx 를 매칭한 상품)에서만 동작 — 그 외 페이지(/85 아트프린트 갤러리 등)는 폴링조차 하지 않는다 */
+      if (!window.__PAN24_LOADER_DONE__) return;
       if (enhance()) return;
       var tries = 0;
       var timer = setInterval(function () {
