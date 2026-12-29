@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -323,6 +323,109 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { pan24BoardSkin(); pan24BoardSkinMark(); });
   else { pan24BoardSkin(); pan24BoardSkinMark(); }
   window.addEventListener('load', pan24BoardSkinMark);
+
+  /* ===== [V1926] v19.26 (2026-12-29c) 홈 메인 3단 게시판(#boards-top) 스킨 통일 — v19.24 게시판 스킨과 같은 톤 =====
+     · 홈(/) 또는 #boards-top 이 있는 페이지에서만 html.p24-home-boards 클래스 + <style id="pan24-home-boards-css"> 주입 → 다른 페이지·/admin 영향 0.
+     · 스타일은 CSS 로만 적용 — 정적 폴백 HTML 과 pan24SyncBoards() 가 다시 그린 행 모두 같은 규칙을 받는다(동기화 로직 무변경).
+     · 작업현황 상태 배지([제작진행]·[제작완료]·[주문완료])만 대괄호를 떼고 pill(p24-pill--ing/done/order)로 마킹한다 —
+       텍스트·마스킹 제목·링크·날짜는 그대로(개인 실명 추가 노출 없음 · innerHTML 문자열 주입 없음). */
+  var PAN24_HOME_BOARDS_CSS = [
+    "/* ===== v19.26 (2026-12-29c) 홈 메인 3단 게시판(#boards-top) — v19.24 게시판 스킨(/51·/52·/67)과 같은 톤 ===== */",
+    "/* 스코프: html.p24-home-boards #p24m-root #boards-top (홈 전용 · 다른 페이지·/admin 영향 0) */",
+    "/* 1) 그리드 — PC 3열(간격 28px) / ≤1023px 1열(작업현황만 · 기존 표시 규칙 유지) */",
+    "html.p24-home-boards #p24m-root #boards-top .boards, html.p24-home-boards #p24m-root #boards-top .boards--top{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:0 28px !important;margin-top:0 !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board{min-width:0 !important;}",
+    "/* 2) 카드 헤더 — 밝은 흰 배경 + 하단 1px #ECEAE4 + 진한 먹 500 제목 + 더보기(#77736A → hover #046C3B) */",
+    "html.p24-home-boards #p24m-root #boards-top .board__head{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:10px !important;padding:0 0 10px !important;border-bottom:1px solid #ECEAE4 !important;background:#FFFFFF !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__title{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:16px !important;font-weight:500 !important;line-height:1.4 !important;letter-spacing:-0.01em !important;color:#18181B !important;text-decoration:none !important;}",
+    "html.p24-home-boards #p24m-root #boards-top a.board__title:hover{color:#046C3B !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__more{flex:0 0 auto !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:12px !important;font-weight:500 !important;line-height:1.4 !important;letter-spacing:-0.01em !important;color:#77736A !important;text-decoration:none !important;white-space:nowrap !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__more:hover{color:#046C3B !important;text-decoration:underline !important;text-underline-offset:3px !important;}",
+    "/* 3) 컴팩트 행 — 세로 10px · 구분선 1px #ECEAE4(마지막 행 선 제거) · hover #F8F7F4 · 읽는 글씨 14px/500 #18181B */",
+    "html.p24-home-boards #p24m-root #boards-top .board__row{display:flex !important;align-items:center !important;gap:8px !important;min-height:0 !important;margin:0 !important;padding:10px 0 !important;border-bottom:1px solid #ECEAE4 !important;background:transparent !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:14px !important;font-weight:500 !important;line-height:1.42 !important;letter-spacing:-0.01em !important;color:#18181B !important;transition:background-color .12s ease !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__row:last-child{border-bottom-color:transparent !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__row:hover{background:#F8F7F4 !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__row a.rowlink{display:flex !important;align-items:center !important;gap:7px !important;flex:1 1 auto !important;min-width:0 !important;margin:0 !important;padding:0 !important;background:transparent !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:14px !important;font-weight:500 !important;line-height:1.42 !important;letter-spacing:-0.01em !important;color:#18181B !important;text-decoration:none !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__row:hover a.rowlink .board__txt, html.p24-home-boards #p24m-root #boards-top .board__row a.rowlink:hover .board__txt{color:#046C3B !important;text-decoration:none !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__txt{min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:14px !important;font-weight:500 !important;line-height:1.42 !important;letter-spacing:-0.01em !important;color:#18181B !important;text-decoration:none !important;}",
+    "/* 4) 질문/견적 비밀글 자물쇠 — #8B877D 톤 (작성자·본문 미노출 유지) */",
+    "html.p24-home-boards #p24m-root #boards-top .board__lock{flex:0 0 auto !important;width:12px !important;height:12px !important;color:#8B877D !important;}",
+    "/* 5) 작업현황 상태 배지 — /52 와 같은 둥근 pill (대괄호 없이 · .p24-pill 팔레트 그대로) */",
+    "html.p24-home-boards #p24m-root #boards-top .board__em{display:inline-flex !important;align-items:center !important;justify-content:center !important;height:22px !important;margin:0 6px 0 0 !important;padding:0 8px !important;border-radius:999px !important;font-style:normal !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:11.5px !important;font-weight:500 !important;line-height:1 !important;letter-spacing:-0.01em !important;white-space:nowrap !important;vertical-align:middle !important;box-sizing:border-box !important;background:#EEECE7 !important;color:#44403C !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__em--order, html.p24-home-boards #p24m-root #boards-top .p24-pill--order{background:#EEECE7 !important;color:#44403C !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__em--ing, html.p24-home-boards #p24m-root #boards-top .p24-pill--ing{background:#FDF0D5 !important;color:#8A4B08 !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__em--done, html.p24-home-boards #p24m-root #boards-top .p24-pill--done{background:#E3F1E6 !important;color:#1E5B37 !important;}",
+    "/* 6) 날짜/보조 메타 — 12.5px/400 #77736A */",
+    "html.p24-home-boards #p24m-root #boards-top .board__date{flex:0 0 auto !important;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif !important;font-size:12.5px !important;font-weight:400 !important;line-height:1.4 !important;letter-spacing:0 !important;color:#77736A !important;white-space:nowrap !important;}",
+    "/* 7) 네이버페이 리뷰 별점 — /67 과 같은 선명한 별 (#E9A319 / #D5D0C5 · Malgun Gothic 폴백) */",
+    "html.p24-home-boards #p24m-root #boards-top .board__stars{flex:0 0 auto !important;display:inline-flex !important;align-items:center !important;gap:1px !important;font-size:13px !important;line-height:1 !important;letter-spacing:0 !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__stars i{font-style:normal !important;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;font-size:13px !important;font-weight:400 !important;line-height:1 !important;letter-spacing:0 !important;color:#D5D0C5 !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__stars i.on{color:#E9A319 !important;}",
+    "/* 8) 반응형 — ≤1023px 1열(작업현황만) · ≤767px 컴팩트 */",
+    "@media (max-width:1023px){",
+    "html.p24-home-boards #p24m-root #boards-top .boards, html.p24-home-boards #p24m-root #boards-top .boards--top{grid-template-columns:minmax(0,1fr) !important;gap:0 !important;}",
+    "}",
+    "@media (max-width:767px){",
+    "html.p24-home-boards #p24m-root #boards-top .board__head{padding:0 0 9px !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__row{gap:7px !important;min-height:0 !important;padding:10px 0 !important;font-size:13px !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__row a.rowlink{font-size:13px !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__txt{font-size:13px !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__date{font-size:12px !important;}",
+    "html.p24-home-boards #p24m-root #boards-top .board__em{height:22px !important;padding:0 8px !important;font-size:11.5px !important;}",
+    "}"
+  ].join('\n');
+  function pan24HomeBoardsSkin() {
+    try {
+      var h = (location.hostname || '').toLowerCase();
+      if (h !== 'pan24.com' && h !== 'www.pan24.com') return;
+      var path = location.pathname || '';
+      if (path === '/admin' || path.indexOf('/admin/') === 0) return;
+      var isHome = (path === '/' || path === '' || path === '/index.html');
+      if (!isHome && !document.getElementById('boards-top')) return;
+      if (!html.classList.contains('p24-home-boards')) html.classList.add('p24-home-boards');
+      if (document.getElementById('pan24-home-boards-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pan24-home-boards-css';
+      st.textContent = PAN24_HOME_BOARDS_CSS;
+      (document.head || html).appendChild(st);
+    } catch (_e) {}
+  }
+  function pan24HomeBoardsMark() {
+    try {
+      if (!html.classList.contains('p24-home-boards')) return;
+      var ems = document.querySelectorAll('#boards-top .board--work em.board__em');
+      for (var i = 0; i < ems.length; i++) {
+        var em = ems[i];
+        var t = (em.textContent || '').replace(/\s+/g, ' ').trim();
+        var mm = /^\[?\s*(주문완료|제작진행|제작완료)\s*\]?$/.exec(t);
+        if (!mm) continue;
+        var kind = mm[1] === '제작진행' ? 'ing' : (mm[1] === '제작완료' ? 'done' : 'order');
+        var cls = 'board__em board__em--' + kind + ' p24-pill p24-pill--' + kind;
+        if (em.className !== cls) em.className = cls;
+        if (t.charAt(0) === '[') em.textContent = mm[1];
+      }
+    } catch (_e) {}
+  }
+  function pan24HomeBoardsWatch() {
+    try {
+      pan24HomeBoardsSkin();
+      pan24HomeBoardsMark();
+      if (window.__PAN24_HB_WATCH__) return;
+      var board = document.querySelector('#boards-top .board--work');
+      if (!board) return;
+      window.__PAN24_HB_WATCH__ = true;
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(function () { pan24HomeBoardsMark(); });
+        mo.observe(board, { childList: true, subtree: true, characterData: true });
+      }
+    } catch (_e) {}
+  }
+  pan24HomeBoardsSkin();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pan24HomeBoardsWatch);
+  else pan24HomeBoardsWatch();
+  window.addEventListener('load', pan24HomeBoardsWatch);
+  setTimeout(pan24HomeBoardsWatch, 900);
+  setTimeout(pan24HomeBoardsMark, 2600);
 
   /* [V1924] 중복 Pretendard 제거 — Header Code 의 jsDelivr Pretendard <link> 삭제에 따른 안전망.
      아임웹 기본 Pretendard(vendor-cdn.imweb.me/fonts/pretendard) <link> 가 없는 페이지에서만 jsDelivr 폴백 1회 주입. */
