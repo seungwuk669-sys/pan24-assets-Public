@@ -21,6 +21,9 @@
     #pan24-coa-root button, #pan24-coa-root input, #pan24-coa-root select, #pan24-coa-root textarea { font-family: inherit; }
     #pan24-coa-root img { max-width: 100%; }
     #pan24-coa-root ul, #pan24-coa-root ol { list-style: none; margin: 0; padding: 0; }
+    #pan24-coa-root [hidden] { display: none !important; }
+    #pan24-coa-root label { margin: 0; }
+    #pan24-coa-root button, #pan24-coa-root input, #pan24-coa-root select, #pan24-coa-root textarea { margin: 0; }
 
     #pan24-coa-root {
       --bg: #FCFBF8;
@@ -511,7 +514,7 @@
     /* ---------- Right Panel: A4 Live Preview ---------- */
     #pan24-coa-root .p24-preview-col {
       position: sticky;
-      top: 72px;
+      top: calc(var(--p24-coa-sticky-top, 0px) + 72px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2087,21 +2090,30 @@
       function syncStickyTop() {
         let h = 0;
         try {
-          const hs = [document.getElementById('doz_header_wrap'), document.getElementById('doz_header')];
-          hs.forEach(function (el) {
-            if (!el) return;
+          const vw = window.innerWidth || document.documentElement.clientWidth || 1200;
+          const cands = document.querySelectorAll('#doz_header_wrap, #doz_header, ._fixed_header_sec, ._fixed_header_section, .fixed_transform');
+          Array.prototype.forEach.call(cands, function (el) {
+            if (rootEl.contains(el)) return;
             const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden') return;
             const r = el.getBoundingClientRect();
-            if ((cs.position === 'fixed' || cs.position === 'sticky') && r.height > 0 && r.height < 200) {
-              h = Math.max(h, Math.round(r.height));
+            if (r.height <= 0 || r.height > 320 || r.width < vw * 0.5) return;
+            const pos = cs.position;
+            if ((pos === 'fixed' || pos === 'sticky') && r.top <= 2 && r.bottom > 0) {
+              h = Math.max(h, Math.round(r.bottom));
             }
           });
         } catch (e) {}
         document.documentElement.style.setProperty('--p24-coa-sticky-top', h + 'px');
       }
       syncStickyTop();
-      window.addEventListener('resize', syncStickyTop);
-      window.addEventListener('scroll', syncStickyTop, { passive: true });
+      let stickyRaf = 0;
+      function scheduleStickyTop() {
+        if (stickyRaf) return;
+        stickyRaf = requestAnimationFrame(function () { stickyRaf = 0; syncStickyTop(); });
+      }
+      window.addEventListener('resize', scheduleStickyTop);
+      window.addEventListener('scroll', scheduleStickyTop, { passive: true });
 
       // Pixel-perfect A4 scale inside responsive viewport (prevents mobile shift/overflow)
       const coaViewport = $('coaViewport');
