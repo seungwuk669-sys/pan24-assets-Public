@@ -2100,7 +2100,7 @@
             const r = el.getBoundingClientRect();
             if (r.height <= 0 || r.height > 320 || r.width < vw * 0.5) return;
             const pos = cs.position;
-            if ((pos === 'fixed' || pos === 'sticky') && r.top <= 2 && r.bottom > 0) {
+            if ((pos === 'fixed' || pos === 'sticky') && r.top < 320 && r.bottom > 0) {
               h = Math.max(h, Math.round(r.bottom));
             }
           });
