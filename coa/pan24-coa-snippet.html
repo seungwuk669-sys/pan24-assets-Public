@@ -1,0 +1,2126 @@
+<style id="pan24-coa-css">
+    /* ---------- PAN24 COA — imweb mount root (scoped) ---------- */
+    #pan24-coa-root {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    #pan24-coa-root *, #pan24-coa-root *::before, #pan24-coa-root *::after { box-sizing: border-box; }
+    #pan24-coa-root h1, #pan24-coa-root h2, #pan24-coa-root h3, #pan24-coa-root h4, #pan24-coa-root p { margin: 0; }
+    #pan24-coa-root a { color: inherit; text-decoration: none; }
+    #pan24-coa-root button, #pan24-coa-root input, #pan24-coa-root select, #pan24-coa-root textarea { font-family: inherit; }
+    #pan24-coa-root img { max-width: 100%; }
+    #pan24-coa-root ul, #pan24-coa-root ol { list-style: none; margin: 0; padding: 0; }
+
+    #pan24-coa-root {
+      --bg: #FCFBF8;
+      --surface: #FFFFFF;
+      --desk: #EFECE5;
+      --ink: #18181B;
+      --ink-sub: #4A453D;
+      --ink-muted: #6B655B;
+      --line: #E4E0D7;
+      --line-strong: #C9C2B4;
+      --accent: #046C3B;
+      --accent-hover: #035730;
+      --gold: #A68347;
+      --gold-soft: #F7F2E8;
+      --danger: #B42318;
+      --radius: 12px;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      --font-serif: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+      --font-display-serif: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+    }
+
+    #pan24-coa-root, #pan24-coa-root *, #pan24-coa-root ::before, #pan24-coa-root ::after { box-sizing: border-box; }
+    #pan24-coa-root, #pan24-coa-root {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Top Bar ---------- */
+    #pan24-coa-root .p24-topbar {
+      position: sticky;
+      top: var(--p24-coa-sticky-top, 0px);
+      z-index: 40;
+      background: rgba(252, 251, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    #pan24-coa-root .p24-topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #pan24-coa-root .p24-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    #pan24-coa-root .p24-logo-mark {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.16em;
+      padding-right: 12px;
+      border-right: 1px solid var(--line-strong);
+      flex-shrink: 0;
+    }
+    #pan24-coa-root .p24-tool-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #pan24-coa-root .p24-free-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #EAF4EE;
+      color: #0B5D36;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #pan24-coa-root .p24-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #pan24-coa-root .p24-chip-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    #pan24-coa-root .p24-chip-btn:hover { background: #F5F3EE; border-color: var(--ink-sub); }
+    #pan24-coa-root .p24-chip-btn.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* ---------- Hero Strip ---------- */
+    #pan24-coa-root .p24-intro {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 20px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #pan24-coa-root .p24-intro h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    #pan24-coa-root .p24-intro p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+    #pan24-coa-root .p24-privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-sub);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    /* ---------- Mobile View Switch ---------- */
+    #pan24-coa-root .p24-mobile-switch {
+      display: none;
+      max-width: 1380px;
+      margin: 8px auto 0;
+      padding: 0 16px;
+    }
+    #pan24-coa-root .p24-mobile-switch-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--desk);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    #pan24-coa-root .p24-mobile-switch button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-sub);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    #pan24-coa-root .p24-mobile-switch button.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ---------- Main 2-Column Workspace ---------- */
+    #pan24-coa-root .p24-workspace {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 20px 44px;
+      display: grid;
+      grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Panel: Controls */
+    #pan24-coa-root .p24-editor {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #pan24-coa-root .p24-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #EEEAE1;
+    }
+    #pan24-coa-root .p24-sec:last-of-type {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    #pan24-coa-root .p24-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #pan24-coa-root .p24-sec-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    #pan24-coa-root .p24-sec-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Segmented 3-Tab Controls */
+    #pan24-coa-root .p24-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #F4F1EB;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    #pan24-coa-root .p24-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-sub);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.25;
+    }
+    #pan24-coa-root .p24-tab.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(24, 24, 27, 0.09);
+    }
+
+    /* Theme Swatches */
+    #pan24-coa-root .p24-themes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    #pan24-coa-root .p24-theme-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      transition: all 0.15s;
+    }
+    #pan24-coa-root .p24-theme-btn.is-active {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: #FAF9F6;
+    }
+    #pan24-coa-root .p24-swatch {
+      width: 34px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid #D5CFC2;
+    }
+    #pan24-coa-root .p24-swatch--ivory { background: #FCFBF8; box-shadow: inset 0 0 0 2px #C7AB76; }
+    #pan24-coa-root .p24-swatch--noir { background: #FFFFFF; box-shadow: inset 0 0 0 3px #18181B; }
+    #pan24-coa-root .p24-swatch--serif { background: #FBF9F4; box-shadow: inset 0 0 0 2px #6B655B; position: relative; }
+    #pan24-coa-root .p24-swatch--serif::after {
+      content: 'Aa';
+      font-family: var(--font-display-serif);
+      font-size: 12px;
+      font-weight: 600;
+      color: #18181B;
+      line-height: 20px;
+      display: block;
+      text-align: center;
+    }
+
+    /* Upload Dropzone */
+    #pan24-coa-root .p24-drop {
+      position: relative;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 10px;
+      background: #FAF9F6;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    #pan24-coa-root .p24-drop:hover, #pan24-coa-root .p24-drop.is-drag {
+      border-color: var(--ink);
+      background: #F4F1EA;
+    }
+    #pan24-coa-root .p24-drop-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background: #EAE6DC;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+    #pan24-coa-root .p24-drop-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #pan24-coa-root .p24-drop-copy {
+      min-width: 0;
+      flex: 1;
+    }
+    #pan24-coa-root .p24-drop-copy strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    #pan24-coa-root .p24-drop-copy span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    #pan24-coa-root .p24-link-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-sub);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    #pan24-coa-root .p24-link-btn:hover { color: var(--ink); }
+    #pan24-coa-root .p24-link-btn.is-danger { color: var(--danger); }
+
+    /* Form Fields */
+    #pan24-coa-root .p24-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    #pan24-coa-root .p24-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #pan24-coa-root .p24-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-sub);
+    }
+    #pan24-coa-root .p24-field input, #pan24-coa-root .p24-field select, #pan24-coa-root .p24-field textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 11px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    #pan24-coa-root .p24-field input:focus, #pan24-coa-root .p24-field select:focus, #pan24-coa-root .p24-field textarea:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    }
+    #pan24-coa-root .p24-field input::placeholder, #pan24-coa-root .p24-field textarea::placeholder {
+      color: #8F897D;
+    }
+
+    #pan24-coa-root .p24-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+    #pan24-coa-root .p24-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    #pan24-coa-root .p24-seal-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #pan24-coa-root .p24-seal-preview {
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      background: #FFF;
+      display: none;
+    }
+    #pan24-coa-root .p24-seal-preview.is-visible { display: block; }
+
+    /* Action Buttons */
+    #pan24-coa-root .p24-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    #pan24-coa-root .p24-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.05s;
+    }
+    #pan24-coa-root .p24-btn:active { transform: translateY(1px); }
+    #pan24-coa-root .p24-btn--primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    #pan24-coa-root .p24-btn--primary:hover { background: var(--accent-hover); }
+    #pan24-coa-root .p24-btn--dark {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    #pan24-coa-root .p24-btn--dark:hover { background: #2A2A2E; }
+    #pan24-coa-root .p24-status-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* ---------- Right Panel: A4 Live Preview ---------- */
+    #pan24-coa-root .p24-preview-col {
+      position: sticky;
+      top: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    #pan24-coa-root .p24-desk {
+      width: 100%;
+      min-width: 0;
+      background: var(--desk);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    #pan24-coa-root .p24-desk-meta {
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    /* A4 Scaled Viewport (identical on PC & Mobile!) */
+    #pan24-coa-root .coa-viewport {
+      width: 100%;
+      max-width: 660px;
+      position: relative;
+      overflow: hidden;
+      height: 934px;
+      margin: 0 auto;
+    }
+    #pan24-coa-root .coa-sheet {
+      width: 660px;
+      height: 934px;
+      background: #FFFFFF;
+      color: #18181B;
+      box-shadow: 0 20px 48px rgba(24, 24, 27, 0.14), 0 2px 6px rgba(24, 24, 27, 0.06);
+      padding: 36px;
+      display: flex;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      overflow: hidden;
+    }
+    #pan24-coa-root .coa-frame {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 36px;
+      position: relative;
+    }
+
+    /* Themes */
+    #pan24-coa-root .coa-sheet[data-theme="ivory"] {
+      background: #FCFBF7;
+    }
+    #pan24-coa-root .coa-sheet[data-theme="ivory"] .coa-frame {
+      border: 1.5px solid #B89A60;
+      box-shadow: inset 0 0 0 5px #FCFBF7, inset 0 0 0 6px #DDD2BC;
+    }
+    #pan24-coa-root .coa-sheet[data-theme="noir"] {
+      background: #FFFFFF;
+    }
+    #pan24-coa-root .coa-sheet[data-theme="noir"] .coa-frame {
+      border: 2.5px solid #18181B;
+      box-shadow: inset 0 0 0 6px #FFFFFF, inset 0 0 0 7px #D4D4D8;
+    }
+    #pan24-coa-root .coa-sheet[data-theme="serif"] {
+      background: #FAF8F2;
+      font-family: var(--font-serif);
+    }
+    #pan24-coa-root .coa-sheet[data-theme="serif"] .coa-frame {
+      border: 1px solid #4A453D;
+      box-shadow: inset 0 0 0 4px #FAF8F2, inset 0 0 0 5px #B5AEA1;
+    }
+    #pan24-coa-root .coa-sheet[data-theme="serif"] .coa-title-main {
+      font-family: var(--font-display-serif);
+      font-size: 30px;
+      letter-spacing: 0.1em;
+    }
+
+    #pan24-coa-root .coa-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    #pan24-coa-root .coa-doc-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #6B655B;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    #pan24-coa-root .coa-title-main {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #18181B;
+      text-transform: uppercase;
+    }
+    #pan24-coa-root .coa-title-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #5A5349;
+    }
+    #pan24-coa-root .coa-rule {
+      width: 48px;
+      height: 1.5px;
+      background: #B89A60;
+      margin: 10px auto 0;
+    }
+    #pan24-coa-root .coa-sheet[data-theme="noir"] .coa-rule { background: #18181B; }
+    #pan24-coa-root .coa-sheet[data-theme="serif"] .coa-rule { background: #4A453D; width: 64px; }
+
+    /* Artwork Stage */
+    #pan24-coa-root .coa-art-wrap {
+      margin: 14px auto;
+      width: 100%;
+      height: 256px;
+      flex: 0 0 256px;
+      background: #F4F1EA;
+      border: 1px solid #E5E0D5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+    #pan24-coa-root .coa-sheet[data-theme="noir"] .coa-art-wrap {
+      background: #FAFAFA;
+      border-color: #E4E4E7;
+    }
+    #pan24-coa-root .coa-art-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+    #pan24-coa-root .coa-art-placeholder {
+      text-align: center;
+      color: #847D72;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Spec Rows */
+    #pan24-coa-root .coa-specs {
+      width: 100%;
+      border-top: 1px solid #CFC8BA;
+      border-bottom: 1px solid #CFC8BA;
+    }
+    #pan24-coa-root .coa-spec-row {
+      display: grid;
+      grid-template-columns: 28% 1fr;
+      padding: 6px 2px;
+      border-bottom: 1px solid #ECE8DF;
+      gap: 10px;
+      align-items: baseline;
+    }
+    #pan24-coa-root .coa-spec-row:last-child { border-bottom: 0; }
+    #pan24-coa-root .coa-spec-k {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #6B655B;
+      letter-spacing: 0.04em;
+    }
+    #pan24-coa-root .coa-spec-v {
+      font-size: 13px;
+      font-weight: 600;
+      color: #18181B;
+      word-break: keep-all;
+    }
+    #pan24-coa-root .coa-spec-v.is-empty {
+      color: #A8A297;
+      font-weight: 500;
+    }
+
+    /* Statement */
+    #pan24-coa-root .coa-statement {
+      margin: 2.8% 0 0;
+      text-align: center;
+    }
+    #pan24-coa-root .coa-statement p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #2A2723;
+      word-break: keep-all;
+    }
+    #pan24-coa-root .coa-statement .coa-legal {
+      margin-top: 6px;
+      font-size: 10.2px;
+      color: #6B655B;
+      line-height: 1.5;
+    }
+
+    /* Footer Signature Block */
+    #pan24-coa-root .coa-foot {
+      margin-top: 3%;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+      align-items: end;
+    }
+    #pan24-coa-root .coa-foot-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #pan24-coa-root .coa-sig-line {
+      height: 36px;
+      border-bottom: 1px solid #3A3631;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 3px;
+      position: relative;
+    }
+    #pan24-coa-root .coa-sig-img {
+      max-height: 44px;
+      max-width: 110px;
+      object-fit: contain;
+      position: absolute;
+      right: 4px;
+      bottom: 2px;
+      mix-blend-mode: multiply;
+    }
+    #pan24-coa-root .coa-sig-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #18181B;
+    }
+    #pan24-coa-root .coa-sig-label {
+      font-size: 10.5px;
+      color: #6B655B;
+    }
+    #pan24-coa-root .coa-credit {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 9.5px;
+      color: #8A8377;
+      letter-spacing: 0.06em;
+    }
+    #pan24-coa-root .coa-credit.is-hidden { display: none; }
+
+    /* Pan24 Subtle CTA Below Paper (Screen Only) */
+    #pan24-coa-root .p24-cta-card {
+      width: 100%;
+      max-width: 660px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    #pan24-coa-root .p24-cta-card strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    #pan24-coa-root .p24-cta-card span {
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+    #pan24-coa-root .p24-cta-link {
+      text-decoration: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    #pan24-coa-root .p24-cta-link:hover { background: #2D2D32; }
+
+    /* ---------- SEO Guide Section Below Tool ---------- */
+    #pan24-coa-root .p24-guide {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      border-top: 1px solid var(--line);
+    }
+    #pan24-coa-root .p24-guide h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    #pan24-coa-root .p24-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    #pan24-coa-root .p24-guide-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    #pan24-coa-root .p24-guide-item h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    #pan24-coa-root .p24-guide-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.55;
+    }
+
+    #pan24-coa-root .is-hidden { display: none !important; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      #pan24-coa-root .p24-free-badge { display: none; }
+      #pan24-coa-root .p24-intro { padding: 14px 16px 6px; }
+      #pan24-coa-root .p24-intro h1 { font-size: 20px; }
+      #pan24-coa-root .p24-mobile-switch { display: block; }
+      #pan24-coa-root .p24-workspace {
+        grid-template-columns: 1fr;
+        padding: 12px 16px 32px;
+        gap: 16px;
+      }
+      #pan24-coa-root .p24-preview-col { position: static; }
+      #pan24-coa-root .p24-desk { padding: 14px 10px; border-radius: 12px; }
+      #pan24-coa-root .coa-sheet { box-shadow: 0 8px 24px rgba(24, 24, 27, 0.12); }
+      #pan24-coa-root .p24-workspace[data-mobile-view="edit"] .p24-preview-col { display: none; }
+      #pan24-coa-root .p24-workspace[data-mobile-view="preview"] .p24-editor { display: none; }
+      #pan24-coa-root .p24-guide-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- Print: Pixel-Perfect Full A4 ---------- */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm;
+        height: 297mm;
+      }
+      #pan24-coa-root .p24-topbar, #pan24-coa-root .p24-intro, #pan24-coa-root .p24-mobile-switch, #pan24-coa-root .p24-editor, #pan24-coa-root .p24-desk-meta, #pan24-coa-root .p24-cta-card, #pan24-coa-root .p24-guide {
+        display: none !important;
+      }
+      #pan24-coa-root .p24-workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      #pan24-coa-root .p24-preview-col {
+        position: static !important;
+        display: block !important;
+      }
+      #pan24-coa-root .p24-desk {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #pan24-coa-root .coa-viewport {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+      }
+      #pan24-coa-root .coa-sheet {
+        position: static !important;
+        transform: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        box-shadow: none !important;
+        padding: 12mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #pan24-coa-root .coa-frame {
+        padding: 12mm 14mm !important;
+      }
+      #pan24-coa-root .coa-doc-row { font-size: 9.5pt !important; }
+      #pan24-coa-root .coa-title-main { font-size: 20pt !important; }
+      #pan24-coa-root .coa-sheet[data-theme="serif"] .coa-title-main { font-size: 26pt !important; }
+      #pan24-coa-root .coa-title-sub { font-size: 11.5pt !important; }
+      #pan24-coa-root .coa-spec-row { padding: 7pt 2pt !important; }
+      #pan24-coa-root .coa-spec-k { font-size: 10pt !important; }
+      #pan24-coa-root .coa-spec-v { font-size: 11pt !important; }
+      #pan24-coa-root .coa-statement p { font-size: 10.5pt !important; }
+      #pan24-coa-root .coa-statement .coa-legal { font-size: 8.5pt !important; }
+      #pan24-coa-root .coa-sig-text { font-size: 10.5pt !important; }
+      #pan24-coa-root .coa-sig-label { font-size: 8.5pt !important; }
+      #pan24-coa-root .coa-credit { font-size: 7.5pt !important; }
+    }
+  
+    /* ---------- Print isolation: hide imweb chrome (GNB/footer/channel talk) on /coa ---------- */
+    @media print {
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        overflow: hidden !important;
+        background: #FFFFFF !important;
+      }
+      #doz_header_wrap, #doz_header, #doz_footer_wrap, #doz_footer,
+      #ch-plugin, .ch-plugin, #ch-plugin-launcher, #ch-plugin-entry, #ch-plugin-messenger,
+      #ch-plugin-trial, #ch-plugin-follower, #ch-plugin-desk,
+      iframe[id^="ch-"], iframe[title*="channel" i], iframe[title*="채널톡"],
+      [id^="ch-plugin"], [class^="ch-plugin"], [class*=" ch-plugin"],
+      .site-alarm-head, ._setting_header, .design_outside_btn, [data-agent-editor] {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        overflow: hidden !important;
+      }
+      .doz_sys, .page_ready, main, #doz_body, #doz_wrap, .doz_row, .col-dz,
+      [doz_type="row"], [doz_type="grid"], [doz_type="widget"], ._widget_data,
+      .doz_sys > section, .doz_sys main > section {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        border: 0 !important;
+        background: transparent !important;
+      }
+    }
+</style>
+<div id="pan24-coa-root" class="pan24-coa-root">
+
+  <div class="p24-topbar" role="region" aria-label="작품 보증서 스튜디오 도구 모음">
+    <div class="p24-topbar-inner">
+      <div class="p24-brand">
+        <span class="p24-tool-title" id="uiToolTitle">작품 보증서 스튜디오</span>
+        <span class="p24-free-badge" id="uiFreeBadge">무료 · 서버 저장 없음</span>
+      </div>
+      <div class="p24-top-actions">
+        <button type="button" class="p24-chip-btn" id="btnSample">예시 채우기</button>
+        <button type="button" class="p24-chip-btn" id="btnReset">새로 쓰기</button>
+        <button type="button" class="p24-chip-btn" id="btnLang" aria-label="언어 전환">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="p24-intro">
+    <div>
+      <h1 id="uiHeroTitle">작품 보증서, 1분 만에 깔끔한 A4로 완성하세요</h1>
+      <p id="uiHeroDesc">원화·에디션·전시용 보증서를 실시간으로 보면서 작성하고, PDF 인쇄와 고해상도 PNG로 바로 저장할 수 있습니다.</p>
+    </div>
+    <div class="p24-privacy-pill" id="uiPrivacyPill">🔒 사진·작품 정보는 내 기기에서만 처리됩니다</div>
+  </section>
+
+  <div class="p24-mobile-switch" role="tablist" aria-label="화면 전환">
+    <div class="p24-mobile-switch-inner">
+      <button type="button" id="mTabEdit" class="is-active" role="tab" aria-selected="true">작성하기</button>
+      <button type="button" id="mTabPreview" role="tab" aria-selected="false">보증서 미리보기</button>
+    </div>
+  </div>
+
+  <div class="p24-workspace" id="workspace" data-mobile-view="edit">
+    <!-- Left Editor -->
+    <aside class="p24-editor" aria-label="보증서 입력 항목">
+      <div class="p24-sec">
+        <div class="p24-sec-head">
+          <span class="p24-sec-title" id="lblMode">1. 양식 선택</span>
+          <span class="p24-sec-hint" id="lblModeHint">용도에 맞게 문구가 자동 전환돼요</span>
+        </div>
+        <div class="p24-tabs" role="tablist">
+          <button type="button" class="p24-tab is-active" data-mode="original" id="tabOriginal">원화·회화</button>
+          <button type="button" class="p24-tab" data-mode="edition" id="tabEdition">사진·에디션</button>
+          <button type="button" class="p24-tab" data-mode="exhibition" id="tabExhibition">전시·위탁</button>
+        </div>
+      </div>
+
+      <div class="p24-sec">
+        <div class="p24-sec-head">
+          <span class="p24-sec-title" id="lblTheme">2. 디자인 스타일</span>
+        </div>
+        <div class="p24-themes">
+          <button type="button" class="p24-theme-btn is-active" data-theme="ivory">
+            <span class="p24-swatch p24-swatch--ivory"></span>
+            <span id="thIvory">아이보리</span>
+          </button>
+          <button type="button" class="p24-theme-btn" data-theme="noir">
+            <span class="p24-swatch p24-swatch--noir"></span>
+            <span id="thNoir">갤러리 블랙</span>
+          </button>
+          <button type="button" class="p24-theme-btn" data-theme="serif">
+            <span class="p24-swatch p24-swatch--serif"></span>
+            <span id="thSerif">파인아트</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p24-sec">
+        <div class="p24-sec-head">
+          <span class="p24-sec-title" id="lblPhoto">3. 작품 사진</span>
+          <button type="button" class="p24-link-btn is-danger is-hidden" id="btnRemovePhoto">사진 삭제</button>
+        </div>
+        <div class="p24-drop" id="photoDrop" tabindex="0" role="button" aria-label="작품 사진 업로드">
+          <div class="p24-drop-thumb" id="photoThumb">+</div>
+          <div class="p24-drop-copy">
+            <strong id="dropTitle">클릭하거나 사진을 끌어다 놓으세요</strong>
+            <span id="dropSub">JPG · PNG · WebP (원본 비율 유지)</span>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div class="p24-sec">
+        <div class="p24-sec-head">
+          <span class="p24-sec-title" id="lblInfo">4. 작품 정보</span>
+        </div>
+        <div class="p24-grid-2">
+          <div class="p24-field">
+            <label for="fDocNo" id="lDocNo">보증서 번호</label>
+            <input id="fDocNo" type="text" placeholder="COA-2026-001" />
+          </div>
+          <div class="p24-field">
+            <label for="fYear" id="lYear">제작연도</label>
+            <input id="fYear" type="text" placeholder="2026" />
+          </div>
+        </div>
+        <div class="p24-field">
+          <label for="fTitle" id="lTitle">작품명</label>
+          <input id="fTitle" type="text" placeholder="예: 고요한 아침" />
+        </div>
+        <div class="p24-grid-2">
+          <div class="p24-field">
+            <label for="fArtist" id="lArtist">작가명</label>
+            <input id="fArtist" type="text" placeholder="예: 홍길동" />
+          </div>
+          <div class="p24-field">
+            <label for="fSize" id="lSize">작품 크기</label>
+            <input id="fSize" type="text" placeholder="예: 53 × 45.5 cm" />
+          </div>
+        </div>
+        <div class="p24-field">
+          <label for="fMedium" id="lMedium">재료 · 기법</label>
+          <input id="fMedium" type="text" placeholder="예: 캔버스에 아크릴 / 수채화" />
+        </div>
+
+        <!-- Mode: Edition -->
+        <div id="secEdition" class="is-hidden" style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+          <div class="p24-grid-2">
+            <div class="p24-field">
+              <label for="fEdNo" id="lEdNo">에디션 번호</label>
+              <input id="fEdNo" type="text" placeholder="예: 3 / 30" />
+            </div>
+            <div class="p24-field">
+              <label for="fEdType" id="lEdType">에디션 구분</label>
+              <select id="fEdType">
+                <option value="regular">정규 에디션 (Edition)</option>
+                <option value="ap">작가 보관용 (AP)</option>
+                <option value="pp">프린터 보관용 (PP)</option>
+              </select>
+            </div>
+          </div>
+          <div class="p24-field">
+            <label for="fPaper" id="lPaper">출력 방식 · 용지</label>
+            <input id="fPaper" type="text" placeholder="예: 아카이벌 피그먼트 프린트 · 하네뮬레 포토래그 308g" />
+          </div>
+        </div>
+
+        <!-- Mode: Exhibition -->
+        <div id="secExhibition" class="is-hidden" style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+          <div class="p24-field">
+            <label for="fExTitle" id="lExTitle">전시명</label>
+            <input id="fExTitle" type="text" placeholder="예: 2026 겨울 기획전" />
+          </div>
+          <div class="p24-grid-2">
+            <div class="p24-field">
+              <label for="fExDate" id="lExDate">전시 기간</label>
+              <input id="fExDate" type="text" placeholder="예: 2026.12.01 ~ 12.31" />
+            </div>
+            <div class="p24-field">
+              <label for="fExVenue" id="lExVenue">전시장 · 갤러리</label>
+              <input id="fExVenue" type="text" placeholder="예: 인사동 OO갤러리" />
+            </div>
+          </div>
+          <div class="p24-field">
+            <label for="fOwner" id="lOwner">소장처 · 수령인 (선택)</label>
+            <input id="fOwner" type="text" placeholder="예: 김OO 님" />
+          </div>
+        </div>
+
+        <div class="p24-field">
+          <label for="fFrame" id="lFrame">액자 · 표구 사양 (선택)</label>
+          <input id="fFrame" type="text" placeholder="예: 월넛 원목 관액자 · 저반사 아크릴" />
+        </div>
+      </div>
+
+      <div class="p24-sec">
+        <div class="p24-sec-head">
+          <span class="p24-sec-title" id="lblIssue">5. 발행 · 서명 정보</span>
+        </div>
+        <div class="p24-grid-2">
+          <div class="p24-field">
+            <label for="fDate" id="lDate">발행일</label>
+            <input id="fDate" type="date" />
+          </div>
+          <div class="p24-field">
+            <label for="fIssuer" id="lIssuer">발행처 · 서명자 (선택)</label>
+            <input id="fIssuer" type="text" placeholder="미입력 시 작가명" />
+          </div>
+        </div>
+        <div class="p24-field">
+          <label for="fContact" id="lContact">연락처 · 이메일 (선택)</label>
+          <input id="fContact" type="text" placeholder="예: artist@email.com / @instagram" />
+        </div>
+        <div class="p24-field">
+          <label id="lSeal">직인 · 전자 서명 이미지 (선택)</label>
+          <div class="p24-seal-row">
+            <button type="button" class="p24-chip-btn" id="btnSealUpload">서명·직인 파일 넣기</button>
+            <img id="sealPreviewThumb" class="p24-seal-preview" alt="서명 미리보기" />
+            <button type="button" class="p24-link-btn is-danger is-hidden" id="btnSealRemove">삭제</button>
+            <input type="file" id="sealInput" accept="image/*" hidden />
+          </div>
+        </div>
+        <label class="p24-check">
+          <input type="checkbox" id="fHideCredit" />
+          <span id="lHideCredit">인쇄·이미지 저장 시 하단 'PAN24' 제작 표기 숨기기</span>
+        </label>
+      </div>
+
+      <div class="p24-actions">
+        <button type="button" class="p24-btn p24-btn--primary" id="btnSavePng">PNG 이미지 저장</button>
+        <button type="button" class="p24-btn p24-btn--dark" id="btnPrintPdf">PDF 저장 · 인쇄</button>
+      </div>
+      <div class="p24-status-note" id="statusNote">A4 (210×297mm) 규격에 맞춰 출력됩니다.</div>
+    </aside>
+
+    <!-- Right Preview -->
+    <section class="p24-preview-col" aria-label="실시간 보증서 미리보기">
+      <div class="p24-desk">
+        <div class="p24-desk-meta">
+          <span id="previewMetaLeft">실시간 A4 미리보기 (210 × 297 mm)</span>
+          <span id="previewMetaRight">아이보리 · 원화·회화</span>
+        </div>
+
+        <div class="coa-viewport" id="coaViewport">
+        <article class="coa-sheet" id="coaSheet" data-theme="ivory">
+          <div class="coa-frame">
+            <div>
+              <div class="coa-doc-row">
+                <span id="pDocNo">NO. COA-2026-001</span>
+                <span id="pTypeTag">ORIGINAL ARTWORK</span>
+              </div>
+              <header class="coa-head">
+                <h2 class="coa-title-main" id="pMainTitle">CERTIFICATE OF AUTHENTICITY</h2>
+                <p class="coa-title-sub" id="pSubTitle">작품 진품 보증서</p>
+                <div class="coa-rule"></div>
+              </header>
+            </div>
+
+            <div class="coa-art-wrap" id="pArtWrap">
+              <div class="coa-art-placeholder" id="pArtPlaceholder">
+                작품 사진을 업로드하면<br />이 자리에 비율 그대로 배치됩니다.
+              </div>
+              <img id="pArtImg" alt="작품 이미지" class="is-hidden" />
+            </div>
+
+            <div>
+              <div class="coa-specs" id="pSpecs"></div>
+
+              <div class="coa-statement">
+                <p id="pStatement"></p>
+                <p class="coa-legal" id="pLegal"></p>
+              </div>
+            </div>
+
+            <div>
+              <div class="coa-foot">
+                <div class="coa-foot-col">
+                  <div class="coa-sig-line">
+                    <span class="coa-sig-text" id="pIssueDate">2026. 12. 30.</span>
+                  </div>
+                  <span class="coa-sig-label" id="pDateLabel">발행일</span>
+                </div>
+                <div class="coa-foot-col">
+                  <div class="coa-sig-line">
+                    <span class="coa-sig-text" id="pIssuerName">작가 / 발행처</span>
+                    <img id="pSealImg" class="coa-sig-img is-hidden" alt="서명 또는 직인" />
+                  </div>
+                  <span class="coa-sig-label" id="pSigLabel">서명 · 직인 (인쇄 후 자필 서명 가능)</span>
+                </div>
+              </div>
+              <div class="coa-credit" id="pContactLine" style="margin-top:8px;font-size:10px;color:#5A5349;letter-spacing:0.02em;"></div>
+              <div class="coa-credit" id="pBrandCredit">Issued via PAN24 Free Studio · pan24.com</div>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <div class="p24-cta-card">
+        <div>
+          <strong id="ctaTitle">이 작품에 어울리는 맞춤 액자 제작이 필요하신가요?</strong>
+          <span id="ctaSub">전시·갤러리 대량 납품부터 개인 소장 원화 액자까지 · 파주 공장직영 판24</span>
+        </div>
+        <a href="https://www.pan24.com" target="_blank" rel="noopener" class="p24-cta-link" id="ctaBtn">맞춤 액자 보기 →</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="p24-guide" aria-label="작품 보증서 안내">
+    <h2>작품 보증서 작성 안내</h2>
+    <div class="p24-guide-grid">
+      <article class="p24-guide-item">
+        <h3>원화·회화 vs 사진·에디션</h3>
+        <p>단 한 점뿐인 원화는 ‘원화·회화’ 양식을, 한정 부수로 찍어내는 판화·사진·아트프린트는 넘버링(No. 3/30)과 인화 용지를 적는 ‘사진·에디션’ 양식을 선택하세요.</p>
+      </article>
+      <article class="p24-guide-item">
+        <h3>전시·위탁 보증서 활용</h3>
+        <p>갤러리 기획전, 아트페어, 소장가 전달 시 전시명·기간·장소와 소장처를 함께 남겨 두면 작품의 이력(프로비넌스) 관리가 훨씬 수월해집니다.</p>
+      </article>
+      <article class="p24-guide-item">
+        <h3>가장 깔끔하게 출력하는 팁</h3>
+        <p>‘PDF 저장 · 인쇄’를 누른 뒤 용지 A4 · 여백 없음 · 배경 그래픽 켜기를 선택하세요. 두꺼운 무광 코튼지나 아르쉬지에 출력한 뒤 자필 서명을 남기면 품격이 살아납니다.</p>
+      </article>
+    </div>
+  </section>
+</div>
+<script type="application/ld+json" id="pan24-coa-ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "판24 작품 보증서 스튜디오", "alternateName": "PAN24 Certificate of Authenticity Studio", "url": "https://www.pan24.com/coa", "applicationCategory": "DesignApplication", "applicationSubCategory": "Certificate of Authenticity Generator", "operatingSystem": "Web", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "description": "원화·회화, 사진·에디션, 전시·위탁용 작품 진품 보증서(Certificate of Authenticity)를 무료로 작성하고 A4 PDF 인쇄·고해상도 PNG로 저장하는 무료 웹 도구. 서버 전송 없음.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@type": "Organization", "name": "판24", "url": "https://www.pan24.com"}}</script>
+<script id="pan24-coa-js">
+    (function () {
+      'use strict';
+
+      const rootEl = document.getElementById('pan24-coa-root');
+      if (!rootEl) return;
+
+
+      const SAMPLE_ART_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E7E1D4"/>
+              <stop offset="55%" stop-color="#F5EFE3"/>
+              <stop offset="100%" stop-color="#DDD1BC"/>
+            </linearGradient>
+            <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2E473B"/>
+              <stop offset="100%" stop-color="#192822"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#sky)"/>
+          <circle cx="565" cy="185" r="76" fill="#C79E5F" opacity="0.88"/>
+          <path d="M0 390 Q210 250 430 365 T800 330 L800 600 L0 600 Z" fill="#5D7466" opacity="0.85"/>
+          <path d="M0 445 Q190 340 390 430 T800 400 L800 600 L0 600 Z" fill="url(#m1)"/>
+          <path d="M0 515 Q260 475 510 510 T800 490 L800 600 L0 600 Z" fill="#131D19"/>
+        </svg>`
+      );
+
+      const I18N = {
+        ko: {
+          toolTitle: '작품 보증서 스튜디오',
+          freeBadge: '무료 · 서버 저장 없음',
+          sample: '예시 채우기',
+          reset: '새로 쓰기',
+          langBtn: 'EN',
+          heroTitle: '작품 보증서, 1분 만에 깔끔한 A4로 완성하세요',
+          heroDesc: '원화·에디션·전시용 보증서를 실시간으로 보면서 작성하고, PDF 인쇄와 고해상도 PNG로 바로 저장할 수 있습니다.',
+          privacy: '🔒 사진·작품 정보는 내 기기에서만 처리됩니다',
+          mEdit: '작성하기',
+          mPreview: '보증서 미리보기',
+          lblMode: '1. 양식 선택',
+          lblModeHint: '용도에 맞게 문구가 자동 전환돼요',
+          modes: { original: '원화·회화', edition: '사진·에디션', exhibition: '전시·위탁' },
+          lblTheme: '2. 디자인 스타일',
+          themes: { ivory: '아이보리', noir: '갤러리 블랙', serif: '파인아트' },
+          lblPhoto: '3. 작품 사진',
+          removePhoto: '사진 삭제',
+          dropTitle: '클릭하거나 사진을 끌어다 놓으세요',
+          dropSub: 'JPG · PNG · WebP (원본 비율 유지)',
+          artPlaceholder: '작품 사진을 업로드하면\n이 자리에 비율 그대로 배치됩니다.',
+          lblInfo: '4. 작품 정보',
+          lDocNo: '보증서 번호', lYear: '제작연도', lTitle: '작품명', lArtist: '작가명',
+          lSize: '작품 크기', lMedium: '재료 · 기법',
+          lEdNo: '에디션 번호', lEdType: '에디션 구분', lPaper: '출력 방식 · 용지',
+          lExTitle: '전시명', lExDate: '전시 기간', lExVenue: '전시장 · 갤러리', lOwner: '소장처 · 수령인 (선택)',
+          lFrame: '액자 · 표구 사양 (선택)',
+          lblIssue: '5. 발행 · 서명 정보',
+          lDate: '발행일', lIssuer: '발행처 · 서명자 (선택)', lContact: '연락처 · 이메일 (선택)',
+          lSeal: '직인 · 전자 서명 이미지 (선택)',
+          sealBtn: '서명·직인 파일 넣기',
+          removeSeal: '삭제',
+          hideCredit: "인쇄·이미지 저장 시 하단 'PAN24' 제작 표기 숨기기",
+          savePng: 'PNG 이미지 저장',
+          printPdf: 'PDF 저장 · 인쇄',
+          statusDefault: 'A4 (210×297mm) 규격에 맞춰 출력됩니다.',
+          statusPngOk: '고해상도 PNG(A4 200DPI) 저장을 완료했습니다.',
+          statusReset: '새 보증서로 초기화했습니다.',
+          statusSample: '예시 정보를 채웠습니다. 원하는 내용으로 수정해 쓰세요.',
+          previewMetaLeft: '실시간 A4 미리보기 (210 × 297 mm)',
+          docSub: {
+            original: '작품 진품 보증서',
+            edition: '한정 에디션 보증서',
+            exhibition: '전시 출품 · 작품 보증서'
+          },
+          docMain: {
+            original: 'CERTIFICATE OF AUTHENTICITY',
+            edition: 'LIMITED EDITION CERTIFICATE',
+            exhibition: 'EXHIBITION CERTIFICATE'
+          },
+          typeTag: {
+            original: 'ORIGINAL ARTWORK',
+            edition: 'LIMITED EDITION',
+            exhibition: 'EXHIBITION & CONSIGNMENT'
+          },
+          k: {
+            title: '작품명', artist: '작가', year: '제작연도',
+            medium: '재료 · 기법', size: '크기', edition: '에디션',
+            paper: '출력 · 용지', exTitle: '전시명', exDate: '전시 기간',
+            exVenue: '전시장소', owner: '소장처', frame: '액자 사양'
+          },
+          dateLabel: '발행일',
+          sigLabel: '서명 · 직인 (인쇄 후 자필 서명 가능)',
+          issuerFallback: '작가 / 발행처',
+          edTypes: { regular: '정규 에디션', ap: '작가 보관용 (AP)', pp: '프린터 보관용 (PP)' },
+          statement: (d, artist) => {
+            if (d.mode === 'edition') {
+              return `위 작품은 작가 ${artist}의 정규 한정판 에디션으로 제작되었으며, 기재된 번호와 사양이 사실과 다름없음을 보증합니다.`;
+            }
+            if (d.mode === 'exhibition') {
+              return `위 작품은 작가 ${artist}의 진품으로 해당 전시에 출품(또는 위탁)되었으며, 기재된 모든 작품 정보가 사실임을 보증합니다.`;
+            }
+            return `위 작품은 작가 ${artist}가 직접 창작한 유일한 원화 진품이며, 기재된 모든 내역이 사실임을 확인하고 보증합니다.`;
+          },
+          legal: '※ 작품의 소유권 이전과 저작권은 별도이며, 상업적 복제·배포 권한은 저작권자에게 있습니다.',
+          ctaTitle: '이 작품에 어울리는 맞춤 액자 제작이 필요하신가요?',
+          ctaSub: '전시·갤러리 대량 납품부터 개인 소장 원화 액자까지 · 파주 공장직영 판24',
+          ctaBtn: '맞춤 액자 보기 →'
+        },
+        en: {
+          toolTitle: 'Artwork Certificate Studio',
+          freeBadge: 'Free · Client-side only',
+          sample: 'Fill Sample',
+          reset: 'New Sheet',
+          langBtn: 'KR',
+          heroTitle: 'Create a gallery-ready A4 Certificate in a minute',
+          heroDesc: 'Preview original, edition, and exhibition certificates live, then export as crisp A4 PDF or high-res PNG.',
+          privacy: '🔒 Photos & data stay strictly in your browser',
+          mEdit: 'Edit',
+          mPreview: 'Preview',
+          lblMode: '1. Certificate Type',
+          lblModeHint: 'Wording adjusts automatically',
+          modes: { original: 'Original', edition: 'Edition', exhibition: 'Exhibition' },
+          lblTheme: '2. Visual Style',
+          themes: { ivory: 'Ivory', noir: 'Gallery Noir', serif: 'Fine Art' },
+          lblPhoto: '3. Artwork Image',
+          removePhoto: 'Remove',
+          dropTitle: 'Click or drop an artwork photo',
+          dropSub: 'JPG · PNG · WebP (aspect ratio preserved)',
+          artPlaceholder: 'Upload an artwork image\nto display it here with its true proportion.',
+          lblInfo: '4. Artwork Details',
+          lDocNo: 'Certificate No.', lYear: 'Year', lTitle: 'Title', lArtist: 'Artist',
+          lSize: 'Dimensions', lMedium: 'Medium / Technique',
+          lEdNo: 'Edition Number', lEdType: 'Edition Type', lPaper: 'Print / Paper',
+          lExTitle: 'Exhibition Title', lExDate: 'Exhibition Dates', lExVenue: 'Venue / Gallery', lOwner: 'Collector / Recipient (opt.)',
+          lFrame: 'Framing Spec (optional)',
+          lblIssue: '5. Issuance & Signature',
+          lDate: 'Issue Date', lIssuer: 'Issuer / Signatory (opt.)', lContact: 'Contact / Email (opt.)',
+          lSeal: 'Signature / Stamp Image (opt.)',
+          sealBtn: 'Upload Signature / Seal',
+          removeSeal: 'Remove',
+          hideCredit: "Hide 'PAN24' studio line on print & export",
+          savePng: 'Save High-Res PNG',
+          printPdf: 'Print / Save PDF',
+          statusDefault: 'Formatted for standard A4 (210×297mm).',
+          statusPngOk: 'Saved high-resolution PNG (A4 200 DPI).',
+          statusReset: 'Cleared to a blank certificate.',
+          statusSample: 'Sample artwork loaded. Feel free to customize.',
+          previewMetaLeft: 'Live A4 Preview (210 × 297 mm)',
+          docSub: {
+            original: 'Original Artwork Authentication',
+            edition: 'Numbered Edition Authentication',
+            exhibition: 'Exhibition & Consignment Record'
+          },
+          docMain: {
+            original: 'CERTIFICATE OF AUTHENTICITY',
+            edition: 'LIMITED EDITION CERTIFICATE',
+            exhibition: 'EXHIBITION CERTIFICATE'
+          },
+          typeTag: {
+            original: 'ORIGINAL ARTWORK',
+            edition: 'LIMITED EDITION',
+            exhibition: 'EXHIBITION & CONSIGNMENT'
+          },
+          k: {
+            title: 'Title', artist: 'Artist', year: 'Year',
+            medium: 'Medium', size: 'Dimensions', edition: 'Edition',
+            paper: 'Print / Paper', exTitle: 'Exhibition', exDate: 'Dates',
+            exVenue: 'Venue', owner: 'Collector', frame: 'Framing'
+          },
+          dateLabel: 'Date of Issue',
+          sigLabel: 'Authorized Signature / Seal',
+          issuerFallback: 'Artist / Issuer',
+          edTypes: { regular: 'Edition', ap: 'Artist Proof (AP)', pp: 'Printer Proof (PP)' },
+          statement: (d, artist) => {
+            if (d.mode === 'edition') {
+              return `This certifies that the work described above is an authentic numbered edition created by ${artist}, and all edition details recorded herein are true and accurate.`;
+            }
+            if (d.mode === 'exhibition') {
+              return `This certifies that the work described above is an authentic artwork by ${artist}, exhibited or consigned as stated, and all listed records are accurate.`;
+            }
+            return `This certifies that the work described above is a one-of-a-kind original artwork created by ${artist}, and all details recorded herein are true and accurate.`;
+          },
+          legal: 'Note: Transfer of ownership does not transfer copyright. All reproduction rights remain with the artist.',
+          ctaTitle: 'Need custom framing built to museum standards?',
+          ctaSub: 'From solo exhibitions to gallery editions · PAN24 Custom Frame Workshop',
+          ctaBtn: 'Explore PAN24 →'
+        }
+      };
+
+      const today = new Date();
+      const todayIso = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0')
+      ].join('-');
+
+      const state = {
+        lang: 'ko',
+        mode: 'original',
+        theme: 'ivory',
+        photoUrl: '',
+        sealUrl: '',
+        docNo: 'COA-' + today.getFullYear() + '-001',
+        year: String(today.getFullYear()),
+        title: '',
+        artist: '',
+        size: '',
+        medium: '',
+        edNo: '',
+        edType: 'regular',
+        paper: '',
+        exTitle: '',
+        exDate: '',
+        exVenue: '',
+        owner: '',
+        frame: '',
+        date: todayIso,
+        issuer: '',
+        contact: '',
+        hideCredit: false
+      };
+
+      const $ = (id) => rootEl.querySelector('#' + id);
+
+      const els = {
+        workspace: $('workspace'),
+        coaSheet: $('coaSheet'),
+        fDocNo: $('fDocNo'), fYear: $('fYear'), fTitle: $('fTitle'), fArtist: $('fArtist'),
+        fSize: $('fSize'), fMedium: $('fMedium'), fEdNo: $('fEdNo'), fEdType: $('fEdType'),
+        fPaper: $('fPaper'), fExTitle: $('fExTitle'), fExDate: $('fExDate'),
+        fExVenue: $('fExVenue'), fOwner: $('fOwner'), fFrame: $('fFrame'),
+        fDate: $('fDate'), fIssuer: $('fIssuer'), fContact: $('fContact'),
+        fHideCredit: $('fHideCredit'),
+        photoInput: $('photoInput'), photoDrop: $('photoDrop'), photoThumb: $('photoThumb'),
+        btnRemovePhoto: $('btnRemovePhoto'),
+        sealInput: $('sealInput'), btnSealUpload: $('btnSealUpload'),
+        sealPreviewThumb: $('sealPreviewThumb'), btnSealRemove: $('btnSealRemove'),
+        pDocNo: $('pDocNo'), pTypeTag: $('pTypeTag'), pMainTitle: $('pMainTitle'), pSubTitle: $('pSubTitle'),
+        pArtImg: $('pArtImg'), pArtPlaceholder: $('pArtPlaceholder'),
+        pSpecs: $('pSpecs'), pStatement: $('pStatement'), pLegal: $('pLegal'),
+        pIssueDate: $('pIssueDate'), pDateLabel: $('pDateLabel'),
+        pIssuerName: $('pIssuerName'), pSigLabel: $('pSigLabel'), pSealImg: $('pSealImg'),
+        pContactLine: $('pContactLine'), pBrandCredit: $('pBrandCredit'),
+        secEdition: $('secEdition'), secExhibition: $('secExhibition'),
+        statusNote: $('statusNote')
+      };
+
+      function formatDisplayDate(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        if (state.lang === 'en') {
+          const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+          return `${m} ${parseInt(parts[2], 10)}, ${parts[0]}`;
+        }
+        return `${parts[0]}. ${parts[1]}. ${parts[2]}.`;
+      }
+
+      function getSpecRows() {
+        const t = I18N[state.lang].k;
+        const rows = [
+          [t.title, state.title],
+          [t.artist, state.artist],
+          [t.year, state.year],
+          [t.medium, state.medium],
+          [t.size, state.size]
+        ];
+        if (state.mode === 'edition') {
+          const edLabel = I18N[state.lang].edTypes[state.edType] || '';
+          const edVal = state.edNo ? `${state.edNo} (${edLabel})` : '';
+          rows.push([t.edition, edVal]);
+          if (state.paper) rows.push([t.paper, state.paper]);
+        }
+        if (state.mode === 'exhibition') {
+          rows.push([t.exTitle, state.exTitle]);
+          if (state.exDate) rows.push([t.exDate, state.exDate]);
+          if (state.exVenue) rows.push([t.exVenue, state.exVenue]);
+          if (state.owner) rows.push([t.owner, state.owner]);
+        }
+        if (state.frame) {
+          rows.push([t.frame, state.frame]);
+        }
+        return rows;
+      }
+
+      function syncUI() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        $('uiToolTitle').textContent = t.toolTitle;
+        $('uiFreeBadge').textContent = t.freeBadge;
+        $('btnSample').textContent = t.sample;
+        $('btnReset').textContent = t.reset;
+        $('btnLang').textContent = t.langBtn;
+        $('uiHeroTitle').textContent = t.heroTitle;
+        $('uiHeroDesc').textContent = t.heroDesc;
+        $('uiPrivacyPill').textContent = t.privacy;
+        $('mTabEdit').textContent = t.mEdit;
+        $('mTabPreview').textContent = t.mPreview;
+        $('lblMode').textContent = t.lblMode;
+        $('lblModeHint').textContent = t.lblModeHint;
+        $('tabOriginal').textContent = t.modes.original;
+        $('tabEdition').textContent = t.modes.edition;
+        $('tabExhibition').textContent = t.modes.exhibition;
+        $('lblTheme').textContent = t.lblTheme;
+        $('thIvory').textContent = t.themes.ivory;
+        $('thNoir').textContent = t.themes.noir;
+        $('thSerif').textContent = t.themes.serif;
+        $('lblPhoto').textContent = t.lblPhoto;
+        $('btnRemovePhoto').textContent = t.removePhoto;
+        $('dropTitle').textContent = t.dropTitle;
+        $('dropSub').textContent = t.dropSub;
+        $('lblInfo').textContent = t.lblInfo;
+        $('lDocNo').textContent = t.lDocNo;
+        $('lYear').textContent = t.lYear;
+        $('lTitle').textContent = t.lTitle;
+        $('lArtist').textContent = t.lArtist;
+        $('lSize').textContent = t.lSize;
+        $('lMedium').textContent = t.lMedium;
+        $('lEdNo').textContent = t.lEdNo;
+        $('lEdType').textContent = t.lEdType;
+        $('lPaper').textContent = t.lPaper;
+        $('lExTitle').textContent = t.lExTitle;
+        $('lExDate').textContent = t.lExDate;
+        $('lExVenue').textContent = t.lExVenue;
+        $('lOwner').textContent = t.lOwner;
+        $('lFrame').textContent = t.lFrame;
+        $('lblIssue').textContent = t.lblIssue;
+        $('lDate').textContent = t.lDate;
+        $('lIssuer').textContent = t.lIssuer;
+        $('lContact').textContent = t.lContact;
+        $('lSeal').textContent = t.lSeal;
+        $('btnSealUpload').textContent = t.sealBtn;
+        $('btnSealRemove').textContent = t.removeSeal;
+        $('lHideCredit').textContent = t.hideCredit;
+        $('btnSavePng').textContent = t.savePng;
+        $('btnPrintPdf').textContent = t.printPdf;
+        $('previewMetaLeft').textContent = t.previewMetaLeft;
+        $('previewMetaRight').textContent = `${t.themes[state.theme]} · ${t.modes[state.mode]}`;
+        $('ctaTitle').textContent = t.ctaTitle;
+        $('ctaSub').textContent = t.ctaSub;
+        $('ctaBtn').textContent = t.ctaBtn;
+
+        els.secEdition.classList.toggle('is-hidden', state.mode !== 'edition');
+        els.secExhibition.classList.toggle('is-hidden', state.mode !== 'exhibition');
+
+        rootEl.querySelectorAll('.p24-tab').forEach((b) => b.classList.toggle('is-active', b.dataset.mode === state.mode));
+        rootEl.querySelectorAll('.p24-theme-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.theme === state.theme));
+
+        // Sheet render
+        els.coaSheet.setAttribute('data-theme', state.theme);
+        els.pDocNo.textContent = 'NO. ' + (state.docNo.trim() || 'COA-2026-001');
+        els.pTypeTag.textContent = t.typeTag[state.mode];
+        els.pMainTitle.textContent = t.docMain[state.mode];
+        els.pSubTitle.textContent = t.docSub[state.mode];
+
+        if (state.photoUrl) {
+          els.pArtImg.src = state.photoUrl;
+          els.pArtImg.classList.remove('is-hidden');
+          els.pArtPlaceholder.classList.add('is-hidden');
+          els.btnRemovePhoto.classList.remove('is-hidden');
+          els.photoThumb.innerHTML = `<img src="${state.photoUrl}" alt="" />`;
+        } else {
+          els.pArtImg.removeAttribute('src');
+          els.pArtImg.classList.add('is-hidden');
+          els.pArtPlaceholder.classList.remove('is-hidden');
+          els.pArtPlaceholder.innerHTML = t.artPlaceholder.replace('\n', '<br/>');
+          els.btnRemovePhoto.classList.add('is-hidden');
+          els.photoThumb.textContent = '+';
+        }
+
+        // Specs
+        els.pSpecs.innerHTML = '';
+        getSpecRows().forEach(([k, v]) => {
+          const row = document.createElement('div');
+          row.className = 'coa-spec-row';
+          const dk = document.createElement('div');
+          dk.className = 'coa-spec-k';
+          dk.textContent = k;
+          const dv = document.createElement('div');
+          dv.className = 'coa-spec-v' + (v && v.trim() ? '' : ' is-empty');
+          dv.textContent = v && v.trim() ? v : '—';
+          row.append(dk, dv);
+          els.pSpecs.appendChild(row);
+        });
+
+        const artistLabel = state.artist.trim() || (state.lang === 'ko' ? 'OOO' : '[Artist Name]');
+        els.pStatement.textContent = t.statement(state, artistLabel);
+        els.pLegal.textContent = t.legal;
+
+        els.pIssueDate.textContent = formatDisplayDate(state.date);
+        els.pDateLabel.textContent = t.dateLabel;
+        els.pIssuerName.textContent = state.issuer.trim() || state.artist.trim() || t.issuerFallback;
+        els.pSigLabel.textContent = t.sigLabel;
+
+        if (state.sealUrl) {
+          els.pSealImg.src = state.sealUrl;
+          els.pSealImg.classList.remove('is-hidden');
+          els.sealPreviewThumb.src = state.sealUrl;
+          els.sealPreviewThumb.classList.add('is-visible');
+          els.btnSealRemove.classList.remove('is-hidden');
+        } else {
+          els.pSealImg.removeAttribute('src');
+          els.pSealImg.classList.add('is-hidden');
+          els.sealPreviewThumb.removeAttribute('src');
+          els.sealPreviewThumb.classList.remove('is-visible');
+          els.btnSealRemove.classList.add('is-hidden');
+        }
+
+        els.pContactLine.textContent = state.contact.trim();
+        els.pContactLine.classList.toggle('is-hidden', !state.contact.trim());
+        els.pBrandCredit.classList.toggle('is-hidden', state.hideCredit);
+      }
+
+      function pushInputsToForm() {
+        els.fDocNo.value = state.docNo;
+        els.fYear.value = state.year;
+        els.fTitle.value = state.title;
+        els.fArtist.value = state.artist;
+        els.fSize.value = state.size;
+        els.fMedium.value = state.medium;
+        els.fEdNo.value = state.edNo;
+        els.fEdType.value = state.edType;
+        els.fPaper.value = state.paper;
+        els.fExTitle.value = state.exTitle;
+        els.fExDate.value = state.exDate;
+        els.fExVenue.value = state.exVenue;
+        els.fOwner.value = state.owner;
+        els.fFrame.value = state.frame;
+        els.fDate.value = state.date;
+        els.fIssuer.value = state.issuer;
+        els.fContact.value = state.contact;
+        els.fHideCredit.checked = state.hideCredit;
+      }
+
+      function fillSample() {
+        state.photoUrl = SAMPLE_ART_SVG;
+        if (state.lang === 'ko') {
+          state.title = '고요한 능선 II';
+          state.artist = '김서윤';
+          state.year = '2026';
+          state.medium = state.mode === 'edition' ? '아카이벌 피그먼트 프린트' : '리넨 캔버스에 아크릴, 혼합재료';
+          state.size = '53 × 45.5 cm (10호 F)';
+          state.edNo = '3 / 30';
+          state.edType = 'regular';
+          state.paper = '하네뮬레 포토래그 308g (무산성 면지)';
+          state.exTitle = '2026 겨울 기획전 · 빛의 여백';
+          state.exDate = '2026.12.10 ~ 2027.01.10';
+          state.exVenue = '인사동 서연갤러리';
+          state.owner = '박지훈 님';
+          state.frame = '월넛 원목 관액자 · 저반사 아크릴';
+          state.issuer = '김서윤 스튜디오';
+          state.contact = 'studio@seoyoon.art · @seoyoon.art';
+        } else {
+          state.title = 'Quiet Ridge II';
+          state.artist = 'Seoyoon Kim';
+          state.year = '2026';
+          state.medium = state.mode === 'edition' ? 'Archival Pigment Print' : 'Acrylic and mixed media on linen';
+          state.size = '53 × 45.5 cm';
+          state.edNo = '3 / 30';
+          state.edType = 'regular';
+          state.paper = 'Hahnemühle Photo Rag 308gsm';
+          state.exTitle = 'Winter Group Show: Stillness';
+          state.exDate = 'Dec 10, 2026 – Jan 10, 2027';
+          state.exVenue = 'Gallery Seoyeon, Seoul';
+          state.owner = 'Private Collection';
+          state.frame = 'Walnut Float Frame · Anti-reflective Acrylic';
+          state.issuer = 'Seoyoon Kim Studio';
+          state.contact = 'studio@seoyoon.art · @seoyoon.art';
+        }
+        pushInputsToForm();
+        syncUI();
+        els.statusNote.textContent = I18N[state.lang].statusSample;
+      }
+
+      function resetAll() {
+        Object.assign(state, {
+          photoUrl: '', sealUrl: '',
+          docNo: 'COA-' + today.getFullYear() + '-001',
+          year: String(today.getFullYear()),
+          title: '', artist: '', size: '', medium: '',
+          edNo: '', edType: 'regular', paper: '',
+          exTitle: '', exDate: '', exVenue: '', owner: '',
+          frame: '', date: todayIso, issuer: '', contact: '', hideCredit: false
+        });
+        pushInputsToForm();
+        syncUI();
+        els.statusNote.textContent = I18N[state.lang].statusReset;
+      }
+
+      // Bind inputs
+      const map = [
+        ['fDocNo', 'docNo'], ['fYear', 'year'], ['fTitle', 'title'], ['fArtist', 'artist'],
+        ['fSize', 'size'], ['fMedium', 'medium'], ['fEdNo', 'edNo'], ['fEdType', 'edType'],
+        ['fPaper', 'paper'], ['fExTitle', 'exTitle'], ['fExDate', 'exDate'],
+        ['fExVenue', 'exVenue'], ['fOwner', 'owner'], ['fFrame', 'frame'],
+        ['fDate', 'date'], ['fIssuer', 'issuer'], ['fContact', 'contact']
+      ];
+      map.forEach(([id, key]) => {
+        const el = $(id);
+        el.addEventListener('input', () => { state[key] = el.value; syncUI(); });
+        el.addEventListener('change', () => { state[key] = el.value; syncUI(); });
+      });
+      els.fHideCredit.addEventListener('change', () => {
+        state.hideCredit = els.fHideCredit.checked;
+        syncUI();
+      });
+
+      rootEl.querySelectorAll('.p24-tab').forEach((btn) => {
+        btn.addEventListener('click', () => { state.mode = btn.dataset.mode; syncUI(); });
+      });
+      rootEl.querySelectorAll('.p24-theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { state.theme = btn.dataset.theme; syncUI(); });
+      });
+
+      $('btnLang').addEventListener('click', () => {
+        state.lang = state.lang === 'ko' ? 'en' : 'ko';
+        syncUI();
+      });
+      $('btnSample').addEventListener('click', fillSample);
+      $('btnReset').addEventListener('click', resetAll);
+
+      // Mobile switcher
+      $('mTabEdit').addEventListener('click', () => {
+        els.workspace.setAttribute('data-mobile-view', 'edit');
+        $('mTabEdit').classList.add('is-active');
+        $('mTabPreview').classList.remove('is-active');
+      });
+      $('mTabPreview').addEventListener('click', () => {
+        els.workspace.setAttribute('data-mobile-view', 'preview');
+        $('mTabPreview').classList.add('is-active');
+        $('mTabEdit').classList.remove('is-active');
+        requestAnimationFrame(fitSheet);
+        setTimeout(fitSheet, 40);
+      });
+
+      // File reader helper
+      function readImageFile(file, cb) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const r = new FileReader();
+        r.onload = (e) => cb(String(e.target.result));
+        r.readAsDataURL(file);
+      }
+
+      els.photoDrop.addEventListener('click', () => els.photoInput.click());
+      els.photoDrop.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); els.photoInput.click(); }
+      });
+      els.photoInput.addEventListener('change', () => {
+        readImageFile(els.photoInput.files[0], (url) => { state.photoUrl = url; syncUI(); });
+      });
+      ['dragenter', 'dragover'].forEach((ev) => els.photoDrop.addEventListener(ev, (e) => {
+        e.preventDefault(); els.photoDrop.classList.add('is-drag');
+      }));
+      ['dragleave', 'drop'].forEach((ev) => els.photoDrop.addEventListener(ev, (e) => {
+        e.preventDefault(); els.photoDrop.classList.remove('is-drag');
+      }));
+      els.photoDrop.addEventListener('drop', (e) => {
+        readImageFile(e.dataTransfer.files[0], (url) => { state.photoUrl = url; syncUI(); });
+      });
+      els.btnRemovePhoto.addEventListener('click', () => {
+        state.photoUrl = ''; els.photoInput.value = ''; syncUI();
+      });
+
+      els.btnSealUpload.addEventListener('click', () => els.sealInput.click());
+      els.sealInput.addEventListener('change', () => {
+        readImageFile(els.sealInput.files[0], (url) => { state.sealUrl = url; syncUI(); });
+      });
+      els.btnSealRemove.addEventListener('click', () => {
+        state.sealUrl = ''; els.sealInput.value = ''; syncUI();
+      });
+
+      // Print / PDF
+      $('btnPrintPdf').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Pure Canvas 2D High-Res A4 PNG Exporter (1654 x 2339 px, ~200 DPI)
+      function loadImg(src) {
+        return new Promise((resolve) => {
+          if (!src) return resolve(null);
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = src;
+        });
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+        const words = text.split(' ');
+        let line = '';
+        const lines = [];
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineH));
+        return lines.length * lineH;
+      }
+
+      $('btnSavePng').addEventListener('click', async () => {
+        const t = I18N[state.lang];
+        const W = 1654, H = 2339;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background & Frame by theme
+        const isSerif = state.theme === 'serif';
+        const isNoir = state.theme === 'noir';
+        const bg = isNoir ? '#FFFFFF' : isSerif ? '#FAF8F2' : '#FCFBF7';
+        const outerStroke = isNoir ? '#18181B' : isSerif ? '#4A453D' : '#B89A60';
+        const innerStroke = isNoir ? '#D4D4D8' : isSerif ? '#B5AEA1' : '#DDD2BC';
+        const accentRule = isNoir ? '#18181B' : isSerif ? '#4A453D' : '#B89A60';
+        const bodyFont = isSerif ? "'Noto Serif KR', Georgia, serif" : "'Pretendard', 'Malgun Gothic', sans-serif";
+        const dispFont = isSerif ? "'Cormorant Garamond', 'Noto Serif KR', Georgia, serif" : bodyFont;
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Frames
+        ctx.strokeStyle = outerStroke;
+        ctx.lineWidth = isNoir ? 6 : 3;
+        ctx.strokeRect(94, 94, W - 188, H - 188);
+        ctx.strokeStyle = innerStroke;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(110, 110, W - 220, H - 220);
+
+        const padX = 196;
+        const innerW = W - padX * 2;
+
+        // Top doc row
+        ctx.fillStyle = '#6B655B';
+        ctx.font = `600 24px ${bodyFont}`;
+        ctx.textAlign = 'left';
+        ctx.fillText('NO. ' + (state.docNo.trim() || 'COA-2026-001'), padX, 200);
+        ctx.textAlign = 'right';
+        ctx.fillText(t.typeTag[state.mode], W - padX, 200);
+
+        // Title
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#18181B';
+        ctx.font = `600 ${isSerif ? 64 : 50}px ${dispFont}`;
+        ctx.fillText(t.docMain[state.mode], W / 2, 290);
+        ctx.fillStyle = '#5A5349';
+        ctx.font = `500 30px ${bodyFont}`;
+        ctx.fillText(t.docSub[state.mode], W / 2, 344);
+
+        ctx.fillStyle = accentRule;
+        ctx.fillRect(W / 2 - 60, 378, 120, 3.5);
+
+        // Artwork box
+        const artX = padX, artY = 436, artW = innerW, artH = 740;
+        ctx.fillStyle = isNoir ? '#FAFAFA' : '#F4F1EA';
+        ctx.fillRect(artX, artY, artW, artH);
+        ctx.strokeStyle = isNoir ? '#E4E4E7' : '#E5E0D5';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(artX, artY, artW, artH);
+
+        const artImg = await loadImg(state.photoUrl);
+        if (artImg) {
+          const maxW = artW - 70, maxH = artH - 70;
+          const r = Math.min(maxW / (artImg.naturalWidth || 800), maxH / (artImg.naturalHeight || 600));
+          const dw = (artImg.naturalWidth || 800) * r;
+          const dh = (artImg.naturalHeight || 600) * r;
+          const dx = artX + (artW - dw) / 2;
+          const dy = artY + (artH - dh) / 2;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.16)';
+          ctx.shadowBlur = 28;
+          ctx.shadowOffsetY = 12;
+          ctx.drawImage(artImg, dx, dy, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = '#847D72';
+          ctx.font = `500 26px ${bodyFont}`;
+          ctx.textAlign = 'center';
+          const ph = t.artPlaceholder.split('\n');
+          ctx.fillText(ph[0] || '', W / 2, artY + artH / 2 - 14);
+          if (ph[1]) ctx.fillText(ph[1], W / 2, artY + artH / 2 + 24);
+        }
+
+        // Specs table
+        const rows = getSpecRows();
+        let ry = 1254;
+        const rowH = rows.length >= 8 ? 60 : 68;
+        ctx.strokeStyle = '#CFC8BA';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padX, ry); ctx.lineTo(W - padX, ry); ctx.stroke();
+
+        rows.forEach(([k, v], i) => {
+          const base = ry + rowH * i;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#6B655B';
+          ctx.font = `600 25px ${bodyFont}`;
+          ctx.fillText(k, padX + 8, base + rowH * 0.64);
+
+          ctx.fillStyle = v && v.trim() ? '#18181B' : '#A8A297';
+          ctx.font = `600 28px ${bodyFont}`;
+          ctx.fillText(v && v.trim() ? v : '—', padX + innerW * 0.28, base + rowH * 0.64);
+
+          ctx.strokeStyle = i === rows.length - 1 ? '#CFC8BA' : '#ECE8DF';
+          ctx.lineWidth = i === rows.length - 1 ? 2 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo(padX, base + rowH);
+          ctx.lineTo(W - padX, base + rowH);
+          ctx.stroke();
+        });
+
+        // Statement
+        const stY = Math.max(ry + rows.length * rowH + 64, 1730);
+        const artistLabel = state.artist.trim() || (state.lang === 'ko' ? 'OOO' : '[Artist Name]');
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#2A2723';
+        ctx.font = `500 27px ${bodyFont}`;
+        const used = wrapCanvasText(ctx, t.statement(state, artistLabel), W / 2, stY, innerW - 40, 44);
+        ctx.fillStyle = '#6B655B';
+        ctx.font = `500 21px ${bodyFont}`;
+        wrapCanvasText(ctx, t.legal, W / 2, stY + used + 20, innerW - 60, 32);
+
+        // Signatures
+        const sigY = 2040;
+        const leftW = innerW * 0.43;
+        const rightX = padX + innerW * 0.50;
+        const rightW = innerW * 0.50;
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#18181B';
+        ctx.font = `600 27px ${bodyFont}`;
+        ctx.fillText(formatDisplayDate(state.date), padX, sigY - 16);
+        ctx.strokeStyle = '#3A3631';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padX, sigY); ctx.lineTo(padX + leftW, sigY); ctx.stroke();
+        ctx.fillStyle = '#6B655B';
+        ctx.font = `500 21px ${bodyFont}`;
+        ctx.fillText(t.dateLabel, padX, sigY + 34);
+
+        ctx.fillStyle = '#18181B';
+        ctx.font = `600 27px ${bodyFont}`;
+        ctx.fillText(state.issuer.trim() || state.artist.trim() || t.issuerFallback, rightX, sigY - 16);
+        ctx.strokeStyle = '#3A3631';
+        ctx.beginPath(); ctx.moveTo(rightX, sigY); ctx.lineTo(rightX + rightW, sigY); ctx.stroke();
+        ctx.fillStyle = '#6B655B';
+        ctx.font = `500 21px ${bodyFont}`;
+        ctx.fillText(t.sigLabel, rightX, sigY + 34);
+
+        const sealImg = await loadImg(state.sealUrl);
+        if (sealImg) {
+          const sr = Math.min(220 / (sealImg.naturalWidth || 220), 96 / (sealImg.naturalHeight || 96));
+          const sw = (sealImg.naturalWidth || 220) * sr;
+          const sh = (sealImg.naturalHeight || 96) * sr;
+          ctx.drawImage(sealImg, rightX + rightW - sw - 8, sigY - sh - 6, sw, sh);
+        }
+
+        // Contact & credit
+        ctx.textAlign = 'center';
+        if (state.contact.trim()) {
+          ctx.fillStyle = '#5A5349';
+          ctx.font = `500 22px ${bodyFont}`;
+          ctx.fillText(state.contact.trim(), W / 2, 2138);
+        }
+        if (!state.hideCredit) {
+          ctx.fillStyle = '#8A8377';
+          ctx.font = `500 19px ${bodyFont}`;
+          ctx.fillText('Issued via PAN24 Free Studio · pan24.com', W / 2, 2184);
+        }
+
+        try {
+          const safeName = (state.title.trim() || 'artwork').replace(/[\\/:*?"<>|]+/g, '_');
+          const link = document.createElement('a');
+          link.download = `PAN24_COA_${safeName}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          els.statusNote.textContent = t.statusPngOk;
+        } catch (err) {
+          els.statusNote.textContent = state.lang === 'ko'
+            ? '이미지 저장 중 브라우저 제한이 발생했습니다. PDF 저장·인쇄를 이용해 주세요.'
+            : 'Export blocked by browser policy. Please use Print / Save PDF.';
+        }
+      });
+
+
+      // ---------- Host page integration (imweb) ----------
+      // Fonts: add Google Fonts (Cormorant Garamond / Noto Serif KR) once; add Pretendard only if the page lacks it.
+      (function ensureFonts() {
+        try {
+          const head = document.head;
+          if (!document.querySelector('link[href*="fonts.googleapis.com/css2"][href*="Cormorant"]')) {
+            const gf = document.createElement('link');
+            gf.rel = 'stylesheet';
+            gf.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap';
+            head.appendChild(gf);
+          }
+          let hasPretendard = false;
+          document.querySelectorAll('link[href]').forEach(function (l) {
+            if (/pretendard/i.test(l.getAttribute('href') || '')) hasPretendard = true;
+          });
+          if (!hasPretendard && document.fonts) {
+            try {
+              document.fonts.forEach(function (ff) { if (/pretendard/i.test(ff.family || '')) hasPretendard = true; });
+            } catch (e) {}
+          }
+          if (!hasPretendard) {
+            const pf = document.createElement('link');
+            pf.rel = 'stylesheet';
+            pf.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';
+            head.appendChild(pf);
+          }
+        } catch (e) {}
+      })();
+
+      // Sticky slim toolbar sits just under the imweb fixed GNB when present (offset synced to host header).
+      function syncStickyTop() {
+        let h = 0;
+        try {
+          const hs = [document.getElementById('doz_header_wrap'), document.getElementById('doz_header')];
+          hs.forEach(function (el) {
+            if (!el) return;
+            const cs = getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            if ((cs.position === 'fixed' || cs.position === 'sticky') && r.height > 0 && r.height < 200) {
+              h = Math.max(h, Math.round(r.height));
+            }
+          });
+        } catch (e) {}
+        document.documentElement.style.setProperty('--p24-coa-sticky-top', h + 'px');
+      }
+      syncStickyTop();
+      window.addEventListener('resize', syncStickyTop);
+      window.addEventListener('scroll', syncStickyTop, { passive: true });
+
+      // Pixel-perfect A4 scale inside responsive viewport (prevents mobile shift/overflow)
+      const coaViewport = $('coaViewport');
+      function fitSheet() {
+        if (!coaViewport || !els.coaSheet) return;
+        const w = coaViewport.clientWidth;
+        if (!w) return;
+        const scale = Math.min(1, w / 660);
+        els.coaSheet.style.transform = `scale(${scale})`;
+        coaViewport.style.height = Math.ceil(934 * scale) + 'px';
+      }
+      window.addEventListener('resize', fitSheet);
+      if (typeof ResizeObserver !== 'undefined' && coaViewport) {
+        new ResizeObserver(fitSheet).observe(coaViewport);
+      }
+
+      // Start with a tasteful sample pre-loaded so first impression shines immediately!
+      fillSample();
+      fitSheet();
+      setTimeout(fitSheet, 60);
+    })();
+  </script>
