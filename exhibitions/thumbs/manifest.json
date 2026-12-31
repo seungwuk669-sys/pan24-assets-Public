@@ -1,0 +1,287 @@
+{
+ "generated_for": "pan24.com/exhibitions v3",
+ "format": "WebP",
+ "size": [
+  440,
+  550
+ ],
+ "quality": 84,
+ "count": 11,
+ "items": [
+  {
+   "id": "01_botticelli",
+   "file": "thumbs/01_botticelli.webp",
+   "source": "01_botticelli/botticelli_adoration_of_the_magi_uffizi_commons.jpg",
+   "crop": [
+    401,
+    0,
+    1653,
+    1565
+   ],
+   "source_size": [
+    1920,
+    1565
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 60500,
+   "sha256": "a5a6dde749fca96c",
+   "license": "Public domain",
+   "artist": "Sandro Botticelli",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Botticelli_-_Adoration_of_the_Magi_(Zanobi_Altar)_-_Uffizi.jpg",
+   "crop_note": "중심(성모자·동방박사) 4:5 세로 크롭"
+  },
+  {
+   "id": "02_monet",
+   "file": "thumbs/02_monet.webp",
+   "source": "02_monet_to_mondrian/monet_poppy_field_1881_boijmans_commons.jpg",
+   "crop": [
+    744,
+    0,
+    1867,
+    1404
+   ],
+   "source_size": [
+    1920,
+    1404
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 54842,
+   "sha256": "991acd36a5e8e4ab",
+   "license": "Public domain",
+   "artist": "Claude Monet",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Poppy_Field_-_Google_Art_Project_(430231).jpg",
+   "crop_note": "나무·양귀비 들판 중심 크롭"
+  },
+  {
+   "id": "03_ddp",
+   "file": "thumbs/03_ddp.webp",
+   "source": "03_giwon_ddp/ddp_exterior_night_panorama_commons_ccby2.jpg",
+   "crop": [
+    819,
+    0,
+    1331,
+    640
+   ],
+   "source_size": [
+    1920,
+    640
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 43724,
+   "sha256": "2ad91edd7661d2c7",
+   "license": "CC BY 2.0",
+   "artist": "Eugene Lim",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg",
+   "crop_note": "DDP 둥근 본체 중심 크롭(파노라마 1920×640)"
+  },
+  {
+   "id": "06_sema",
+   "file": "thumbs/06_sema.webp",
+   "source": "06_song_sema/sema_seosomun_exterior_2014_commons_ccby4.jpg",
+   "crop": [
+    352,
+    0,
+    1206,
+    1067
+   ],
+   "source_size": [
+    1600,
+    1067
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 41668,
+   "sha256": "00d567c44943cb1a",
+   "license": "CC BY 4.0",
+   "artist": "Seoul Institute",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Seoul_Museum_of_Art_(2014).jpg",
+   "crop_note": "정면 현관·중앙부 중심 크롭"
+  },
+  {
+   "id": "08_whiteblock",
+   "file": "thumbs/08_whiteblock.webp",
+   "source": "08_whiteblock_heyri/whiteblock_art_center_sign_commons_ccbysa2.jpg",
+   "crop": [
+    710,
+    0,
+    1516,
+    1008
+   ],
+   "source_size": [
+    1920,
+    1008
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 38502,
+   "sha256": "095635bff0a72e03",
+   "license": "CC BY-SA 2.0",
+   "artist": "Republic of Korea from Seoul, Republic of Korea",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Heyri_Artvalley_09_(31970608331).jpg",
+   "crop_note": "WHITE BLOCK ART CENTER 간판 중심 크롭"
+  },
+  {
+   "id": "09_aram",
+   "file": "thumbs/09_aram.webp",
+   "source": "09_aram/aram_art_gallery_exterior_commons_ccbysa3.jpg",
+   "crop": [
+    485,
+    230,
+    1453,
+    1440
+   ],
+   "source_size": [
+    1920,
+    1440
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 46622,
+   "sha256": "63c7283499923829",
+   "license": "CC BY-SA 3.0",
+   "artist": "hyolee2",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Aram_Art_Gallery.JPG",
+   "crop_note": "건물·전시 배너 중심, 위쪽 하늘 덜어내는 크롭"
+  },
+  {
+   "id": "10_sac",
+   "file": "thumbs/10_sac.webp",
+   "source": "01_botticelli/venue_seoul_arts_center_12_commons.jpg",
+   "crop": [
+    768,
+    0,
+    1920,
+    1440
+   ],
+   "source_size": [
+    1920,
+    1440
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 35274,
+   "sha256": "9139519a91317be1",
+   "license": "CC BY-SA 3.0",
+   "artist": "User:Piotrus",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Seoul_Arts_Center_12.JPG",
+   "crop_note": "예술의전당 유리 건물·배너 중심(오른쪽) 크롭"
+  },
+  {
+   "id": "11_mmca_seoul",
+   "file": "thumbs/11_mmca_seoul.webp",
+   "source": "11_seodo_mmca/mmca_seoul_facade_commons_ccby4.jpg",
+   "crop": [
+    730,
+    0,
+    1584,
+    1067
+   ],
+   "source_size": [
+    1600,
+    1067
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 31306,
+   "sha256": "56b3563d0c9e1d6b",
+   "license": "CC BY 4.0",
+   "artist": "서울연구원",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:MMCA_Seoul.jpg",
+   "crop_note": "건물 입구·MMCA 서울 세로 간판 우측 끝까지 포함"
+  },
+  {
+   "id": "12_mmca_deoksugung",
+   "file": "thumbs/12_mmca_deoksugung.webp",
+   "source": "12_paris_mmca_deoksugung/mmca_deoksugung_full_view_commons_ccbysa2.jpg",
+   "crop": [
+    448,
+    0,
+    1472,
+    1280
+   ],
+   "source_size": [
+    1920,
+    1280
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 45190,
+   "sha256": "67385d8f2aeb60cf",
+   "license": "CC BY-SA 2.0",
+   "artist": "Wei-Te Wong from Taipei City, Taiwan, Republic of China",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_and_Contemporary_Art,_full_view.jpg",
+   "crop_note": "석조전·분수 중앙 크롭"
+  },
+  {
+   "id": "13_marie",
+   "file": "thumbs/13_marie.webp",
+   "source": "13_marie_npm/marie_antoinette_a_la_rose_1783_vigee_lebrun_commons_pd.jpg",
+   "crop": [
+    28,
+    0,
+    1206,
+    1473
+   ],
+   "source_size": [
+    1235,
+    1473
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 51038,
+   "sha256": "b6508063a2eb6937",
+   "license": "Public domain",
+   "artist": "Élisabeth Louise Vigée Le Brun",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Vig%C3%A9e-Lebrun_Marie_Antoinette_1783.jpg",
+   "crop_note": "얼굴이 상단 1/3 중앙에 오도록 좌우만 최소 크롭(전체 세로 유지)"
+  },
+  {
+   "id": "14_kandinsky",
+   "file": "thumbs/14_kandinsky.webp",
+   "source": "14_modernart_npm/kandinsky_schwarzer_fleck_1921_kunsthaus_commons_pd.jpg",
+   "crop": [
+    85,
+    0,
+    1835,
+    2188
+   ],
+   "source_size": [
+    1920,
+    2188
+   ],
+   "size": [
+    440,
+    550
+   ],
+   "bytes": 56674,
+   "sha256": "91079482c4ba47a3",
+   "license": "Public domain",
+   "artist": "Wassily Kandinsky",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Black_Spot_-_Wassily_Kandinsky.jpg",
+   "crop_note": "작품 전체 세로 유지, 좌우만 최소 크롭"
+  }
+ ]
+}
