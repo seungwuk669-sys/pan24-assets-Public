@@ -1,4 +1,4 @@
-/* PAN24 Product Detail Route Loader (v19.34 - 20261231a: 자체 푸터(#pan24-foot-v18) 유틸 링크 행에 「작품 보증서 발급」(/coa) 1개 추가(오시는 길 · 회사소개 · 작품 보증서 발급 · 이용약관 · 개인정보처리방침) · v19.33 - 20261230d: 홈 #best ↔ #artprint 위쪽 간격 축소 — #best padding-bottom PC 34.56→18px·모바일 12→10px, #artprint padding-top PC 26→12px·모바일 10→6px만 조정(다른 섹션·하단 패딩 무접촉) · v19.32 - 20261230c: 상세 7종 공통 「한 점 한 점, 직접 검수해 보냅니다」 섹션(#p24d-craft) 위치를 상품 구성을 보여 주는 섹션 바로 아래로 이동 (알루미늄·우드·무테캔버스·오픈개폐형 = 재질·구성 아래 · 학회포스터 = 소프트천 아래 · 출력/보드/X배너/브로마이드 = X배너 아래 · 아크릴 = 추천 공간 바로 위) · 홈 #guides(액자 가이드)에서 섹션 부제(.sec__lead)·카드 설명글(.guide__d) 숨김(모달 #guideModal 무관) · v19.31 - 2026-12-30b: 상세 7종 공통 — ① 중립 공통 「한 점 한 점, 직접 검수해 보냅니다」 섹션(#p24d-craft, 사진 3장)을 #p24d-detail 맨 아래(구매평·Q&A 위)에 삽입 ② 상단 고정(sticky) 1줄 꼭지 바로가기 바(#p24d-toc — h2 자동 스캔 · 짧은 라벨 · 스크롤 스파이 · 헤더·탭바 실측 top · 부드러운 이동) · 홈 #about 에서 「한 점 한 점, 직접 검수」 본문·사진(.split__top·.split__media) 숨기고 「판24 제작 스토리」 카드만 남김 · v19.30 - 2026-12-30a: 홈 WebP 전환(화면 표시 26장 — 정적 20 + #about 제작 스토리 2 + #spaces 새 공간 4, 반 고흐 표준 q82) · #spaces 새 공간 연출 4장(01 거실 해바라기·02 매장·식당 서예·03 로비 연혁 보드·04 오피스·회의실 세계지도, 1280×800 16:10) + 문구·팔레트·alt 교체 · .space__media img object-position center center · v19.28 - 2026-12-29e: 홈 #collections 제목 라벨 → 글씨칸만 딱 감싸는 얇은 왼쪽 정렬 네모 블랙 라벨(width:fit-content · PC 14px/약 26px · 모바일 12.5px/약 24px · 강제 높이 없음) · v19.27 - 2026-12-29d: 홈 #collections 중복 버튼(.col__cta) 제거 + h3.col__title 슬림 블랙 박스 링크 전환(PC·모바일) + PC(≥800px) 히어로 제목→설명→버튼 세로 배치 + PC #boards-top↔#spaces 간격 38% 축소 + PC #boards-top 3단 게시판 행 높이 43px(작업현황 기준) 통일) · v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
+/* PAN24 Product Detail Route Loader (v19.35 - 20261231b: 홈 #customer 4번째 칸 Instagram 6컷 그리드 → 「1월 주요 전시 일정」 5줄 목록(지역·무료/유료 배지 · 공식 안내 링크) + 하단 링크(더보기 → 네이버 블로그 224537961167 · 작품 보증서 /coa · 인스타그램 한 줄) · PAN24_EXHIBITIONS 데이터 분리(매달 배열만 교체) · 중고딕 500 · v19.34 - 20261231a: 자체 푸터(#pan24-foot-v18) 유틸 링크 행에 「작품 보증서 발급」(/coa) 1개 추가(오시는 길 · 회사소개 · 작품 보증서 발급 · 이용약관 · 개인정보처리방침) · v19.33 - 20261230d: 홈 #best ↔ #artprint 위쪽 간격 축소 — #best padding-bottom PC 34.56→18px·모바일 12→10px, #artprint padding-top PC 26→12px·모바일 10→6px만 조정(다른 섹션·하단 패딩 무접촉) · v19.32 - 20261230c: 상세 7종 공통 「한 점 한 점, 직접 검수해 보냅니다」 섹션(#p24d-craft) 위치를 상품 구성을 보여 주는 섹션 바로 아래로 이동 (알루미늄·우드·무테캔버스·오픈개폐형 = 재질·구성 아래 · 학회포스터 = 소프트천 아래 · 출력/보드/X배너/브로마이드 = X배너 아래 · 아크릴 = 추천 공간 바로 위) · 홈 #guides(액자 가이드)에서 섹션 부제(.sec__lead)·카드 설명글(.guide__d) 숨김(모달 #guideModal 무관) · v19.31 - 2026-12-30b: 상세 7종 공통 — ① 중립 공통 「한 점 한 점, 직접 검수해 보냅니다」 섹션(#p24d-craft, 사진 3장)을 #p24d-detail 맨 아래(구매평·Q&A 위)에 삽입 ② 상단 고정(sticky) 1줄 꼭지 바로가기 바(#p24d-toc — h2 자동 스캔 · 짧은 라벨 · 스크롤 스파이 · 헤더·탭바 실측 top · 부드러운 이동) · 홈 #about 에서 「한 점 한 점, 직접 검수」 본문·사진(.split__top·.split__media) 숨기고 「판24 제작 스토리」 카드만 남김 · v19.30 - 2026-12-30a: 홈 WebP 전환(화면 표시 26장 — 정적 20 + #about 제작 스토리 2 + #spaces 새 공간 4, 반 고흐 표준 q82) · #spaces 새 공간 연출 4장(01 거실 해바라기·02 매장·식당 서예·03 로비 연혁 보드·04 오피스·회의실 세계지도, 1280×800 16:10) + 문구·팔레트·alt 교체 · .space__media img object-position center center · v19.28 - 2026-12-29e: 홈 #collections 제목 라벨 → 글씨칸만 딱 감싸는 얇은 왼쪽 정렬 네모 블랙 라벨(width:fit-content · PC 14px/약 26px · 모바일 12.5px/약 24px · 강제 높이 없음) · v19.27 - 2026-12-29d: 홈 #collections 중복 버튼(.col__cta) 제거 + h3.col__title 슬림 블랙 박스 링크 전환(PC·모바일) + PC(≥800px) 히어로 제목→설명→버튼 세로 배치 + PC #boards-top↔#spaces 간격 38% 축소 + PC #boards-top 3단 게시판 행 높이 43px(작업현황 기준) 통일) · v19.26 - 2026-12-29c: 홈 메인 3단 게시판(#boards-top: 질문/견적과 답변·작업현황·네이버페이 리뷰) 스킨 통일 — v19.24 게시판 스킨(/51·/52·/67)과 같은 중고딕 500 톤·콤팩트 행·pill 상태 배지·선명한 별점, 홈 전용 스타일 주입) · v19.25 - 2026-12-29b: /59 회사소개 · /54 오시는 길 확정 시안 라이브 반영(경로 스코프 전용 · 아임웹 헤더/푸터 유지 · 본문만 교체 · 지도 클릭→네이버 길찾기 · 주소 복사) + 모바일 홈 마퀴 3번째↔4번째 구분점 복구 · v19.24 - 2026-12-29a: 게시판 5곳(/51·/52·/67·/64·/66) 스킨 통일(중고딕 500 톤·검정 형광펜 제목 제거·필 탭·검색바·콤팩트 행·상태 배지·리뷰 별점 보정·포트폴리오 카드·페이지네이션) + 홈 게시판 자동연동 fetch 지연(IntersectionObserver 500px)·sessionStorage 5분 캐시 + 중복 Pretendard 제거(vendor-cdn 기본만, 없을 때만 jsDelivr 폴백) + 모바일 로고 헤더 46px(54→46, PC 무변동) + 홈 모바일 마퀴 PC 5문구 그대로 가로 흐름(28초/1바퀴, 2벌 복제) · v19.23 - 2026-12-28k: 브로마이드 4종 1·4·2·3 · 모바일 2.5장 · v19.22 - 2026-12-28j: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 가로 위치 복구(v19.20대로 사진 바로 오른쪽 칼럼·'판24 제작 스토리' 배지 아래) + 세로 위치만 아래로 내림(배지 상단 정렬·제목 사진 아랫선 정렬·본문 8px 아래 · PC ≥769px 1px 무변동) · v19.21 - 2026-12-28i: 홈 #about 「판24 제작 스토리」 모바일(≤768px) 「고객님,」 제목을 상단 행에서 아래 본문 블록 맨 위로 이동(상단 행 = 102×72 썸네일 + '판24 제작 스토리' 배지 세로 중앙 정렬 · PC ≥769px 1px 무변동) + 브로마이드(84·74·85) tight 크롭 이미지 5종(블루·선셋·레드·와이드·볼체인) 교체 · 4종 가로 1줄 실비율(--ar)·여백 0·같은 높이 · 모바일 고정 높이 210px 스와이프 · v19.20 - 2026-12-28h: 학회포스터(/47)·브로마이드(84·74·85) 이미지 교체(맑고 밝은 톤 보정 · 4종 가로 1줄 · 볼체인 디테일 인셋) + 홈 #about 「판24 제작 스토리」 PC 3열(좌 대표님 사진 · 본문 · 우 플로터 사진) · PC 문구 확대(배지 13·제목 22·본문 14.5px) · 각주 제거 · v19.19 - 2026-12-28g: 홈 #about 체크리스트에 4번째(순서상 3번째) 항목 '고해상도 피그먼트 출력' 삽입('완전 조립 포장' 바로 위·기존과 동일한 li>b+span 구조) + 「판24 제작 스토리」 카드 대표님 확정 문구(제목 '고객님,'·본문 2문단) 및 슬림형 리뉴얼(PC 사진 176×112 좌측·세로 중앙 정렬·padding 14px 20px · 모바일 상단 썸네일 102×72 + 배지·제목 헤더 행 + 아래 본문) · v19.18 - 2026-12-28f: #about 첫 문단 조사 중복 정리('프레임에 담기 전, 대형 피그먼트 장비에서…') + 알루미늄·우드·출력/보드·무테캔버스 4종 상세에 대형 피그먼트 장비·엡손 정품 울트라크롬 잉크 문구 보강(알루미늄·우드·출력/보드 인화지 항목은 국내산 정품 인화지까지, 무테캔버스는 캔버스 원단이라 미포함) · v19.17 - 2026-12-28e: 홈 #about 「판24 제작 스토리」 가로 카드 + 첫 문단 엡손 울트라크롬·국내산 정품 인화지 문구 보강 (initAboutMakerStory, 메인 전용) · v19.15 - 2026-12-28b: 홈 3단 게시판(.board--qa ← /51 · .board--work ← /52 · .board--rv ← /67) + 하단 Instagram(.cs__iggrid ← /64 위젯 최신 6컷, #portfolio 와 /64 응답 1회 재사용) 자동 연동 · v19.14 - 2026-12-28a: 홈 #portfolio .pf-grid → /64 게시판 최신 15건 자동 연동(syncPortfolioFromBoard) · v19.13 - 2026-12-27f: 디아섹 유광·무광 통합(idx44) — 옛 무광 idx=45 → /44/?idx=44&p24_surface=matte 리다이렉트 · pan24-acrylic 라우트 [44]) */
 (function(){
   var html = document.documentElement;
   /* ===== [V194] v19.4 자투리 16건 — Header Code 를 건드리지 않고 로더가 늦게(파싱 끝난 뒤 head 끝에) 주입하는 CSS =====
@@ -3705,6 +3705,158 @@
     try {
       var host = (location.hostname || '').toLowerCase();
       if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      var p = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (p !== '/' && p !== '/index.html' && p !== '/main') return;
+      if (apply()) return;
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (apply() || tries >= 40) clearInterval(timer);
+      }, 250);
+      window.addEventListener('load', function () { try { apply(); } catch (_e2) {} });
+    } catch (_e) {}
+  }
+
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  } catch (_e0) {}
+})();
+
+/* ===== v19.35 (2026-12-31b) 홈 #customer 4번째 칸 — 「1월 주요 전시 일정」 (Instagram 6컷 그리드 교체) =====
+   · 홈(/, /index.html, /main)에서만 실행 · /admin 제외 · #customer .cs__col--ig 가 있을 때 1회 교체.
+   · 중복 실행 방지: 교체본 .cs__col--exh 에 data-pan24-exh="1" (있으면 skip).
+   · 매달 갱신: 아래 PAN24_EXHIBITIONS 값(제목 · moreUrl · items[])만 바꿔 커밋하면 된다.
+   · DOM 은 createElement/textContent 만 사용(innerHTML 주입 없음) · 스타일 <style id="pan24-v1935-home-exh-css"> 1회 주입(중고딕 500).
+   · 기존 Instagram 자동 연동(pan24SyncBoards)은 .cs__iggrid 가 없으면 조용히 건너뛴다 — #portfolio(/64 연동)는 그대로 동작. */
+(function initCustomerExhibitions() {
+  'use strict';
+  var STYLE_ID = 'pan24-v1935-home-exh-css';
+  var PAN24_EXHIBITIONS = {
+    title: '1월 주요 전시 일정',
+    moreUrl: 'https://blog.naver.com/intu669/224537961167',
+    moreLabel: '더보기 →',
+    coaUrl: '/coa',
+    coaLabel: '전시 준비? 무료 작품 보증서 발급 →',
+    igUrl: 'https://www.instagram.com/pan__24/',
+    igLabel: '인스타그램 @pan__24 →',
+    items: [
+      { area: '서울', fee: '유료', name: '우피치 특별전 – 보티첼리', meta: '1.22~5.30 · 예술의전당 한가람미술관 · 성인 25,000원', url: 'https://www.sac.or.kr/site/main/show/show_view?SN=82980' },
+      { area: '서울', fee: '유료', name: '기안84 《기원(奇願)》', meta: '1.9~3.11 · DDP 이간수문전시장 · 8,400원', url: 'https://kream.co.kr/content/20265/' },
+      { area: '서울', fee: '무료', name: '유니세프 사진전: 한 사람만큼의 세계', meta: '1.22~2.13 · 동덕아트갤러리 지하 1층 · 무료', url: 'https://www.unicef.or.kr/campaign/ahn-sung-ki/a-world-that-lives-on/' },
+      { area: '서울', fee: '무료', name: '송수련 《관조―추상》', meta: '12.17~3.21 · 서울시립미술관 서소문본관 · 무료', url: 'https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1607616' },
+      { area: '파주', fee: '유료', name: '미메시스 《보이저》', meta: '11.4~2.14 · 미메시스 아트 뮤지엄 · 성인 11,000원', url: 'https://mimesisartmuseum.co.kr/' }
+    ]
+  };
+
+  /* capture_customer.py AFTER_CSS 그대로 (중고딕 500 시안 v2 · 2026-12-31) */
+  var CSS = [
+    '/* 판24 1월 전시 일정 — #customer 4번째 칸 (미리보기 시안 v2 · 중고딕 500 · 2026-12-31) */',
+    '#p24m-root .cs__exhhead{display:flex;align-items:center;justify-content:space-between;gap:8px;height:26px;}',
+    '#p24m-root .cs__exhtitle{font-size:15px;font-weight:500;letter-spacing:-0.01em;color:var(--ink);white-space:nowrap;}',
+    '#p24m-root .cs__exhmore{flex:0 0 auto;display:inline-flex;align-items:center;min-height:28px;font-size:13px;font-weight:500;color:#4A453D;white-space:nowrap;text-decoration:none;}',
+    '#p24m-root .cs__exhmore:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}',
+    '#p24m-root .cs__exhlist{margin-top:8px;display:flex;flex-direction:column;}',
+    '#p24m-root .cs__exh{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 0;border-bottom:1px solid #E9E5DC;text-decoration:none;color:inherit;}',
+    '#p24m-root .cs__exh:first-child{padding-top:5px;}',
+    '#p24m-root .cs__exh:hover .cs__exh-name{text-decoration:underline;text-underline-offset:3px;}',
+    '#p24m-root .cs__exh-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;}',
+    '#p24m-root .cs__bd{display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 6px;border-radius:5px;border:1px solid transparent;font-size:12.5px;font-weight:500;line-height:1;letter-spacing:-0.01em;white-space:nowrap;}',
+    '#p24m-root .cs__bd--area{color:#57534E;background:#FAF8F3;border-color:#DDD8CB;}',
+    '#p24m-root .cs__bd--free{color:#046C3B;background:#EAF4EE;border-color:#BFDCCB;font-weight:500;}',
+    '#p24m-root .cs__bd--paid{color:#4A453D;background:#F1EFE9;border-color:#DDD8CB;}',
+    '#p24m-root .cs__exh-name{margin-left:3px;font-size:14.5px;font-weight:500;color:var(--ink);letter-spacing:-0.02em;line-height:1.35;}',
+    '#p24m-root .cs__exh-meta{margin-top:3px;font-size:13px;font-weight:400;color:#4A453D;line-height:1.5;letter-spacing:-0.01em;}',
+    '#p24m-root .cs__exhfoot{margin-top:8px;padding-top:4px;border-top:1px solid #E9E5DC;display:flex;flex-direction:column;}',
+    '#p24m-root .cs__exhlink{display:inline-flex;align-items:center;min-height:28px;font-size:13px;font-weight:500;color:#4A453D;letter-spacing:-0.01em;text-decoration:none;}',
+    '#p24m-root .cs__exhlink:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}',
+    '@media (max-width: 767px){',
+    '#p24m-root .cs__exhhead{height:auto;min-height:26px;}',
+    '#p24m-root .cs__exhmore{min-height:44px;}',
+    '#p24m-root .cs__exh{padding:10px 0;}',
+    '#p24m-root .cs__exh:first-child{padding-top:8px;}',
+    '#p24m-root .cs__exh-name{font-size:15px;}',
+    '#p24m-root .cs__exh-meta{font-size:13.5px;}',
+    '#p24m-root .cs__exhlink{min-height:44px;}',
+    '}'
+  ].join('\n');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function blank(n) {
+    n.setAttribute('target', '_blank');
+    n.setAttribute('rel', 'noopener');
+    return n;
+  }
+
+  function ensureStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var st = document.createElement('style');
+    st.id = STYLE_ID;
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function buildData(data) {
+    var col = el('div', 'cs__col cs__col--ig cs__col--exh');
+    col.setAttribute('data-pan24-exh', '1');
+
+    var head = el('div', 'cs__exhhead');
+    head.appendChild(el('h3', 'cs__lab cs__exhtitle', data.title));
+    var more = el('a', 'cs__exhmore', data.moreLabel);
+    more.setAttribute('href', data.moreUrl);
+    head.appendChild(blank(more));
+    col.appendChild(head);
+
+    var list = el('div', 'cs__exhlist');
+    for (var i = 0; i < data.items.length; i++) {
+      var it = data.items[i];
+      var a = el('a', 'cs__exh');
+      a.setAttribute('href', it.url);
+      blank(a);
+      var top = el('span', 'cs__exh-top');
+      top.appendChild(el('span', 'cs__bd cs__bd--area', it.area));
+      top.appendChild(el('span', 'cs__bd ' + (it.fee === '무료' ? 'cs__bd--free' : 'cs__bd--paid'), it.fee));
+      top.appendChild(el('span', 'cs__exh-name', it.name));
+      a.appendChild(top);
+      a.appendChild(el('span', 'cs__exh-meta', it.meta));
+      list.appendChild(a);
+    }
+    col.appendChild(list);
+
+    var foot = el('div', 'cs__exhfoot');
+    var coa = el('a', 'cs__exhlink', data.coaLabel);
+    coa.setAttribute('href', data.coaUrl);
+    foot.appendChild(coa);
+    var ig = el('a', 'cs__exhlink cs__exhlink--ig', data.igLabel);
+    ig.setAttribute('href', data.igUrl);
+    foot.appendChild(blank(ig));
+    col.appendChild(foot);
+
+    return col;
+  }
+
+  function apply() {
+    try {
+      var old = document.querySelector('#customer .cs__col--ig');
+      if (!old) return false;
+      if (old.getAttribute('data-pan24-exh') === '1') return true;   /* 이미 교체됨 */
+      if (!old.parentNode) return false;
+      ensureStyle();
+      old.parentNode.replaceChild(buildData(PAN24_EXHIBITIONS), old);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function start() {
+    try {
+      var host = (location.hostname || '').toLowerCase();
+      if (host !== 'pan24.com' && host !== 'www.pan24.com') return;
+      if (location.pathname === '/admin' || location.pathname.indexOf('/admin/') === 0) return;
       var p = (location.pathname || '/').replace(/\/+$/, '') || '/';
       if (p !== '/' && p !== '/index.html' && p !== '/main') return;
       if (apply()) return;
