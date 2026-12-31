@@ -1,0 +1,768 @@
+<!-- ============================================================================
+  판24 전시 일정 — /exhibitions 전용 페이지 (아임웹 코드 위젯용 스니펫 · 시안 v3 · 2026-12-31)
+  · v3 변경   : 카드 우측 상단 비주얼을 '실사 11 + 날짜 티켓 박스 3' 조합으로 교체.
+                ① 실사 썸네일 11곳 — 명화 4(PD) + 미술관·전시장 외관 7(CC) · thumbs/<id>.webp 4:5 440×550 WebP.
+                   카드 안 표시는 PC 96×120 · 모바일 76×95 (얇은 액자 테두리 1px #E2DDD3 + 은은한 그림자).
+                ② 날짜 티켓 박스 3곳 — 공개 이용이 확인된 전시 사진이 없는 헌토피아 · 유니세프 사진전 · 미메시스.
+                   도형·스티커 없이 종이 티켓 타이포그래피만(린넨/아이보리 #F7F5F0 · 1px #DDD8CD · 점선 구분 ·
+                   작은 JAN/OPEN + 큰 숫자 + 하단 작은 글자, 무료는 #046C3B FREE).
+                ③ 페이지 하단 '이미지 출처 안내' — 명화 PD 4 + 사진 CC 7의 작가명 · 라이선스 · Wikimedia Commons 링크.
+                   CC BY-SA 사진은 동일조건 변경허락 문구를 함께 표기한다(데이터 credits 배열로 자동 렌더).
+  ----------------------------------------------------------------------------
+  · 붙이는 곳 : 아임웹 디자인 모드 > 커뮤니티 > '전시 일정'(slug: /exhibitions) 페이지의 코드 위젯 하나에
+                이 파일 전체를 그대로 붙여넣는다. (Header Code / pan24-loader.js / 메인 페이지는 건드리지 않음)
+  · 데이터     : 아래 PAN24_DATA_LOADER 블록이 GitHub pan24-assets-Public 의 exhibitions/exhibitions-data.js 를 읽는다.
+                같은 폴더의 exhibitions/thumbs/*.webp 도 함께 커밋한다. 매달 새 달을 추가할 때 이 스니펫은 그대로 두고
+                데이터 파일(+ 새 전시 썸네일)만 커밋하면 된다(아임웹 '게시하기' 0회).
+  · 스코프     : 모든 CSS/DOM 이 #pan24-exh-root 안에만 적용된다.
+  · 폰트       : Pretendard · 굵기 500(제목·전시명·배지·탭·버튼) / 400(메타·보조설명)만 사용. 600 이상 없음.
+  · 이미지     : 실사 썸네일은 legal_candidates/manifest.json 에서 라이선스를 확인한 11장만 사용한다(PD 4 · CC 7).
+                실사가 없는 3곳은 판24 자체 제작 날짜 티켓 박스(도형 0개). 출처는 하단 '이미지 출처 안내'에 모두 표기.
+  · SEO        : 네이버 블로그 글(원문 상세)과 역할을 나눠 이 페이지는 요약 카드 + 공식 링크만 담는다.
+                JSON-LD CollectionPage/ItemList 는 이 스크립트가 데이터로부터 자동 주입한다.
+============================================================================ -->
+<style id="pan24-exh-css">
+/* ---------- 판24 전시 일정 (/exhibitions) — #pan24-exh-root 스코프 ---------- */
+#pan24-exh-root{
+  --exh-bg:#FAF9F6;
+  --exh-surface:#FFFFFF;
+  --exh-ink:#1F1E1C;
+  --exh-text:#3D3B36;
+  --exh-muted:#4A453D;
+  --exh-muted2:#52525B;
+  --exh-line:#E7E3DA;
+  --exh-line-soft:#EFECE5;
+  --exh-line-strong:#D6D0C4;
+  --exh-accent:#046C3B;
+  --exh-accent-soft:#EAF4EE;
+  --exh-accent-line:#BFDCCB;
+  --exh-gold:#8A6720;
+  --exh-area-bg:#FAF8F3;
+  --exh-area-line:#E0DACD;
+  --exh-area-ink:#57534E;
+  --exh-paid-bg:#F3F1EC;
+  --exh-paid-line:#DDD8CB;
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  margin:0;
+  padding:var(--pan24-exh-gnb-h,0px) 0 0;
+  background:var(--exh-bg);
+  color:var(--exh-ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-weight:500;
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing:-0.01em;
+  text-align:left;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+#pan24-exh-root *,#pan24-exh-root *::before,#pan24-exh-root *::after{box-sizing:border-box;}
+#pan24-exh-root h1,#pan24-exh-root h2,#pan24-exh-root h3,#pan24-exh-root p,#pan24-exh-root dl,#pan24-exh-root dt,#pan24-exh-root dd,#pan24-exh-root ul{margin:0;padding:0;}
+#pan24-exh-root ul{list-style:none;}
+#pan24-exh-root a{color:inherit;text-decoration:none;}
+#pan24-exh-root button{font-family:inherit;margin:0;}
+#pan24-exh-root [hidden]{display:none !important;}
+#pan24-exh-root :focus-visible{outline:2px solid var(--exh-accent);outline-offset:2px;border-radius:6px;}
+
+#pan24-exh-root .exh-wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 24px;}
+@media (min-width:1024px){#pan24-exh-root .exh-wrap{padding:0 36px;}}
+@media (max-width:640px){#pan24-exh-root .exh-wrap{padding:0 18px;}}
+
+/* ---------- Hero ---------- */
+#pan24-exh-root .exh-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;padding:52px 0 0;}
+#pan24-exh-root .exh-hero-main{flex:1 1 520px;min-width:0;}
+#pan24-exh-root .exh-eyebrow{margin:0 0 13px;font-size:13px;font-weight:500;line-height:1;letter-spacing:0.24em;color:var(--exh-accent);}
+#pan24-exh-root .exh-h1{margin:0;font-size:36px;font-weight:500;line-height:1.2;letter-spacing:-0.035em;color:var(--exh-ink);}
+#pan24-exh-root .exh-lead{margin:14px 0 0;max-width:640px;font-size:15px;font-weight:400;line-height:1.7;letter-spacing:-0.01em;color:var(--exh-muted);word-break:keep-all;}
+#pan24-exh-root .exh-hero-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+#pan24-exh-root .exh-hero-meta{font-size:13px;font-weight:400;line-height:1.5;color:var(--exh-muted2);}
+@media (max-width:640px){
+  #pan24-exh-root .exh-hero{padding-top:34px;}
+  #pan24-exh-root .exh-h1{font-size:30px;}
+  #pan24-exh-root .exh-lead{font-size:14px;line-height:1.68;}
+  #pan24-exh-root .exh-hero-side{width:100%;align-items:stretch;}
+  #pan24-exh-root .exh-hero-side .exh-btn{width:100%;min-height:48px;}
+  #pan24-exh-root .exh-hero-meta{text-align:left;}
+}
+
+/* ---------- Buttons ---------- */
+#pan24-exh-root .exh-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--exh-ink);background:var(--exh-ink);color:#FFFFFF;font-size:14px;font-weight:500;letter-spacing:-0.01em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;}
+#pan24-exh-root .exh-btn:hover{background:var(--exh-accent);border-color:var(--exh-accent);color:#FFFFFF;}
+#pan24-exh-root .exh-btn--line{background:transparent;color:var(--exh-ink);}
+#pan24-exh-root .exh-btn--line:hover{background:var(--exh-ink);border-color:var(--exh-ink);color:#FFFFFF;}
+
+/* ---------- Filter / archive bar ---------- */
+#pan24-exh-root .exh-bar{margin-top:34px;padding:16px 22px;background:var(--exh-surface);border:1px solid var(--exh-line);border-radius:18px;}
+#pan24-exh-root .exh-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;}
+#pan24-exh-root .exh-row + .exh-row{margin-top:13px;padding-top:13px;border-top:1px solid var(--exh-line-soft);}
+#pan24-exh-root .exh-rowlab{flex:0 0 auto;min-width:58px;font-size:13px;font-weight:500;line-height:1.4;color:var(--exh-muted2);letter-spacing:-0.01em;}
+#pan24-exh-root .exh-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;min-width:0;}
+#pan24-exh-root .exh-chip{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 15px;border:1px solid var(--exh-line-strong);border-radius:999px;background:var(--exh-surface);color:var(--exh-ink);font-size:13.5px;font-weight:500;line-height:1;letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease;}
+#pan24-exh-root .exh-chip:hover{border-color:var(--exh-ink);}
+#pan24-exh-root .exh-chip .exh-cnt{font-size:13px;font-weight:400;color:var(--exh-muted2);line-height:1;}
+#pan24-exh-root .exh-chip[data-zero="1"]{opacity:.55;}
+#pan24-exh-root .exh-chip[aria-pressed="true"]{background:var(--exh-ink);border-color:var(--exh-ink);color:#FFFFFF;}
+#pan24-exh-root .exh-chip[aria-pressed="true"] .exh-cnt{color:rgba(255,255,255,.82);}
+#pan24-exh-root .exh-chip--free[aria-pressed="true"]{background:var(--exh-accent);border-color:var(--exh-accent);color:#FFFFFF;}
+#pan24-exh-root .exh-tab{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 15px;border:1px solid var(--exh-line-strong);border-radius:10px;background:var(--exh-surface);color:var(--exh-ink);font-size:13.5px;font-weight:500;line-height:1;letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;}
+#pan24-exh-root .exh-tab:hover{border-color:var(--exh-ink);}
+#pan24-exh-root .exh-tab[aria-selected="true"]{background:var(--exh-ink);border-color:var(--exh-ink);color:#FFFFFF;}
+#pan24-exh-root .exh-tab .exh-cnt{font-size:13px;font-weight:400;color:var(--exh-muted2);}
+#pan24-exh-root .exh-tab[aria-selected="true"] .exh-cnt{color:rgba(255,255,255,.82);}
+#pan24-exh-root .exh-bar-note{font-size:13px;font-weight:400;color:var(--exh-muted2);line-height:1.5;}
+#pan24-exh-root .exh-summary{margin-left:auto;font-size:13.5px;font-weight:500;color:var(--exh-ink);line-height:1.5;letter-spacing:-0.01em;white-space:nowrap;}
+#pan24-exh-root .exh-summary b{font-weight:500;color:var(--exh-accent);}
+#pan24-exh-root .exh-summary .exh-sum-total{font-weight:400;color:var(--exh-muted2);}
+@media (max-width:640px){
+  #pan24-exh-root .exh-bar{margin-top:26px;padding:12px 14px;}
+  #pan24-exh-root .exh-rowlab{min-width:100%;}
+  #pan24-exh-root .exh-chip,#pan24-exh-root .exh-tab{min-height:44px;padding:0 15px;}
+  #pan24-exh-root .exh-summary{margin-left:0;white-space:normal;width:100%;}
+}
+
+/* ---------- Sections + cards ---------- */
+#pan24-exh-root .exh-sec{margin-top:38px;}
+#pan24-exh-root .exh-sechead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+#pan24-exh-root .exh-h2{margin:0;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-0.025em;color:var(--exh-ink);}
+#pan24-exh-root .exh-secsub{font-size:13.5px;font-weight:400;line-height:1.5;color:var(--exh-muted);}
+#pan24-exh-root .exh-seccount{display:inline-flex;align-items:center;height:25px;padding:0 10px;border-radius:999px;background:#EFECE5;color:var(--exh-text);font-size:13px;font-weight:500;line-height:1;}
+#pan24-exh-root .exh-grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+@media (max-width:1023px){#pan24-exh-root .exh-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:639px){#pan24-exh-root .exh-grid{grid-template-columns:minmax(0,1fr);gap:14px;}}
+
+#pan24-exh-root .exh-card{display:flex;flex-direction:column;min-width:0;padding:20px 20px 12px;background:var(--exh-surface);border:1px solid var(--exh-line);border-radius:16px;transition:border-color .15s ease,box-shadow .15s ease;}
+#pan24-exh-root .exh-card:hover{border-color:#CFC8BA;box-shadow:0 8px 22px rgba(31,30,28,.06);}
+#pan24-exh-root .exh-card-top{display:flex;flex-wrap:wrap;gap:6px;}
+#pan24-exh-root .exh-bd{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid transparent;border-radius:6px;font-size:13px;font-weight:500;line-height:1;letter-spacing:-0.01em;white-space:nowrap;}
+#pan24-exh-root .exh-bd--area{color:var(--exh-area-ink);background:var(--exh-area-bg);border-color:var(--exh-area-line);}
+#pan24-exh-root .exh-bd--free{color:var(--exh-accent);background:var(--exh-accent-soft);border-color:var(--exh-accent-line);}
+#pan24-exh-root .exh-bd--paid{color:var(--exh-muted);background:var(--exh-paid-bg);border-color:var(--exh-paid-line);}
+#pan24-exh-root .exh-name{margin:12px 0 0;font-size:17px;font-weight:500;line-height:1.42;letter-spacing:-0.025em;color:var(--exh-ink);word-break:keep-all;overflow-wrap:anywhere;}
+#pan24-exh-root .exh-name a{color:inherit;}
+#pan24-exh-root .exh-name a:hover{text-decoration:underline;text-underline-offset:3px;}
+#pan24-exh-root .exh-dl{margin:12px 0 0;display:grid;gap:6px;}
+#pan24-exh-root .exh-dl > div{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:10px;align-items:start;}
+#pan24-exh-root .exh-dl dt{font-size:13px;font-weight:500;line-height:1.55;color:var(--exh-muted2);letter-spacing:-0.01em;}
+#pan24-exh-root .exh-dl dd{font-size:13.5px;font-weight:400;line-height:1.55;color:var(--exh-text);letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:anywhere;}
+#pan24-exh-root .exh-dl dd.is-free{color:var(--exh-accent);font-weight:500;}
+#pan24-exh-root .exh-dl dd.is-paid{color:var(--exh-ink);font-weight:500;}
+#pan24-exh-root .exh-dl dd.is-check{color:var(--exh-gold);font-weight:500;}
+#pan24-exh-root .exh-early{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.5;color:var(--exh-gold);}
+#pan24-exh-root .exh-card-end{margin-top:auto;padding-top:12px;}
+#pan24-exh-root .exh-card-foot{display:flex;align-items:center;}
+#pan24-exh-root .exh-official{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;font-weight:500;line-height:1.3;letter-spacing:-0.01em;color:var(--exh-accent);}
+#pan24-exh-root .exh-official:hover{text-decoration:underline;text-underline-offset:3px;}
+#pan24-exh-root .exh-more{margin-top:2px;border-top:1px solid var(--exh-line-soft);}
+#pan24-exh-root .exh-more > summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;list-style:none;cursor:pointer;font-size:13px;font-weight:500;line-height:1.3;color:var(--exh-muted2);letter-spacing:-0.01em;user-select:none;-webkit-user-select:none;}
+#pan24-exh-root .exh-more > summary::-webkit-details-marker{display:none;}
+#pan24-exh-root .exh-more > summary::after{content:'+';font-size:16px;font-weight:400;line-height:1;color:var(--exh-muted2);}
+#pan24-exh-root .exh-more[open] > summary::after{content:'–';}
+#pan24-exh-root .exh-more > summary:hover{color:var(--exh-ink);}
+#pan24-exh-root .exh-more-body{display:grid;gap:7px;padding:2px 0 8px;}
+#pan24-exh-root .exh-mrow{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:10px;align-items:start;font-size:13px;font-weight:400;line-height:1.6;color:var(--exh-muted);word-break:keep-all;overflow-wrap:anywhere;}
+#pan24-exh-root .exh-mrow b{font-weight:500;color:var(--exh-muted2);}
+@media (max-width:640px){
+  #pan24-exh-root .exh-card{padding:18px 16px 10px;}
+  #pan24-exh-root .exh-name{font-size:16.5px;}
+  #pan24-exh-root .exh-dl dd{font-size:13.5px;}
+  #pan24-exh-root .exh-official{min-height:44px;}
+  #pan24-exh-root .exh-more > summary{min-height:44px;}
+}
+
+/* ---------- Card visual (v3) — 실사 썸네일 11곳 + 날짜 티켓 박스 3곳 ---------- */
+#pan24-exh-root .exh-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 14px;}
+#pan24-exh-root .exh-card-headtext{flex:1 1 auto;min-width:0;}
+/* ① 실사 썸네일 — 4:5 (440×550 WebP) · 표시 96×120 / 모바일 76×95 · 얇은 액자 테두리 + 은은한 그림자 */
+#pan24-exh-root .exh-thumb{flex:0 0 auto;width:96px;height:120px;padding:0;border:1px solid #E2DDD3;border-radius:2px;background:#F1EFE9;overflow:hidden;box-shadow:0 1px 2px rgba(31,30,28,.12),0 5px 12px rgba(31,30,28,.07);transition:box-shadow .15s ease;}
+#pan24-exh-root .exh-card:hover .exh-thumb{box-shadow:0 2px 4px rgba(31,30,28,.14),0 8px 16px rgba(31,30,28,.10);}
+#pan24-exh-root .exh-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
+/* ② 날짜 티켓 박스 — 도형 0개 · 종이 티켓 타이포그래피만 (린넨/아이보리 #F7F5F0 · 1px #DDD8CD · 점선 구분) */
+#pan24-exh-root .exh-ticket{flex:0 0 auto;display:flex;flex-direction:column;width:96px;height:120px;background:#F7F5F0;border:1px solid #DDD8CD;border-radius:2px;box-shadow:0 1px 2px rgba(31,30,28,.07);overflow:hidden;color:#1F1E1C;}
+#pan24-exh-root .exh-ticket-top{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;min-height:0;padding:11px 9px 7px 10px;}
+#pan24-exh-root .exh-ticket-lab{display:block;font-size:10.5px;font-weight:500;line-height:1;letter-spacing:.2em;color:#6F6A5E;text-transform:uppercase;white-space:nowrap;}
+#pan24-exh-root .exh-ticket-big{display:block;font-size:38px;font-weight:500;line-height:.92;letter-spacing:-.03em;color:#1F1E1C;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#pan24-exh-root .exh-ticket-big.is-long{font-size:22px;letter-spacing:-.015em;line-height:1;}
+#pan24-exh-root .exh-ticket-bot{flex:0 0 auto;display:flex;align-items:center;min-height:31px;padding:0 10px;border-top:1px dashed #CFC9BC;font-size:12.5px;font-weight:500;line-height:1.1;letter-spacing:-.01em;color:#4A453D;white-space:nowrap;}
+#pan24-exh-root .exh-ticket-bot.is-free{color:#046C3B;font-size:12px;letter-spacing:.14em;}
+@media (max-width:640px){
+  #pan24-exh-root .exh-card-head{gap:10px;}
+  #pan24-exh-root .exh-thumb{width:76px;height:95px;}
+  #pan24-exh-root .exh-ticket{width:76px;height:95px;}
+  #pan24-exh-root .exh-ticket-top{padding:8px 7px 5px 8px;gap:2px;}
+  #pan24-exh-root .exh-ticket-lab{font-size:9px;letter-spacing:.16em;}
+  #pan24-exh-root .exh-ticket-big{font-size:30px;}
+  #pan24-exh-root .exh-ticket-big.is-long{font-size:16.5px;}
+  #pan24-exh-root .exh-ticket-bot{min-height:26px;padding:0 8px;font-size:11px;}
+  #pan24-exh-root .exh-ticket-bot.is-free{font-size:10px;letter-spacing:.12em;}
+}
+
+/* ---------- Empty / loading ---------- */
+#pan24-exh-root .exh-empty{margin-top:16px;padding:32px 20px;background:var(--exh-surface);border:1px dashed var(--exh-line-strong);border-radius:16px;text-align:center;font-size:14px;font-weight:400;line-height:1.7;color:var(--exh-muted);}
+#pan24-exh-root .exh-empty b{font-weight:500;color:var(--exh-ink);}
+#pan24-exh-root .exh-status{margin-top:34px;padding:34px 22px;background:var(--exh-surface);border:1px solid var(--exh-line);border-radius:16px;text-align:center;font-size:14px;font-weight:400;line-height:1.75;color:var(--exh-muted);word-break:keep-all;}
+#pan24-exh-root .exh-status a{display:inline-flex;align-items:center;min-height:44px;color:var(--exh-accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;}
+
+/* ---------- Blog CTA band ---------- */
+#pan24-exh-root .exh-cta{margin-top:44px;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:26px 30px;background:#F1EFE8;border-radius:18px;}
+#pan24-exh-root .exh-cta-t{margin:0;font-size:17px;font-weight:500;line-height:1.4;letter-spacing:-0.025em;color:var(--exh-ink);}
+#pan24-exh-root .exh-cta-d{margin:6px 0 0;font-size:13.5px;font-weight:400;line-height:1.65;color:var(--exh-muted);word-break:keep-all;}
+#pan24-exh-root .exh-cta-main{flex:1 1 420px;min-width:0;}
+@media (max-width:640px){
+  #pan24-exh-root .exh-cta{margin-top:34px;padding:22px 18px;}
+  #pan24-exh-root .exh-cta .exh-btn{width:100%;min-height:48px;}
+  #pan24-exh-root .exh-cta-main{flex-basis:100%;}
+}
+
+/* ---------- Author / gallery banners ---------- */
+#pan24-exh-root .exh-banners{margin-top:48px;}
+#pan24-exh-root .exh-banners-lab{margin:0 0 12px;font-size:13px;font-weight:500;line-height:1;letter-spacing:0.2em;color:var(--exh-muted2);}
+#pan24-exh-root .exh-bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+@media (max-width:1023px){#pan24-exh-root .exh-bgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:559px){#pan24-exh-root .exh-bgrid{grid-template-columns:minmax(0,1fr);}}
+#pan24-exh-root .exh-banner{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:118px;padding:18px 20px;background:var(--exh-surface);border:1px solid var(--exh-line);border-radius:14px;color:inherit;transition:border-color .15s ease,box-shadow .15s ease;}
+#pan24-exh-root .exh-banner:hover{border-color:var(--exh-ink);box-shadow:0 6px 18px rgba(31,30,28,.05);}
+#pan24-exh-root .exh-banner-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+#pan24-exh-root .exh-banner-t{font-size:15px;font-weight:500;line-height:1.4;letter-spacing:-0.02em;color:var(--exh-ink);word-break:keep-all;}
+#pan24-exh-root .exh-banner-arrow{flex:0 0 auto;font-size:15px;font-weight:400;line-height:1.4;color:var(--exh-muted2);}
+#pan24-exh-root .exh-banner:hover .exh-banner-arrow{color:var(--exh-accent);}
+#pan24-exh-root .exh-banner-d{font-size:13px;font-weight:400;line-height:1.58;color:var(--exh-muted);word-break:keep-all;}
+@media (max-width:640px){#pan24-exh-root .exh-banner{min-height:0;}}
+
+/* ---------- Footnote ---------- */
+#pan24-exh-root .exh-foot-note{margin:32px 0 0;padding:18px 0 60px;border-top:1px solid var(--exh-line);font-size:13px;font-weight:400;line-height:1.75;color:var(--exh-muted2);word-break:keep-all;}
+@media (max-width:640px){#pan24-exh-root .exh-foot-note{padding-bottom:40px;}}
+
+/* ---------- Image credits (v3) — 페이지 하단 '이미지 출처 안내' ---------- */
+#pan24-exh-root .exh-credits{margin-top:36px;padding:22px 26px 20px;background:#F5F3EE;border:1px solid var(--exh-line);border-radius:16px;}
+#pan24-exh-root .exh-credits-head{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;}
+#pan24-exh-root .exh-credits-eyebrow{margin:0;font-size:13px;font-weight:500;line-height:1;letter-spacing:.2em;color:var(--exh-muted2);}
+#pan24-exh-root .exh-credits-h{margin:0;font-size:18px;font-weight:500;line-height:1.3;letter-spacing:-.02em;color:var(--exh-ink);}
+#pan24-exh-root .exh-credits-grid{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:14px 30px;}
+#pan24-exh-root .exh-credits-sub{margin:0 0 7px;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--exh-accent);}
+#pan24-exh-root .exh-credits-list{display:grid;gap:6px;}
+#pan24-exh-root .exh-credits-list li{font-size:13px;font-weight:400;line-height:1.55;color:var(--exh-muted);word-break:keep-all;overflow-wrap:anywhere;}
+#pan24-exh-root .exh-credits-list b{font-weight:500;color:var(--exh-ink);}
+#pan24-exh-root .exh-credits-list a{color:var(--exh-accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap;}
+#pan24-exh-root .exh-credits-list a:hover{color:var(--exh-ink);}
+#pan24-exh-root .exh-cr-sep{margin:0 4px;color:#B7B1A4;}
+#pan24-exh-root .exh-cr-note{color:var(--exh-gold);}
+#pan24-exh-root .exh-cr-sa{white-space:nowrap;color:var(--exh-muted2);}
+#pan24-exh-root .exh-credits-note{margin:13px 0 0;padding-top:11px;border-top:1px solid #E3DED4;font-size:13px;font-weight:400;line-height:1.65;color:var(--exh-muted2);word-break:keep-all;}
+@media (max-width:900px){
+  #pan24-exh-root .exh-credits-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+}
+@media (max-width:640px){
+  #pan24-exh-root .exh-credits{margin-top:28px;padding:18px 16px 16px;}
+  #pan24-exh-root .exh-credits-h{font-size:17px;}
+}
+
+/* ---------- Print (간단) ---------- */
+@media print{
+  #pan24-exh-root{background:#FFFFFF;}
+  #pan24-exh-root .exh-bar,#pan24-exh-root .exh-cta,#pan24-exh-root .exh-banners{display:none !important;}
+  #pan24-exh-root .exh-card{break-inside:avoid;}
+}
+</style>
+
+<div id="pan24-exh-root" class="pan24-exh-root" data-pan24-exh-page="1">
+  <div class="exh-wrap">
+
+    <!-- Hero -->
+    <header class="exh-hero">
+      <div class="exh-hero-main">
+        <p class="exh-eyebrow">EXHIBITIONS</p>
+        <h1 class="exh-h1">전시 일정</h1>
+        <p class="exh-lead">서울·파주·일산에서 지금 볼 수 있는 미술 전시를 기간·관람료·휴관일까지 공식 안내로 확인해 정리했습니다. 마음에 드는 전시는 공식 사이트에서 바로 확인하세요.</p>
+      </div>
+      <div class="exh-hero-side">
+        <a class="exh-btn" data-exh-blog href="https://blog.naver.com/intu669/224537961167" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+        <p class="exh-hero-meta" id="exh-hero-meta">기준일 2026.12.31 · 공식 안내 확인</p>
+      </div>
+    </header>
+
+    <!-- 월별 아카이브 + 필터 -->
+    <section class="exh-bar" id="exh-bar" aria-label="전시 일정 필터" hidden>
+      <div class="exh-row">
+        <span class="exh-rowlab" id="exh-tabs-lab">월별</span>
+        <div class="exh-chips" id="exh-tabs" role="tablist" aria-labelledby="exh-tabs-lab"></div>
+        <span class="exh-bar-note" id="exh-month-note"></span>
+      </div>
+      <div class="exh-row">
+        <span class="exh-rowlab" id="exh-region-lab">지역</span>
+        <div class="exh-chips" id="exh-region-chips" role="group" aria-labelledby="exh-region-lab"></div>
+      </div>
+      <div class="exh-row">
+        <span class="exh-rowlab" id="exh-adm-lab">관람료</span>
+        <div class="exh-chips" id="exh-adm-chips" role="group" aria-labelledby="exh-adm-lab"></div>
+        <p class="exh-summary" id="exh-sum" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <main>
+      <div class="exh-status" id="exh-loading">전시 일정을 불러오는 중입니다…</div>
+
+      <section class="exh-sec" id="exh-sec-main" aria-labelledby="exh-h-main" hidden>
+        <div class="exh-sechead">
+          <h2 class="exh-h2" id="exh-h-main">주요 전시</h2>
+          <span class="exh-seccount" id="exh-count-main">0곳</span>
+          <span class="exh-secsub">이번 달 꼭 눈여겨볼 전시</span>
+        </div>
+        <div class="exh-grid" id="exh-grid-main"></div>
+      </section>
+
+      <section class="exh-sec" id="exh-sec-extra" aria-labelledby="exh-h-extra" hidden>
+        <div class="exh-sechead">
+          <h2 class="exh-h2" id="exh-h-extra">함께 볼 만한 전시</h2>
+          <span class="exh-seccount" id="exh-count-extra">0곳</span>
+          <span class="exh-secsub">시간이 되면 들러 볼 만한 곳</span>
+        </div>
+        <div class="exh-grid" id="exh-grid-extra"></div>
+      </section>
+
+      <div class="exh-empty" id="exh-empty" hidden>
+        <b>조건에 맞는 전시가 없습니다.</b><br>지역이나 관람료 필터를 ‘전체’로 바꿔 보세요.
+      </div>
+    </main>
+
+    <!-- 블로그 상세 보기 밴드 -->
+    <section class="exh-cta" aria-label="블로그에서 자세히 보기">
+      <div class="exh-cta-main">
+        <h2 class="exh-cta-t">전시별 관람 포인트와 팁은 블로그에서</h2>
+        <p class="exh-cta-d">이 페이지는 한눈에 보는 요약 카드이고, 전시마다의 한 줄 포인트와 관람 팁은 판24 네이버 블로그에 자세히 정리해 두었습니다.</p>
+      </div>
+      <a class="exh-btn exh-btn--line" data-exh-blog href="https://blog.naver.com/intu669/224537961167" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>
+    </section>
+
+    <!-- 작가·갤러리 배너 -->
+    <section class="exh-banners" aria-label="판24 안내">
+      <p class="exh-banners-lab">PAN24</p>
+      <div class="exh-bgrid">
+        <a class="exh-banner" href="/coa">
+          <span class="exh-banner-top"><span class="exh-banner-t">작품 보증서 발급</span><span class="exh-banner-arrow" aria-hidden="true">→</span></span>
+          <span class="exh-banner-d">전시·작품을 위한 A4 작품 보증서를 무료로 만들고 PDF·PNG로 저장</span>
+        </a>
+        <a class="exh-banner" href="/">
+          <span class="exh-banner-top"><span class="exh-banner-t">맞춤 액자</span><span class="exh-banner-arrow" aria-hidden="true">→</span></span>
+          <span class="exh-banner-d">파주공장 직영, 사이즈·재질·유리까지 맞춤 제작</span>
+        </a>
+        <a class="exh-banner" href="/85">
+          <span class="exh-banner-top"><span class="exh-banner-t">아트프린트</span><span class="exh-banner-arrow" aria-hidden="true">→</span></span>
+          <span class="exh-banner-d">명화 아트프린트로 작품을 완성해 보세요</span>
+        </a>
+        <a class="exh-banner" href="https://www.instagram.com/pan__24/" target="_blank" rel="noopener">
+          <span class="exh-banner-top"><span class="exh-banner-t">인스타그램 @pan__24</span><span class="exh-banner-arrow" aria-hidden="true">→</span></span>
+          <span class="exh-banner-d">판24의 작업물과 신작 소식을 가장 빠르게</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 이미지 출처 안내 (v3) — 명화 PD 4 + 사진 CC 7 · 데이터 credits 배열로 자동 렌더 -->
+    <section class="exh-credits" id="exh-credits" aria-labelledby="exh-credits-h" hidden>
+      <div class="exh-credits-head">
+        <p class="exh-credits-eyebrow">IMAGE CREDITS</p>
+        <h2 class="exh-credits-h" id="exh-credits-h">이미지 출처 안내</h2>
+      </div>
+      <div class="exh-credits-grid">
+        <div class="exh-credits-col">
+          <h3 class="exh-credits-sub">명화 · 퍼블릭 도메인</h3>
+          <ul class="exh-credits-list" id="exh-credits-art"></ul>
+        </div>
+        <div class="exh-credits-col">
+          <h3 class="exh-credits-sub">미술관·전시장 사진 · CC 라이선스</h3>
+          <ul class="exh-credits-list" id="exh-credits-photo"></ul>
+        </div>
+      </div>
+      <p class="exh-credits-note" id="exh-credits-note"></p>
+    </section>
+
+    <p class="exh-foot-note" id="exh-foot-note">안내 기준: 2026년 12월 31일 공식 미술관·갤러리·주최 측 페이지에서 확인했습니다. 기간·관람료·휴관일은 주최 측 사정으로 바뀔 수 있으니 방문 전에 각 전시 공식 안내를 한 번 더 확인해 주세요.</p>
+  </div>
+</div>
+
+<noscript>
+  <p style="max-width:720px;margin:16px auto;padding:0 18px;font-size:14px;line-height:1.7;color:#4A453D;text-align:center;">전시 일정을 화면에 표시하려면 JavaScript가 필요합니다. <a href="https://blog.naver.com/intu669/224537961167" style="color:#046C3B;">블로그에서 자세히 보기 →</a></p>
+</noscript>
+
+<!-- PAN24_DATA_LOADER_START -->
+<script>
+/* 데이터 로더 — GitHub pan24-assets-Public 의 exhibitions/exhibitions-data.js 를 읽는다.
+ * jsDelivr(@main) 실패 시 raw.githubusercontent.com 으로 한 번 더 시도한다.
+ * URL 끝에 KST 날짜 쿼리(?d=YYYYMMDD)를 붙여 jsDelivr @main(브라우저 7일)·브라우저 캐시를 건너뛴다.
+ * 매달 데이터만 커밋하면 이 스니펫은 그대로 둔 채 자동 반영된다(게시하기 0회). */
+(function () {
+  var k = new Date(Date.now() + 9 * 3600 * 1000);   // KST 날짜
+  var bust = '?d=' + k.getUTCFullYear() + ('0' + (k.getUTCMonth() + 1)).slice(-2) + ('0' + k.getUTCDate()).slice(-2);
+  var PRIMARY = 'https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@main/exhibitions/exhibitions-data.js' + bust;
+  var FALLBACK = 'https://raw.githubusercontent.com/seungwuk669-sys/pan24-assets-Public/main/exhibitions/exhibitions-data.js' + bust;
+  if (window.PAN24_EXHIBITIONS_DATA) { window.__pan24ExhBoot && window.__pan24ExhBoot(); return; }
+  var urls = [PRIMARY, FALLBACK];
+  var i = 0;
+  function fail() {
+    var box = document.getElementById('exh-loading');
+    if (box) {
+      box.innerHTML = '전시 일정을 불러오지 못했습니다. 잠시 후 새로고침하거나 <a href="https://blog.naver.com/intu669/224537961167" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a>';
+      box.hidden = false;
+    }
+  }
+  function next() {
+    if (i >= urls.length) { fail(); return; }
+    var u = urls[i++];
+    var s = document.createElement('script');
+    s.src = u;
+    s.async = true;
+    s.onload = function () {
+      if (window.PAN24_EXHIBITIONS_DATA) {
+        // thumbs/*.webp 도 데이터 파일과 같은 폴더(exhibitions/)에서 읽는다
+        window.PAN24_EXH_BASE = u.replace(/[^/]*$/, '');
+        window.__pan24ExhBoot && window.__pan24ExhBoot();
+      }
+      else { next(); }
+    };
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+<!-- PAN24_DATA_LOADER_END -->
+
+<script>
+/* 판24 전시 일정 렌더러 — window.PAN24_EXHIBITIONS_DATA 만 읽어 화면을 그린다. */
+(function () {
+  var REGIONS = ['전체', '서울', '파주', '일산'];
+  var ADS = ['전체', '무료', '유료'];
+  var state = { month: null, region: '전체', admission: '전체' };
+  var months = [];
+  var booted = false;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function api() { return window.PAN24_EXHIBITIONS_DATA || null; }
+
+  function ensureFonts() {
+    try {
+      var has = false;
+      document.querySelectorAll('link[href]').forEach(function (l) { if (/pretendard/i.test(l.getAttribute('href') || '')) has = true; });
+      if (!has && document.fonts) { try { document.fonts.forEach(function (ff) { if (/pretendard/i.test(ff.family || '')) has = true; }); } catch (e) {} }
+      if (!has) {
+        var pf = document.createElement('link');
+        pf.rel = 'stylesheet';
+        pf.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';
+        document.head.appendChild(pf);
+      }
+    } catch (e) {}
+  }
+
+  /* 아임웹 고정 GNB 높이만큼 본문 첫 줄을 내린다 */
+  function syncGnb() {
+    var h = 0;
+    try {
+      var vw = window.innerWidth || document.documentElement.clientWidth || 1200;
+      var root = $('pan24-exh-root');
+      var cands = document.querySelectorAll('#doz_header_wrap, #doz_header, ._fixed_header_sec, ._fixed_header_section, .fixed_transform');
+      Array.prototype.forEach.call(cands, function (el) {
+        if (root && root.contains(el)) return;
+        var cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
+        var r = el.getBoundingClientRect();
+        if (r.height <= 0 || r.height > 340 || r.width < vw * 0.5) return;
+        if ((cs.position === 'fixed' || cs.position === 'sticky') && r.top < 340 && r.bottom > 0) h = Math.max(h, Math.round(r.bottom));
+      });
+    } catch (e) {}
+    document.documentElement.style.setProperty('--pan24-exh-gnb-h', h + 'px');
+  }
+
+  function countBy(list, key, val) {
+    if (val === '전체') return list.length;
+    return list.filter(function (it) { return it[key] === val; }).length;
+  }
+
+  function mrow(label, val) {
+    if (!val) return '';
+    return '<div class="exh-mrow"><b>' + esc(label) + '</b><span>' + esc(val) + '</span></div>';
+  }
+
+  /* 카드 우측 상단 비주얼(v3) —
+   *   ① 실사 썸네일: visual.type === 'image' → thumbs/<id>.webp (4:5 440×550 WebP).
+   *      로더가 정한 window.PAN24_EXH_BASE(데이터 파일과 같은 폴더)를 앞에 붙인다(로컬 프리뷰는 상대경로 그대로).
+   *   ② 날짜 티켓 박스: visual.type === 'ticket' → 도형 0개, 종이 티켓 타이포그래피(작은 라벨 · 큰 숫자 · 점선 아래 작은 글자).
+   *      무료 전시(it.free)는 하단 글자를 #046C3B(FREE 색)로 표시한다.
+   *   visual 이 없는 새 전시는 시작일/종료일로 기본 티켓을 자동으로 만든다. */
+  var MONTHS_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+  function ticketOf(it, m) {
+    var v = (it && it.visual) || {};
+    if (v.type === 'ticket') {
+      return { top: String(v.top || 'OPEN'), big: String(v.big || ''), bottom: String(v.bottom || '') };
+    }
+    var yk = (m && m.key) || '';
+    var s = it.start || '', e = it.end || '';
+    var mi = parseInt(s.slice(5, 7), 10) - 1;
+    if (s.slice(0, 7) === yk) return { top: MONTHS_EN[mi] || 'OPEN', big: s.slice(8, 10), bottom: '' };
+    return { top: 'NOW', big: e ? e.slice(5, 7) + '.' + e.slice(8, 10) : '', bottom: '마감' };
+  }
+
+  function visualHtml(it, m) {
+    var v = (it && it.visual) || {};
+    if (v.type === 'image' && v.src) {
+      var base = window.PAN24_EXH_BASE || '';
+      var src = /^https?:\/\//.test(v.src) ? v.src : base + v.src;
+      return '<div class="exh-thumb">' +
+        '<img src="' + esc(src) + '" alt="' + esc(v.alt || it.name) + '" width="440" height="550" loading="lazy" decoding="async">' +
+      '</div>';
+    }
+    var t = ticketOf(it, m);
+    var bigCls = 'exh-ticket-big' + (t.big.length > 2 ? ' is-long' : '');
+    var botTxt = t.bottom || (it.free ? 'FREE' : '');
+    var botCls = 'exh-ticket-bot' + (it.free ? ' is-free' : '');
+    return '<div class="exh-ticket" aria-hidden="true">' +
+      '<div class="exh-ticket-top">' +
+        '<span class="exh-ticket-lab">' + esc(t.top) + '</span>' +
+        '<span class="' + bigCls + '">' + esc(t.big) + '</span>' +
+      '</div>' +
+      '<div class="' + botCls + '">' + esc(botTxt) + '</div>' +
+    '</div>';
+  }
+
+  /* 하단 '이미지 출처 안내' — 데이터 credits 배열(명화 PD · 사진 CC)로 렌더.
+   * CC BY-SA(sa:true)는 항목마다 '동일조건 변경허락' 문구를 함께 적고, 크롭·리사이즈 변경 표시는 하단 공통 안내에 적는다. */
+  function creditItem(c) {
+    var sep = ' <span class="exh-cr-sep" aria-hidden="true">·</span> ';
+    var parts = [];
+    parts.push('<b>' + esc(c.name) + '</b>');
+    if (c.kind === 'art') {
+      var by = [c.artist, c.year].filter(Boolean).join(', ');
+      if (by) parts.push(esc(by));
+      if (c.collection) parts.push(esc(c.collection));
+      if (c.note) parts.push('<span class="exh-cr-note">' + esc(c.note) + '</span>');
+      if (c.license) parts.push(c.licenseUrl ? '<a href="' + esc(c.licenseUrl) + '" target="_blank" rel="noopener license">' + esc(c.license) + '</a>' : esc(c.license));
+      if (c.source) parts.push('<a href="' + esc(c.source) + '" target="_blank" rel="noopener"' + (c.sourceTitle ? ' title="' + esc(c.sourceTitle) + '"' : '') + '>Wikimedia Commons</a>');
+    } else {
+      if (c.author) parts.push('사진: ' + esc(c.author));
+      if (c.license) parts.push(c.licenseUrl ? '<a href="' + esc(c.licenseUrl) + '" target="_blank" rel="noopener license">' + esc(c.license) + '</a>' : esc(c.license));
+      if (c.sa) parts.push('<span class="exh-cr-sa">동일조건 변경허락</span>');
+      if (c.source) parts.push('<a href="' + esc(c.source) + '" target="_blank" rel="noopener"' + (c.sourceTitle ? ' title="' + esc(c.sourceTitle) + '"' : '') + '>Wikimedia Commons</a>');
+    }
+    return '<li>' + parts.join(sep) + '</li>';
+  }
+
+  function fillCredits(d) {
+    var box = $('exh-credits'); if (!box) return;
+    var cs = (d && d.credits) || [];
+    if (!cs.length) { box.hidden = true; return; }
+    var art = cs.filter(function (c) { return c.kind === 'art'; });
+    var photo = cs.filter(function (c) { return c.kind !== 'art'; });
+    $('exh-credits-art').innerHTML = art.map(creditItem).join('');
+    $('exh-credits-photo').innerHTML = photo.map(creditItem).join('');
+    $('exh-credits-note').textContent = d.creditsNote || '';
+    box.hidden = false;
+  }
+
+  function cardHtml(it, m) {
+    var feeCls = it.free ? 'exh-bd--free' : 'exh-bd--paid';
+    var priceCls = it.free ? 'is-free' : 'is-paid';
+    var closedCls = /확인 필요/.test(it.closedShort || '') ? 'is-check' : '';
+    var price = esc(it.priceShort) + (it.earlybirdShort ? '<span class="exh-early">' + esc(it.earlybirdShort) + '</span>' : '');
+    var more = [];
+    more.push(mrow('운영시간', it.hours));
+    more.push(mrow('관람료', it.priceFull));
+    if (it.earlybird && it.earlybird !== '없음') more.push(mrow('얼리버드', it.earlybird));
+    more.push(mrow('예매', it.booking));
+    more.push(mrow('휴관일', it.closed));
+    more.push(mrow('확인', it.status));
+    if (it.note) more.push(mrow('참고', it.note));
+    more.push(mrow('주소', it.address));
+    return '<article class="exh-card" data-id="' + esc(it.id) + '" data-region="' + esc(it.region) + '" data-admission="' + esc(it.admission) + '">' +
+      '<div class="exh-card-head">' +
+        '<div class="exh-card-headtext">' +
+          '<div class="exh-card-top"><span class="exh-bd exh-bd--area">' + esc(it.region) + '</span><span class="exh-bd ' + feeCls + '">' + esc(it.admission) + '</span></div>' +
+          '<h3 class="exh-name"><a href="' + esc(it.url) + '" target="_blank" rel="noopener" title="' + esc(it.fullName) + '">' + esc(it.name) + '</a></h3>' +
+        '</div>' +
+        visualHtml(it, m) +
+      '</div>' +
+      '<dl class="exh-dl">' +
+        '<div><dt>기간</dt><dd>' + esc(it.period) + '</dd></div>' +
+        '<div><dt>장소</dt><dd>' + esc(it.venue) + '</dd></div>' +
+        '<div><dt>관람료</dt><dd class="' + priceCls + '">' + price + '</dd></div>' +
+        '<div><dt>휴관</dt><dd class="' + closedCls + '">' + esc(it.closedShort) + '</dd></div>' +
+      '</dl>' +
+      '<div class="exh-card-end">' +
+        '<div class="exh-card-foot"><a class="exh-official" href="' + esc(it.url) + '" target="_blank" rel="noopener">공식 사이트 확인 →</a></div>' +
+        '<details class="exh-more"><summary>관람 정보 더 보기</summary><div class="exh-more-body">' + more.join('') + '</div></details>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function buildStatic() {
+    var tabs = $('exh-tabs'), reg = $('exh-region-chips'), adm = $('exh-adm-chips');
+    tabs.innerHTML = months.map(function (m) {
+      var n = m.items.length;
+      var sel = m.key === state.month;
+      return '<button type="button" class="exh-tab" role="tab" data-month="' + esc(m.key) + '" aria-selected="' + (sel ? 'true' : 'false') + '">' +
+        esc(m.label) + '<span class="exh-cnt">(' + n + ')</span></button>';
+    }).join('');
+    reg.innerHTML = REGIONS.map(function (r) {
+      return '<button type="button" class="exh-chip" data-region="' + esc(r) + '" aria-pressed="' + (r === state.region ? 'true' : 'false') + '">' +
+        esc(r) + '<span class="exh-cnt">0</span></button>';
+    }).join('');
+    adm.innerHTML = ADS.map(function (a) {
+      var extra = a === '무료' ? ' exh-chip--free' : '';
+      return '<button type="button" class="exh-chip' + extra + '" data-admission="' + esc(a) + '" aria-pressed="' + (a === state.admission ? 'true' : 'false') + '">' +
+        esc(a) + '<span class="exh-cnt">0</span></button>';
+    }).join('');
+
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-month]'); if (!b) return;
+      state.month = b.getAttribute('data-month'); render();
+    });
+    reg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-region]'); if (!b) return;
+      state.region = b.getAttribute('data-region'); render();
+    });
+    adm.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-admission]'); if (!b) return;
+      state.admission = b.getAttribute('data-admission'); render();
+    });
+  }
+
+  function curMonth() {
+    for (var i = 0; i < months.length; i++) if (months[i].key === state.month) return months[i];
+    return months[months.length - 1];
+  }
+
+  function render() {
+    var m = curMonth();
+    if (!m) return;
+    var items = m.items;
+
+    // 탭 상태
+    document.querySelectorAll('#exh-tabs [data-month]').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-month') === m.key ? 'true' : 'false');
+    });
+    $('exh-month-note').textContent = m.title + ' · ' + items.length + '곳 · 공식 안내 확인';
+
+    // 칩 카운트(다른 필터와의 교차 건수) + 상태
+    document.querySelectorAll('#exh-region-chips [data-region]').forEach(function (b) {
+      var r = b.getAttribute('data-region');
+      var list = items.filter(function (it) { return state.admission === '전체' || it.admission === state.admission; });
+      var n = countBy(list, 'region', r);
+      b.setAttribute('aria-pressed', r === state.region ? 'true' : 'false');
+      b.setAttribute('data-zero', n === 0 && r !== '전체' ? '1' : '0');
+      b.querySelector('.exh-cnt').textContent = n;
+    });
+    document.querySelectorAll('#exh-adm-chips [data-admission]').forEach(function (b) {
+      var a = b.getAttribute('data-admission');
+      var list = items.filter(function (it) { return state.region === '전체' || it.region === state.region; });
+      var n = countBy(list, 'admission', a);
+      b.setAttribute('aria-pressed', a === state.admission ? 'true' : 'false');
+      b.setAttribute('data-zero', n === 0 && a !== '전체' ? '1' : '0');
+      b.querySelector('.exh-cnt').textContent = n;
+    });
+
+    var filtered = items.filter(function (it) {
+      return (state.region === '전체' || it.region === state.region) &&
+             (state.admission === '전체' || it.admission === state.admission);
+    });
+    var isFiltered = state.region !== '전체' || state.admission !== '전체';
+    $('exh-sum').innerHTML = isFiltered
+      ? '조건에 맞는 전시 <b>' + filtered.length + '</b>곳 <span class="exh-sum-total">· 전체 ' + items.length + '곳</span>'
+      : '전시 <b>' + filtered.length + '</b>곳';
+
+    var main = filtered.filter(function (it) { return it.group === 'main'; });
+    var extra = filtered.filter(function (it) { return it.group !== 'main'; });
+
+    $('exh-grid-main').innerHTML = main.map(function (it) { return cardHtml(it, m); }).join('');
+    $('exh-grid-extra').innerHTML = extra.map(function (it) { return cardHtml(it, m); }).join('');
+    $('exh-count-main').textContent = main.length + '곳';
+    $('exh-count-extra').textContent = extra.length + '곳';
+    $('exh-sec-main').hidden = main.length === 0;
+    $('exh-sec-extra').hidden = extra.length === 0;
+    $('exh-empty').hidden = filtered.length !== 0;
+
+    if (typeof window.__pan24ExhRenderLog === 'function') {
+      try { window.__pan24ExhRenderLog({ month: m.key, region: state.region, admission: state.admission, total: items.length, shown: filtered.length, main: main.length, extra: extra.length }); } catch (e) {}
+    }
+  }
+
+  function injectJsonLd(d) {
+    try {
+      var all = [];
+      months.forEach(function (m) { m.items.forEach(function (it) { all.push(it); }); });
+      var ld = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: '전시 일정 | 판24',
+        url: 'https://www.pan24.com/exhibitions',
+        description: '서울·파주·일산에서 볼 수 있는 미술 전시 일정을 기간·관람료·휴관일까지 공식 안내로 확인해 정리한 판24 전시 일정 페이지입니다.',
+        inLanguage: 'ko-KR',
+        isPartOf: { '@type': 'WebSite', name: '판24', url: 'https://www.pan24.com/' },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: all.length,
+          itemListElement: all.map(function (it, idx) {
+            var ev = {
+              '@type': 'Event',
+              name: it.fullName || it.name,
+              startDate: it.start,
+              endDate: it.end,
+              eventStatus: 'https://schema.org/EventScheduled',
+              location: { '@type': 'Place', name: it.venue, address: it.address },
+              url: it.url,
+              offers: { '@type': 'Offer', price: it.priceKrw, priceCurrency: 'KRW', isAccessibleForFree: !!it.free, url: it.url }
+            };
+            return { '@type': 'ListItem', position: idx + 1, item: ev };
+          })
+        }
+      };
+      var old = document.getElementById('pan24-exh-jsonld');
+      if (old) old.remove();
+      var s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.id = 'pan24-exh-jsonld';
+      s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    } catch (e) {}
+  }
+
+  function boot() {
+    if (booted) return;
+    var d = api();
+    if (!d || !d.months || !d.months.length) return;
+    booted = true;
+    months = d.months.slice().sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; });
+    state.month = months[months.length - 1].key;
+
+    // 블로그 링크·기준일을 데이터 값으로 동기화
+    if (d.blogUrl) document.querySelectorAll('#pan24-exh-root [data-exh-blog]').forEach(function (a) { a.href = d.blogUrl; });
+    if (d.verifiedOn) {
+      var y = d.verifiedOn.split('-');
+      $('exh-hero-meta').textContent = '기준일 ' + y[0] + '.' + parseInt(y[1], 10) + '.' + parseInt(y[2], 10) + ' · 공식 안내 확인';
+      $('exh-foot-note').textContent = '안내 기준: ' + y[0] + '년 ' + parseInt(y[1], 10) + '월 ' + parseInt(y[2], 10) + '일 공식 미술관·갤러리·주최 측 페이지에서 확인했습니다. 기간·관람료·휴관일은 주최 측 사정으로 바뀔 수 있으니 방문 전에 각 전시 공식 안내를 한 번 더 확인해 주세요.';
+    }
+
+    $('exh-loading').hidden = true;
+    $('exh-bar').hidden = false;
+    buildStatic();
+    render();
+    fillCredits(d);
+    injectJsonLd(d);
+    syncGnb();
+    window.addEventListener('resize', syncGnb);
+    window.addEventListener('scroll', syncGnb, { passive: true });
+  }
+
+  window.__pan24ExhBoot = boot;
+  ensureFonts();
+  if (window.PAN24_EXHIBITIONS_DATA) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  }
+})();
+</script>
