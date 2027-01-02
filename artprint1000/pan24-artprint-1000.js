@@ -10,6 +10,9 @@
      CATS · CLEAN 에 컬렉션 28개(640 패치 10종 + 신규 18종, 각 20점)를 등록하고
      컬렉션을 3그룹(명화·클래식 16 / 풍경·공간 5 / 모던·트렌디 29)으로 재배열한 뒤
      사이드바·알약·바텀시트·컬렉션 화면·그룹 표기를 다시 그린다.
+   · 2027-01-02e: 작품 넘겨보기(1번 풀세트) 추가 — 주문서·라이트박스 좌우 화살표 · 순서 카운터(1 / 20) ·
+     같은 컬렉션 20점 썸네일(PC 5열 그리드 · 모바일 1줄 가로 스크롤) · PC 키보드 ←/→ · 모바일 좌우 스와이프.
+     옵션(state) 유지 · history.pushState 없이 replaceState 로 현재 스냅샷 work 만 갱신.
    · 기존 가격·주문 로직·CSS·HTML 은 건드리지 않는다(추가만). 같은 스크립트가 두 번 실행돼도 1회만 적용. */
 (function () {
   'use strict';
@@ -245,7 +248,7 @@
     /* 이미 적용됐으면(새 컬렉션이 모두 있으면) 아무 것도 하지 않는다 */
     var missing = 0;
     for (i = 0; i < NEW_CATS.length; i++) { if (!findCat(cats, NEW_CATS[i].key)) missing++; }
-    if (missing === 0) return true;
+    if (missing === 0) { try { installNav(api); } catch (eN0) { logErr(eN0); } return true; }
 
     /* 1) clean 스프라이트 등록 — file 에 절대 URL 을 넣으면 p24CdnUrl_() 가 그대로 사용(ASSET_MAP 미등록 파일은 ASSET+file) */
     for (i = 0; i < NEW_CATS.length; i++) {
@@ -308,6 +311,7 @@
     try { if (typeof api.syncNav === 'function') api.syncNav(false); } catch (e3) {}
     installTextObserver(api);
     fixCollectionTexts(api);
+    try { installNav(api); } catch (eN1) { logErr(eN1); }
     return true;
   }
 
@@ -332,5 +336,465 @@
     }, 20);
     window.addEventListener('load', function () { if (window.__pan24) { try { apply(window.__pan24); } catch (e) { logErr(e); } } });
   }
+  /* ════════════════════════════════════════════════════════════════════════
+     2027-01-02e · 작품 넘겨보기 (대표님 확정 '1번 풀세트')
+     · 주문서(#view-order): 좌우 화살표 · 순서 카운터(1 / 20) · 같은 컬렉션 20점 썸네일
+       (PC 7열 그리드 / 모바일 46px 1줄 가로 스크롤) · PC 키보드 ←/→ · 모바일 좌우 스와이프
+     · 크게 보기(#lightbox): 좌우 화살표 · 카운터 · 키보드 ←/→ · 스와이프
+     · 고른 옵션(state.type/colors/size/wire/easel/qty)은 그대로 두고 state.work 만 바꾼다.
+     · 히스토리는 pushState 를 쌓지 않고 현재 스냅샷의 work 만 replaceState 로 갱신한다
+       (라이트박스에서 넘긴 뒤 닫아도 보던 작품이 주문서에 그대로 남는다).
+     ════════════════════════════════════════════════════════════════════════ */
+  var NAV_READY = false;
+  var NAV_API = null;
+  var NAV_PENDING_CLOSE_WORK = null;
+  var NAV_SWIPED_AT = 0;
+
+  var NAV_CSS = [
+    '/* 2027-01-02e · 작품 넘겨보기 (이전/다음 화살표 · 순서 카운터 · 20점 썸네일 · 스와이프 · 키보드) */',
+    'html #pan24-artprint-gallery-440 .p24g-figbox{position:relative;}',
+    'html #pan24-artprint-gallery-440 .p24g-figbox .artpanel__fig{margin:0;}',
+    'html #pan24-artprint-gallery-440 .p24g-arrow{position:absolute; top:50%; transform:translateY(-50%); z-index:6; width:40px; height:40px; padding:0; border-radius:999px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.94); color:#18181B; border:1.5px solid rgba(24,24,27,.26); box-shadow:0 4px 14px -4px rgba(24,24,27,.42), 0 1px 2px rgba(24,24,27,.12); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .14s ease, border-color .14s ease, box-shadow .14s ease, transform .12s ease;}',
+    'html #pan24-artprint-gallery-440 .p24g-arrow--prev{left:6px;}',
+    'html #pan24-artprint-gallery-440 .p24g-arrow--next{right:6px;}',
+    'html #pan24-artprint-gallery-440 .p24g-arrow svg{display:block; pointer-events:none;}',
+    'html #pan24-artprint-gallery-440 .p24g-arrow:hover{background:#fff; border-color:#18181B;}',
+    'html #pan24-artprint-gallery-440 .p24g-arrow:active{transform:translateY(-50%) scale(.93);}',
+    'html #pan24-artprint-gallery-440 .p24g-arrow:focus-visible{outline:2.5px solid #18181B; outline-offset:2px;}',
+    'html #pan24-artprint-gallery-440 .p24g-counter{position:absolute; left:10px; bottom:10px; z-index:5; pointer-events:none; display:inline-flex; align-items:center; height:28px; padding:0 12px; border-radius:999px; background:rgba(24,24,27,.82); color:#fff; font-size:13px; font-weight:600; letter-spacing:.01em; font-variant-numeric:tabular-nums; line-height:1; white-space:nowrap; box-shadow:0 4px 12px -4px rgba(0,0,0,.45);}',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs-wrap{position:relative; margin-top:12px; padding-top:12px; border-top:1px solid var(--line2);}',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs{position:relative; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:5px;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumb{appearance:none; -webkit-appearance:none; margin:0; padding:0; min-width:0; aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; background:#FBF9F5; border:2px solid transparent; border-radius:7px; cursor:pointer; overflow:hidden; -webkit-tap-highlight-color:transparent; transition:border-color .12s ease, box-shadow .12s ease, background .12s ease, transform .1s ease;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumb svg{display:block; width:auto; height:auto; max-width:88%; max-height:88%; pointer-events:none; -webkit-user-drag:none;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumb:hover{border-color:#C9C2B4;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumb:active{transform:scale(.95);}',
+    'html #pan24-artprint-gallery-440 .p24g-thumb[aria-current="true"]{border-color:#18181B; background:#FFFFFF; box-shadow:0 0 0 1px #18181B, 0 6px 14px -8px rgba(24,24,27,.6);}',
+    'html #pan24-artprint-gallery-440 .p24g-thumb:focus-visible{outline:2.5px solid #18181B; outline-offset:2px;}',
+    'html #pan24-artprint-gallery-440 .lightbox__stage{position:relative;}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav{position:absolute; top:50%; transform:translateY(-50%); z-index:6; width:44px; height:44px; padding:0; border-radius:999px; display:flex; align-items:center; justify-content:center; background:rgba(22,22,25,.58); color:#fff; border:1.5px solid rgba(255,255,255,.42); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); box-shadow:0 6px 18px -6px rgba(0,0,0,.7); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .14s ease, border-color .14s ease, transform .12s ease;}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav--prev{left:14px;}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav--next{right:14px;}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav svg{display:block; pointer-events:none;}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav:hover{background:rgba(255,255,255,.24); border-color:rgba(255,255,255,.78);}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav:active{transform:translateY(-50%) scale(.94);}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav:focus-visible{outline:2.5px solid #fff; outline-offset:2px;}',
+    'html #pan24-artprint-gallery-440 .lightbox__count{flex-shrink:0; display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); color:#fff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:.01em; line-height:1; white-space:nowrap;}',
+    '@media (max-width:860px){',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs-wrap{margin-left:-10px; margin-right:-10px;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs-wrap::before, html #pan24-artprint-gallery-440 .p24g-thumbs-wrap::after{content:""; position:absolute; top:12px; bottom:0; width:16px; z-index:3; pointer-events:none;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs-wrap::before{left:0; background:linear-gradient(to right, #fff 15%, rgba(255,255,255,0));}',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs-wrap::after{right:0; background:linear-gradient(to left, #fff 15%, rgba(255,255,255,0));}',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs{display:flex; align-items:center; gap:6px; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity; padding:0 14px 4px;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumbs::-webkit-scrollbar{display:none;}',
+    'html #pan24-artprint-gallery-440 .p24g-thumb{flex:0 0 auto; width:46px; height:46px; aspect-ratio:auto; scroll-snap-align:center;}',
+    '}',
+    '@media (max-width:719px){',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav{width:40px; height:40px;}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav--prev{left:4px;}',
+    'html #pan24-artprint-gallery-440 .p24g-lbnav--next{right:4px;}',
+    'html #pan24-artprint-gallery-440 .lightbox__count{height:24px; font-size:12.5px; padding:0 9px;}',
+    'html #pan24-artprint-gallery-440 .p24g-counter{height:26px; font-size:12.5px; padding:0 10px; left:8px; bottom:8px;}',
+    '}'
+  ].join('');
+
+  function navChevron(dir) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+      (dir < 0 ? 'M12.4 4.6L7 10l5.4 5.4' : 'M7.6 4.6L13 10l-5.4 5.4') + '"/></svg>';
+  }
+  function navReduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function navById(id) { return document.getElementById(id); }
+  function navLightboxOpen() { var lb = navById('lightbox'); return !!(lb && !lb.hidden); }
+  function navOrderActive() { var vo = navById('view-order'); return !!(vo && vo.classList && vo.classList.contains('is-active')); }
+  function navFocus(el) { if (!el || !el.focus) return; try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } }
+
+  function installNavCss() {
+    if (document.getElementById('pan24-1000-nav-css')) return;
+    var st = document.createElement('style');
+    st.id = 'pan24-1000-nav-css';
+    st.textContent = NAV_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  /* 주문서 왼쪽 작품 패널: #art-fig 를 감싸는 상자(.p24g-figbox)에 화살표·카운터를 둔다.
+     (#art-fig 내부는 renderOrder 가 innerHTML 로 갈아끼우므로 그 안에 버튼을 두면 사라진다) */
+  function buildOrderNav() {
+    var panel = navById('artpanel');
+    var fig = navById('art-fig');
+    if (!panel || !fig) return null;
+    if (navById('p24g-figbox')) return navById('p24g-figbox');
+    var box = document.createElement('div');
+    box.className = 'p24g-figbox';
+    box.id = 'p24g-figbox';
+    fig.parentNode.insertBefore(box, fig);
+    box.appendChild(fig);
+
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'p24g-arrow p24g-arrow--prev';
+    prev.setAttribute('data-p24g-nav', '-1'); prev.setAttribute('aria-label', '이전 작품');
+    prev.innerHTML = navChevron(-1);
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'p24g-arrow p24g-arrow--next';
+    next.setAttribute('data-p24g-nav', '1'); next.setAttribute('aria-label', '다음 작품');
+    next.innerHTML = navChevron(1);
+    box.appendChild(prev); box.appendChild(next);
+
+    var cnt = document.createElement('span');
+    cnt.className = 'p24g-counter'; cnt.id = 'p24g-counter'; cnt.textContent = '1 / 20';
+    box.appendChild(cnt);
+
+    /* 같은 컬렉션 20점 썸네일 줄 — .artpanel__meta 아래 */
+    var meta = panel.querySelector('.artpanel__meta');
+    var wrap = document.createElement('div');
+    wrap.className = 'p24g-thumbs-wrap'; wrap.id = 'p24g-thumbs-wrap';
+    var thumbs = document.createElement('div');
+    thumbs.className = 'p24g-thumbs'; thumbs.id = 'p24g-thumbs';
+    thumbs.setAttribute('role', 'group'); thumbs.setAttribute('aria-label', '같은 컬렉션 작품 목록');
+    wrap.appendChild(thumbs);
+    if (meta && meta.parentNode === panel) panel.insertBefore(wrap, meta.nextSibling);
+    else panel.appendChild(wrap);
+    return box;
+  }
+
+  /* 크게 보기 라이트박스: 스테이지 좌우 화살표 + 상단 바 카운터 */
+  function buildLightboxNav() {
+    var lb = navById('lightbox');
+    var stage = navById('lightbox-stage');
+    if (!lb || !stage) return;
+    if (!stage.querySelector('.p24g-lbnav--prev')) {
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.className = 'p24g-lbnav p24g-lbnav--prev';
+      prev.setAttribute('data-p24g-lbnav', '-1'); prev.setAttribute('aria-label', '이전 작품');
+      prev.innerHTML = navChevron(-1);
+      var next = document.createElement('button');
+      next.type = 'button'; next.className = 'p24g-lbnav p24g-lbnav--next';
+      next.setAttribute('data-p24g-lbnav', '1'); next.setAttribute('aria-label', '다음 작품');
+      next.innerHTML = navChevron(1);
+      stage.appendChild(prev); stage.appendChild(next);
+    }
+    if (!navById('zoom-count')) {
+      var cnt = document.createElement('span');
+      cnt.className = 'lightbox__count'; cnt.id = 'zoom-count'; cnt.textContent = '1 / 20';
+      var idbox = lb.querySelector('.lightbox__id');
+      if (idbox) idbox.appendChild(cnt);
+      else {
+        var bar = lb.querySelector('.lightbox__bar');
+        var x = navById('lightbox-x');
+        if (bar) bar.insertBefore(cnt, x && x.parentNode === bar ? x : null);
+      }
+    }
+  }
+
+  /* 썸네일은 지금 작품 패널이 쓰는 스프라이트와 같은 URL(image href) · 같은 rect(viewBox)로 만든다
+     → 이미 받아 둔 스프라이트를 그대로 잘라 쓰므로 추가 네트워크 요청 0건.
+     컬렉션이 바뀔 때만 다시 만들고, 같은 컬렉션 안에서 작품을 넘길 때는 그대로 둔다. */
+  function ensureThumbs(api) {
+    var box = navById('p24g-thumbs');
+    if (!box) return;
+    var cat = null;
+    try { cat = api.currentCat(); } catch (e) {}
+    if (!cat) return;
+    var ws = (cat.works || []);
+    var curImg = document.querySelector('#art-fig svg.artcrop image') || document.querySelector('#lightbox-fig svg.artcrop image') || document.querySelector('#work-grid svg.artcrop image');
+    var href = curImg ? (curImg.getAttribute('href') || '') : '';
+    var sp = (api.clean && api.clean[cat.key]) ? api.clean[cat.key] : null;
+    if (!href && sp && /^https?:/i.test(sp.file || '')) href = sp.file;
+    if (!href) return;   /* 아직 스프라이트가 렌더되기 전 — 다음 renderOrder 에서 만든다 */
+    if (box.getAttribute('data-cat') === cat.key && box.children.length === ws.length && box.getAttribute('data-href') === href) return;
+    var SW = (sp && sp.w) || 1700, SH = (sp && sp.h) || 1840;
+    var html = '';
+    for (var i = 0; i < ws.length; i++) {
+      var w = ws[i];
+      var r = w.rect || [0, 0, 320, 420];
+      var svgHTML = href ? ('<svg class="artcrop" xmlns="http://www.w3.org/2000/svg" viewBox="' + r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[3] + '"' +
+        ' width="' + r[2] + '" height="' + r[3] + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' +
+        '<image href="' + esc(href) + '" x="0" y="0" width="' + SW + '" height="' + SH + '"/></svg>') : '';
+      html += '<button type="button" class="p24g-thumb" data-p24g-thumb="' + esc(w.code) + '"' +
+        ' aria-current="false" aria-label="' + esc((i + 1) + '번 ' + w.code + ' ' + w.name) + '"' +
+        ' title="' + esc(w.code + ' · ' + w.name) + '">' + svgHTML + '</button>';
+    }
+    box.setAttribute('data-cat', cat.key);
+    box.setAttribute('data-href', href || '');
+    box.innerHTML = html;
+    try { box.scrollLeft = 0; } catch (e2) {}
+  }
+
+  function centerThumb(box, el) {
+    if (!box || !el) return;
+    var max = Math.max(0, box.scrollWidth - box.clientWidth);
+    if (max <= 2) return;
+    var target = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+    target = Math.max(0, Math.min(max, Math.round(target)));
+    try { box.scrollTo({ left: target, behavior: navReduced() ? 'auto' : 'smooth' }); }
+    catch (e) { box.scrollLeft = target; }
+  }
+
+  function updateNavUI(api) {
+    var ws = [];
+    var w = null;
+    try { ws = api.worksOf(api.currentCat()) || []; w = api.currentWork(); } catch (e) {}
+    if (!w) return;
+    var idx = 0;
+    for (var i = 0; i < ws.length; i++) { if (ws[i].code === w.code) { idx = i; break; } }
+    var txt = (idx + 1) + ' / ' + ws.length;
+    var c1 = navById('p24g-counter'); if (c1 && c1.textContent !== txt) c1.textContent = txt;
+    var c2 = navById('zoom-count'); if (c2 && c2.textContent !== txt) c2.textContent = txt;
+    var box = navById('p24g-thumbs');
+    if (!box) return;
+    var cur = null;
+    var btns = box.children;
+    for (var b = 0; b < btns.length; b++) {
+      var el = btns[b];
+      var on = el.getAttribute('data-p24g-thumb') === w.code;
+      var was = el.getAttribute('aria-current') === 'true';
+      if (on !== was) el.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on) cur = el;
+    }
+    if (cur && box.scrollWidth > box.clientWidth + 2) centerThumb(box, cur);
+  }
+
+  function afterRender(api) {
+    if (!NAV_READY || !api) return;
+    try { ensureThumbs(api); } catch (e) { logErr(e); }
+    try { updateNavUI(api); } catch (e2) { logErr(e2); }
+  }
+
+  /* 히스토리: 현재 항목 스냅샷의 work 만 바꾼다(pushState 없음) */
+  function syncHistWork(api) {
+    var code = api.state.work;
+    var h = null;
+    try { h = api.hist ? api.hist() : null; } catch (e) {}
+    if (h && h.cur && h.cur.view === 'order') h.cur.work = code;
+    try {
+      var st = history.state;
+      if (st && typeof st === 'object' && st.__p24g && typeof st.__p24g === 'object') {
+        st.__p24g.work = code;
+        history.replaceState(st, '');
+      } else if (h && h.cur && h.cur.view === 'order') {
+        history.replaceState({ __p24g: h.cur }, '');
+      }
+    } catch (e2) {}
+  }
+
+  function gotoWork(api, code) {
+    var ws = [];
+    try { ws = api.worksOf(api.currentCat()) || []; } catch (e) {}
+    var ok = false;
+    for (var i = 0; i < ws.length; i++) { if (ws[i].code === code) { ok = true; break; } }
+    if (!ok) return false;
+    if (api.state.work === code) { updateNavUI(api); return true; }
+    api.state.work = code;
+    api.renderOrder();
+    syncHistWork(api);
+    if (navLightboxOpen()) {
+      NAV_PENDING_CLOSE_WORK = code;
+      var prevFocus = document.activeElement;
+      api.openLightbox();
+      if (prevFocus && prevFocus !== document.body && document.contains(prevFocus)) navFocus(prevFocus);
+    }
+    updateNavUI(api);
+    return true;
+  }
+
+  function stepWork(api, dir) {
+    var ws = [];
+    try { ws = api.worksOf(api.currentCat()) || []; } catch (e) {}
+    if (ws.length < 2) return false;
+    var w = api.currentWork();
+    var idx = 0;
+    for (var i = 0; i < ws.length; i++) { if (ws[i].code === w.code) { idx = i; break; } }
+    var ni = (idx + (dir > 0 ? 1 : -1) + ws.length) % ws.length;
+    return gotoWork(api, ws[ni].code);
+  }
+
+  /* renderOrder() 는 스니펫 내부(클로저)에서도 직접 불리므로(작품 클릭 openOrder · 옵션 변경 · popstate)
+     API 래핑 대신 #art-code 텍스트 변화를 지켜(마이크로태스크 — 화면에 그리기 전) 화살표 UI 를 맞춘다. */
+  function installRenderObserver(api) {
+    if (window.__PAN24_ARTPRINT_NAV_OBS__) return;
+    if (typeof MutationObserver === 'undefined') return;
+    var codeEl = navById('art-code');
+    if (!codeEl) return;
+    window.__PAN24_ARTPRINT_NAV_OBS__ = true;
+    var scheduled = false;
+    var run = function () {
+      scheduled = false;
+      try { afterRender(api); } catch (e) { logErr(e); }
+    };
+    var mo = new MutationObserver(function () {
+      if (scheduled) return;
+      scheduled = true;
+      if (typeof Promise !== 'undefined') Promise.resolve().then(run); else setTimeout(run, 0);
+    });
+    mo.observe(codeEl, { childList: true, characterData: true, subtree: true });
+    var vo = navById('view-order');
+    if (vo) mo.observe(vo, { attributes: true, attributeFilter: ['class'] });
+    var lb = navById('lightbox');
+    if (lb) mo.observe(lb, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  function attachNavApi(api) {
+    /* 검증·내부용 읽기/실행 훅 (화면 동작에 영향 없음) */
+    api.navWork = function (dir) { return stepWork(api, dir); };
+    api.gotoWork = function (code) { return gotoWork(api, code); };
+  }
+
+  /* 좌우 스와이프 — 수평 이동 ≥40px 이고 |dx| > |dy| * 1.3 일 때만 작품 전환(세로 스크롤 방해 금지) */
+  function addNavSwipe(el, api, ignoreSel) {
+    if (!el) return;
+    var sx = 0, sy = 0, tracking = false, axis = null;
+    el.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+      if (ignoreSel && e.target && e.target.closest && e.target.closest(ignoreSel)) { tracking = false; return; }
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true; axis = null;
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!tracking) return;
+      var t = e.touches && e.touches[0]; if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (!axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+    }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (axis !== 'x') return;
+      var t = (e.changedTouches && e.changedTouches[0]) || null;
+      if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 40) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.3) return;
+      NAV_SWIPED_AT = Date.now();
+      stepWork(api, dx < 0 ? 1 : -1);
+    }, { passive: true });
+    el.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+  }
+
+  function navKeyAllowed(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return false;
+    if (navLightboxOpen()) return true;
+    if (!navOrderActive()) return false;
+    var m = navById('modal'); if (m && !m.hidden) return false;
+    var sh = navById('p24g-allsheet'); if (sh && !sh.hidden) return false;
+    var ae = document.activeElement;
+    if (ae && ae.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
+    if (ae && ae.isContentEditable) return false;
+    return true;
+  }
+
+  /* 캡처 단계에서 ←/→ · 라이트박스 Tab 을 먼저 받아 다른 핸들러보다 앞에서 처리한다 */
+  function onNavKeyDown(e) {
+    if (!NAV_READY || !NAV_API) return;
+    var api = NAV_API;
+    var key = e.key;
+    if (key === 'Tab') {
+      if (!navLightboxOpen()) return;
+      var list = [navById('lightbox-x'), document.querySelector('.p24g-lbnav--prev'), document.querySelector('.p24g-lbnav--next')]
+        .filter(function (el) { return !!(el && el.getClientRects && el.getClientRects().length); });
+      if (!list.length) return;
+      var i = list.indexOf(document.activeElement);
+      var n = e.shiftKey ? (i <= 0 ? list.length - 1 : i - 1) : (i === -1 || i >= list.length - 1 ? 0 : i + 1);
+      e.preventDefault(); e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      navFocus(list[n]);
+      return;
+    }
+    if (key === 'ArrowLeft' || key === 'ArrowRight') {
+      if (!navKeyAllowed(e)) return;
+      e.preventDefault(); e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      stepWork(api, key === 'ArrowRight' ? 1 : -1);
+    }
+  }
+
+  function bindNavEvents(api) {
+    var box = navById('p24g-figbox');
+    var stage = navById('lightbox-stage');
+    var thumbs = navById('p24g-thumbs');
+
+    /* 주문서 화살표 — 캡처 단계에서 스와이프 직후의 클릭(라이트박스 오작동)을 막고, 버튼 클릭을 받는다 */
+    if (box) {
+      box.addEventListener('click', function (e) {
+        if (Date.now() - NAV_SWIPED_AT < 450) {
+          var t = e.target;
+          if (!(t && t.closest && t.closest('[data-p24g-nav]'))) {
+            e.preventDefault(); e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            return;
+          }
+        }
+        var b = e.target && e.target.closest ? e.target.closest('[data-p24g-nav]') : null;
+        if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        stepWork(api, Number(b.getAttribute('data-p24g-nav')));
+      }, true);
+    }
+    /* 썸네일 클릭 */
+    if (thumbs) {
+      thumbs.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-p24g-thumb]') : null;
+        if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        gotoWork(api, b.getAttribute('data-p24g-thumb'));
+      });
+    }
+    /* 라이트박스 화살표 */
+    if (stage) {
+      stage.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-p24g-lbnav]') : null;
+        if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        stepWork(api, Number(b.getAttribute('data-p24g-lbnav')));
+      }, true);
+      stage.addEventListener('click', function (e) {
+        if (Date.now() - NAV_SWIPED_AT < 450) {
+          var t = e.target;
+          if (t && t.closest && t.closest('[data-p24g-lbnav]')) return;
+          e.preventDefault(); e.stopPropagation();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        }
+      }, true);
+      /* 라이트박스 스테이지 전체(#lightbox-fig 포함)에서 스와이프 — 한 번만 등록(중복 이동 방지) */
+      addNavSwipe(stage, api, '[data-p24g-lbnav]');
+    }
+    addNavSwipe(navById('art-fig'), api, null);
+
+    document.addEventListener('keydown', onNavKeyDown, true);
+
+    /* 라이트박스에서 작품을 넘긴 뒤 닫히면(popstate) 주문서·히스토리를 방금 보던 작품으로 맞춘다.
+       스니펫의 popstate 핸들러(먼저 등록)가 끝난 뒤 실행된다. */
+    window.addEventListener('popstate', function () {
+      try {
+        if (!NAV_READY || !NAV_API) return;
+        if (NAV_PENDING_CLOSE_WORK) {
+          var w = NAV_PENDING_CLOSE_WORK;
+          NAV_PENDING_CLOSE_WORK = null;
+          if (!navLightboxOpen() && navOrderActive()) {
+            if (api.state.work !== w) { api.state.work = w; api.renderOrder(); }
+            syncHistWork(api);
+          }
+        }
+        afterRender(api);
+      } catch (e) { logErr(e); }
+    });
+  }
+
+  function installNav(api) {
+    if (NAV_READY) return;
+    if (!api || !api.state || typeof api.renderOrder !== 'function' || typeof api.openLightbox !== 'function' || typeof api.fitLightbox !== 'function') return;
+    if (!document.getElementById('pan24-artprint-gallery-440')) return;
+    if (!document.getElementById('artpanel') || !document.getElementById('art-fig') || !document.getElementById('lightbox') || !document.getElementById('lightbox-stage')) return;
+    installNavCss();
+    if (!buildOrderNav()) return;
+    buildLightboxNav();
+    NAV_API = api;
+    NAV_READY = true;
+    attachNavApi(api);
+    installRenderObserver(api);
+    bindNavEvents(api);
+    afterRender(api);
+  }
+
   hook();
 })();
