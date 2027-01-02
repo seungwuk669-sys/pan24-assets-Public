@@ -1,4 +1,5 @@
 /* PAN24 /85 아트프린트 640점 확장 패치 (2027-01-02 · 500점 + 1차 7종 140점 = 640점 · 32개 컬렉션 · 3그룹)
+   · 2027-01-02 14:27 추가: <style id="pan24-640-pc-nav-tight"> 1블록 — PC 사이드바 세로 행간·패딩 축소 + '해상도 주의' 배지·#size-warn 숨김
    · origin: https://cdn.jsdelivr.net/gh/seungwuk669-sys/pan24-assets-Public@1b5d14b38ee91ba602a7f76a85f78accf5afd457/artprint640/pan24-artprint-640.js
    · /85 페이지의 인라인 갤러리 스니펫(440점 · v19.10)이 실행될 때 window.__pan24 를 가로채
      CATS · CLEAN 에 새 컬렉션 10개(세잔·뭉크·몬드리안·호쿠사이·지중해·보트·시골·내추럴·보헤미안·오언존스, 각 20점)를 추가하고
@@ -52,6 +53,54 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function findCat(cats, key) { for (var i = 0; i < cats.length; i++) if (cats[i].key === key) return cats[i]; return null; }
   function logErr(e) { try { console.error('[pan24-artprint-640]', e); } catch (_) {} }
+
+  /* ── 2027-01-02 대표님 추가 지시 (같은 <style id="pan24-640-pc-nav-tight"> 1블록) ──
+     1) PC(≥1024px) 우측 카테고리 사이드바 세로 행간·패딩만 살짝 축소 — "pc버전 카테고리 세로행간으루조금 줄여도 될듯"
+        · 글씨 크기(font-size 14px)는 그대로(노안 가독성) · 세로 패딩·행간·간격만 줄임
+        · 모바일 바텀시트(.p24g-sheet__*)·터치 타깃은 건드리지 않는다(@media (min-width:1024px) 한정)
+     2) 규격 선택 칩의 '해상도 주의' 배지 숨김 — "해상도 주의 배지 삭제" / "권장사이즈만 표기"
+        · .size__warn 은 와이드 작품의 '주문제작' 배지와 같은 클래스라, 텍스트가 '해상도 주의'인 것만 p24g-dpi-badge-off 로 숨긴다
+     3) 하단 주황 경고문 #size-warn 숨김 · #art-max(권장 최대 A1 …)는 그대로 유지 */
+  var UI_PATCH_CSS = [
+    '@media (min-width:1024px){',
+    'html #pan24-artprint-gallery-440 .p24g-side{padding:12px 10px 10px;}',
+    'html #pan24-artprint-gallery-440 .p24g-side__head{padding:1px 8px 8px;margin-bottom:4px;}',
+    'html #pan24-artprint-gallery-440 .p24g-side__grp{padding:6px 8px 3px;}',
+    'html #pan24-artprint-gallery-440 .p24g-side__list{gap:1px;}',
+    'html #pan24-artprint-gallery-440 .p24g-side__btn{min-height:28px;padding:4px 9px 4px 10px;line-height:1.25;}',
+    '}',
+    'html #pan24-artprint-gallery-440 #size-warn{display:none!important;}',
+    'html #pan24-artprint-gallery-440 .size__warn.p24g-dpi-badge-off{display:none!important;}'
+  ].join('');
+
+  function markDpiBadges() {
+    var box = document.getElementById('size-chips');
+    if (!box) return;
+    var ws = box.querySelectorAll('.size__warn');
+    for (var i = 0; i < ws.length; i++) {
+      var t = (ws[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t === '해상도 주의') {
+        if (!ws[i].classList.contains('p24g-dpi-badge-off')) ws[i].classList.add('p24g-dpi-badge-off');
+      }
+    }
+  }
+
+  function installUiPatch() {
+    if (!document.getElementById('pan24-640-pc-nav-tight')) {
+      var st = document.createElement('style');
+      st.id = 'pan24-640-pc-nav-tight';
+      st.textContent = UI_PATCH_CSS;
+      (document.body || document.head || document.documentElement).appendChild(st);
+    }
+    var box = document.getElementById('size-chips');
+    if (box) {
+      markDpiBadges();
+      if (!window.__PAN24_ARTPRINT_640_CHIPS_OBS__ && typeof MutationObserver !== 'undefined') {
+        window.__PAN24_ARTPRINT_640_CHIPS_OBS__ = true;
+        new MutationObserver(function () { markDpiBadges(); }).observe(box, { childList: true });
+      }
+    }
+  }
 
   function groupCount(cats, gk) { var n = 0; for (var i = 0; i < cats.length; i++) if (cats[i].group === gk) n++; return n; }
 
@@ -129,6 +178,7 @@
 
   function apply(api) {
     if (!api || !Array.isArray(api.cats) || !api.clean || typeof api.renderNav !== 'function' || typeof api.renderCollection !== 'function') return false;
+    installUiPatch();
     var cats = api.cats;
     var i, j;
 
